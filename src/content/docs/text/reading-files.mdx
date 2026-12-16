@@ -1,0 +1,77 @@
+---
+title: Membaca Isi File
+description: Membaca file dengan cat, head, tail, dan wc, serta mengurutkan dan menghitung baris yang sama dengan sort dan uniq untuk memeriksa log dan data.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Sebagian besar pekerjaan di terminal ialah membaca teks: log aplikasi, konfigurasi, keluaran program lain. Beberapa perintah kecil menutup hampir semua kebutuhan membaca.
+
+## Membaca seluruh atau sebagian
+
+`cat` mencetak seluruh isi file. Untuk file panjang, `head` menampilkan baris awal dan `tail` baris akhir. Keduanya menerima opsi `-n` untuk jumlah baris. `tail` terutama berguna untuk log, karena kejadian terbaru ada di bawah. `wc -l` menghitung jumlah baris, jadi kamu tahu seberapa besar file itu sebelum membukanya.
+
+Contoh di bawah membuat file log kecil lewat here-document, yaitu cara menulis beberapa baris ke file sekaligus.
+
+```bash
+cat > app.log <<'EOF'
+2026-12-01 INFO  server started
+2026-12-01 INFO  request /home
+2026-12-01 ERROR database timeout
+2026-12-02 INFO  request /cart
+2026-12-02 ERROR payment failed
+2026-12-02 INFO  request /home
+EOF
+wc -l app.log
+head -n 2 app.log
+tail -n 2 app.log
+```
+
+```text
+6 app.log
+2026-12-01 INFO  server started
+2026-12-01 INFO  request /home
+2026-12-02 ERROR payment failed
+2026-12-02 INFO  request /home
+```
+
+Untuk log yang membesar terus, `tail -f` terus menampilkan baris baru yang masuk sampai kamu menekan Ctrl+C. Itu cara standar memantau aplikasi yang sedang berjalan.
+
+## Mengurutkan dan menghitung
+
+`sort` mengurutkan baris. `uniq` membuang baris yang sama berurutan, jadi hampir selalu dipakai setelah `sort`. Dengan `uniq -c`, setiap baris diberi jumlah kemunculannya. Kombinasi ini menjawab pertanyaan seperti "halaman mana yang paling sering diakses". Untuk mengambil satu kolom dari tiap baris, di sini dipakai `awk` dengan spasi sebagai pemisah bawaan.
+
+```bash
+cat > app.log <<'EOF'
+2026-12-01 INFO  request /home
+2026-12-01 INFO  request /cart
+2026-12-02 INFO  request /home
+2026-12-02 INFO  request /home
+EOF
+awk '{print $4}' app.log | sort | uniq -c
+```
+
+```text
+      1 /cart
+      3 /home
+```
+
+`awk '{print $4}'` mencetak kolom keempat setiap baris. Kolom dihitung dari satu, dengan spasi sebagai pemisah. Lalu `sort` mengelompokkan baris yang sama, dan `uniq -c` menghitungnya. Tiga akses ke `/home` dan satu ke `/cart` langsung terlihat.
+
+## Cukup membaca, jangan mengubah
+
+Semua perintah di bab ini hanya membaca. Mereka aman dijalankan di file apa pun, dan itu sebabnya agent memakainya dulu untuk memahami proyek sebelum mengubah. Perhatikan bahwa membaca file besar utuh dengan `cat` bisa membanjiri layar, dan juga membanjiri context agent. Mulai dengan `wc -l` dan `head`, lalu perdalam ke bagian yang relevan.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Kalau agent mencetak isi file besar atau log panjang, minta ia memakai `head`, `tail`, atau `grep` untuk mempersempit. Output besar memakan context dan membuat agent kehilangan hal penting. Baca juga log yang sama sendiri dengan `tail -n 50`.
+</Aside>
+
+## Ringkasan
+
+- `cat` membaca semuanya, `head` dan `tail` membaca ujung file, `wc -l` menghitung baris.
+- `tail -f` memantau file yang terus bertambah.
+- `sort | uniq -c` menghitung kemunculan baris yang sama.
+- `awk '{print $N}'` mengambil kolom ke-N.
+- Mulai dari sedikit, jangan membuang file besar ke layar.

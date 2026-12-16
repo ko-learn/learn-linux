@@ -1,0 +1,229 @@
+---
+title: Learn Linux
+description: "Belajar terminal Linux dalam bahasa Indonesia: navigasi file, grep, pipe, izin, proses, skrip Bash, dan cara membaca perintah berbahaya sebelum menyetujui AI agent."
+template: splash
+hero:
+  tagline: Agent bekerja lewat terminal. Pelajari perintah dasarnya supaya kamu paham apa yang akan dijalankan sebelum menekan Allow.
+  image:
+    file: ../../assets/hero.svg
+    alt: ""
+  actions:
+    - text: Mulai belajar
+      link: getting-started/shell-basics/
+      icon: right-arrow
+    - text: Langsung ke Perintah Berbahaya
+      link: safety/dangerous-commands/
+      variant: minimal
+---
+
+import { Icon } from '@astrojs/starlight/components';
+
+<div class="home-stats">
+	<div><strong>12</strong><span>bab pendek</span></div>
+	<div><strong>6</strong><span>bagian materi</span></div>
+	<div><strong>29</strong><span>blok kode untuk dicoba</span></div>
+</div>
+
+## Isi materi
+
+<div class="home-chapters">
+
+<section class="chap" data-section="getting-started" data-total="2">
+<img class="chap__art" src="sections/getting-started.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Mulai
+
+<p class="chap__desc">Shell, direktori kerja, dan cara mengelola file dan folder.</p>
+<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+
+<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Mulai">
+<form method="dialog" class="chap__dialog-head"><strong>Mulai</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+
+<ol class="chap__list">
+<li><a href="getting-started/shell-basics/" title="Apa itu shell, anatomi sebuah perintah, dan cara berpindah antar direktori dengan pwd, ls, cd, dan mkdir, dasar dari semua yang dijalankan AI agent di terminalmu.">Shell dan Direktori Kerja</a><small>4 mnt</small></li>
+<li><a href="getting-started/files-folders/" title="Membuat, menyalin, memindahkan, dan menghapus file dengan touch, cp, mv, dan rm, memakai wildcard, serta kenapa rm perlu dibaca dua kali.">Mengelola File dan Folder</a><small>3 mnt</small></li>
+</ol>
+
+</dialog>
+
+</section>
+
+<section class="chap" data-section="text" data-total="2">
+<img class="chap__art" src="sections/text.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Teks
+
+<p class="chap__desc">Membaca file dan mencari isi lewat grep dan find.</p>
+<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+
+<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Teks">
+<form method="dialog" class="chap__dialog-head"><strong>Teks</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+
+<ol class="chap__list">
+<li><a href="text/reading-files/" title="Membaca file dengan cat, head, tail, dan wc, serta mengurutkan dan menghitung baris yang sama dengan sort dan uniq untuk memeriksa log dan data.">Membaca Isi File</a><small>3 mnt</small></li>
+<li><a href="text/grep-find/" title="Mencari isi file dengan grep dan mencari file berdasarkan nama atau jenis dengan find, cara yang dipakai agent untuk memahami proyek yang belum dikenalnya.">Mencari dengan grep dan find</a><small>3 mnt</small></li>
+</ol>
+
+</dialog>
+
+</section>
+
+<section class="chap" data-section="pipes" data-total="2">
+<img class="chap__art" src="sections/pipes.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Pipe dan Variabel
+
+<p class="chap__desc">Menyambung perintah, redirect, dan environment variable.</p>
+<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+
+<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Pipe dan Variabel">
+<form method="dialog" class="chap__dialog-head"><strong>Pipe dan Variabel</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+
+<ol class="chap__list">
+<li><a href="pipes/pipes-redirect/" title="Menyambung perintah dengan pipe, menyimpan keluaran ke file dengan redirect, memisahkan error dari hasil normal, dan membuang keluaran yang nggak dibutuhkan.">Pipe dan Redirect</a><small>3 mnt</small></li>
+<li><a href="pipes/variables-env/" title="Variabel shell, tanda kutip yang mencegah bug spasi, environment variable yang diwariskan ke program lain, dan cara menyimpan rahasia tanpa menuliskannya di perintah.">Variabel dan Environment</a><small>4 mnt</small></li>
+</ol>
+
+</dialog>
+
+</section>
+
+<section class="chap" data-section="system" data-total="2">
+<img class="chap__art" src="sections/system.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Sistem
+
+<p class="chap__desc">Izin file, proses, sinyal, dan exit code.</p>
+<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+
+<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Sistem">
+<form method="dialog" class="chap__dialog-head"><strong>Sistem</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+
+<ol class="chap__list">
+<li><a href="system/permissions/" title="Cara membaca izin rwx pada ls -l, arti angka seperti 755 dan 644, kapan memakai chmod, dan kenapa chmod 777 dan sudo patut dicurigai.">Izin File</a><small>4 mnt</small></li>
+<li><a href="system/processes-exit-codes/" title="Cara membaca exit code, menyambung perintah dengan &amp;&amp; dan ||, menjalankan proses di latar belakang, dan menghentikannya dengan kill.">Proses dan Exit Code</a><small>3 mnt</small></li>
+</ol>
+
+</dialog>
+
+</section>
+
+<section class="chap" data-section="scripting" data-total="2">
+<img class="chap__art" src="sections/scripting.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Skrip
+
+<p class="chap__desc">Menulis skrip Bash dasar yang tangguh.</p>
+<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+
+<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Skrip">
+<form method="dialog" class="chap__dialog-head"><strong>Skrip</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+
+<ol class="chap__list">
+<li><a href="scripting/script-basics/" title="Menulis file skrip Bash dengan shebang, argumen $1, kondisi if, dan perulangan for, lalu menjalankannya dengan chmod +x dan memeriksa exit code.">Skrip Shell Pertama</a><small>3 mnt</small></li>
+<li><a href="scripting/robust-scripts/" title="Menjaga skrip tetap aman dengan set -euo pipefail, trap untuk membersihkan file sementara, dan pemeriksaan variabel kosong sebelum perintah yang merusak.">Skrip yang Tahan Banting</a><small>3 mnt</small></li>
+</ol>
+
+</dialog>
+
+</section>
+
+<section class="chap" data-section="safety" data-total="2">
+<img class="chap__art" src="sections/safety.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Aman
+
+<p class="chap__desc">Membaca perintah berbahaya dan bekerja aman bersama agent.</p>
+<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+
+<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Aman">
+<form method="dialog" class="chap__dialog-head"><strong>Aman</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+
+<ol class="chap__list">
+<li><a href="safety/dangerous-commands/" title="Daftar pola perintah yang perlu dicurigai sebelum disetujui, dari rm -rf dan curl dibagi ke bash sampai force push, dengan pemindai sederhana yang bisa kamu jalankan.">Membaca Perintah Berbahaya</a><small>3 mnt</small></li>
+<li><a href="safety/agent-safe-work/" title="Kebiasaan praktis saat agent menjalankan perintah di mesinmu, mulai dari git sebagai jaring pengaman, folder kerja terpisah, sampai membaca log perintah yang sudah dijalankan.">Bekerja Aman dengan Agent di Terminal</a><small>3 mnt</small></li>
+</ol>
+
+</dialog>
+
+</section>
+
+</div>
+
+<div class="home-sample">
+
+<div class="home-sample__text">
+
+## Seperti ini isi babnya
+
+Tiap bab berisi contoh yang bisa dijalankan, lengkap dengan output.
+
+<a class="sample-link" href="system/processes-exit-codes/">Dari bab Proses dan Exit Code</a>
+
+</div>
+
+<div class="hero-term"><div class="hero-term__bar"><span>terminal</span></div><pre>{"grep -q cokelat menu.txt\necho \"exit: $?\""}</pre><pre>{"exit: 1"}</pre></div>
+
+</div>
+
+## Cocok untuk siapa
+
+<div class="fit">
+<div><Icon name="open-book" /><strong>Cocok untuk</strong><ul><li>Developer yang sering menjalankan perintah dari AI</li><li>Pemula terminal</li><li>Yang ingin tahu apa arti rm -rf dan curl | sh</li></ul></div>
+<div><Icon name="setting" /><strong>Perlu disiapkan</strong><ul><li>Bash, misalnya Git Bash di Windows atau terminal Linux dan macOS</li><li>Nggak perlu hak admin</li><li>Semua contoh aman dijalankan</li></ul></div>
+<div><Icon name="approve-check" /><strong>Setelah selesai</strong><ul><li>Nyaman bernavigasi di terminal</li><li>Bisa membaca dan menulis skrip sederhana</li><li>Bisa menilai perintah sebelum menyetujuinya</li></ul></div>
+</div>
+
+## Jalur belajar
+
+<ol class="path">
+<li><strong>Mulai</strong><span><a href="getting-started/shell-basics/">Shell dan Direktori Kerja</a><a href="getting-started/files-folders/">Mengelola File dan Folder</a></span></li>
+<li><strong>Teks</strong><span><a href="text/reading-files/">Membaca Isi File</a><a href="text/grep-find/">Mencari dengan grep dan find</a></span></li>
+<li><strong>Pipe dan Variabel</strong><span><a href="pipes/pipes-redirect/">Pipe dan Redirect</a><a href="pipes/variables-env/">Variabel dan Environment</a></span></li>
+<li><strong>Sistem</strong><span><a href="system/permissions/">Izin File</a><a href="system/processes-exit-codes/">Proses dan Exit Code</a></span></li>
+<li><strong>Skrip</strong><span><a href="scripting/script-basics/">Skrip Shell Pertama</a><a href="scripting/robust-scripts/">Skrip yang Tahan Banting</a></span></li>
+<li><strong>Aman</strong><span><a href="safety/dangerous-commands/">Membaca Perintah Berbahaya</a><a href="safety/agent-safe-work/">Bekerja Aman dengan Agent di Terminal</a></span></li>
+</ol>
+
+## Cara belajar di sini
+
+<div class="how">
+<div><Icon name="document" /><strong>Bab pendek</strong><span>Rata-rata 3 menit per bab</span></div>
+<div><Icon name="laptop" /><strong>Bisa dicoba</strong><span>Contoh jalan di komputermu</span></div>
+<div><Icon name="approve-check" /><strong>Output dicek</strong><span>Cocokkan hasil baris demi baris</span></div>
+<div><Icon name="star" /><strong>Progres tersimpan</strong><span>Centang bab di browsermu</span></div>
+</div>
+
+## Pertanyaan umum
+
+<div class="faq">
+<details>
+<summary>Perlu Linux sungguhan?</summary>
+<p>Nggak. Git Bash di Windows, WSL, atau terminal macOS cukup untuk hampir semua contoh.</p>
+</details>
+<details>
+<summary>Apakah contohnya aman?</summary>
+<p>Contoh bekerja di folder latihan kecil dan nggak menyentuh file pentingmu.</p>
+</details>
+<details>
+<summary>Kenapa ada bab perintah berbahaya?</summary>
+<p>Karena menyetujui perintah yang nggak kamu pahami ialah risiko terbesar saat memakai agent.</p>
+</details>
+</div>
+
+<div class="cta">
+<div><strong>Mulai dari bab 1</strong><span>Shell dan Direktori Kerja</span></div>
+<a href="getting-started/shell-basics/">Buka bab</a>
+</div>

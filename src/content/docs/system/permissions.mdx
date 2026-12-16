@@ -1,0 +1,69 @@
+---
+title: Izin File
+description: Cara membaca izin rwx pada ls -l, arti angka seperti 755 dan 644, kapan memakai chmod, dan kenapa chmod 777 dan sudo patut dicurigai.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Setiap file di Linux punya aturan siapa yang boleh membaca, menulis, dan menjalankannya. Aturan itu menahan program yang salah jalan dari merusak sistem, dan menjelaskan banyak pesan "Permission denied" yang kamu temui.
+
+## Membaca rwx
+
+Perintah `ls -l` menampilkan izin sebagai sepuluh karakter, misalnya `-rwxr-xr--`. Karakter pertama menandai jenis: strip untuk file biasa, `d` untuk folder. Sembilan karakter sisanya terbagi tiga kelompok. Kelompok pertama untuk pemilik (user), kedua untuk grup, ketiga untuk semua orang lain (other). Di setiap kelompok, `r` berarti boleh membaca, `w` boleh menulis, `x` boleh menjalankan, dan strip berarti nggak boleh.
+
+```text title="Linux"
+$ ls -l
+-rwxr-xr-- 1 sari dev  120 Dec  1 10:00 deploy.sh
+-rw-r--r-- 1 sari dev 2048 Dec  1 10:00 config.json
+drwxr-xr-x 2 sari dev 4096 Dec  1 10:00 src
+```
+
+`deploy.sh` boleh dijalankan oleh pemilik dan grup, dan hanya dibaca oleh orang lain. `config.json` boleh ditulis pemilik saja. Contoh ini ditandai karena izin asli bergantung pada sistem file di komputermu. Di Git Bash pada Windows, misalnya, `chmod` nggak mengubah izin seperti di Linux.
+
+## Angka oktal
+
+Izin sering ditulis sebagai tiga angka. Tiap hak bernilai: `r` empat, `w` dua, `x` satu, lalu dijumlahkan per kelompok. Jadi `rwx` ialah 7, `r-x` ialah 5, dan `r--` ialah 4. Angka `755` berarti pemilik `rwx`, lainnya `r-x`. Angka `644` berarti pemilik `rw-`, lainnya `r--`. Dua angka itu paling umum: 755 untuk skrip dan folder, 644 untuk file biasa.
+
+Kamu bisa memeriksa hitungannya dengan program kecil. Fungsi di bawah mengubah angka oktal jadi teks rwx.
+
+```js
+function toRwx(mode) {
+  const bits = ['r', 'w', 'x'];
+  let text = '';
+  for (let shift = 6; shift >= 0; shift -= 3) {
+    const group = (mode >> shift) & 7;
+    text += bits.map((bit, i) => (group & (4 >> i) ? bit : '-')).join('');
+  }
+  return text;
+}
+
+for (const mode of [0o755, 0o644, 0o600, 0o777]) {
+  console.log(mode.toString(8), toRwx(mode));
+}
+```
+
+```text
+755 rwxr-xr-x
+644 rw-r--r--
+600 rw-------
+777 rwxrwxrwx
+```
+
+## chmod, sudo, dan yang berbahaya
+
+`chmod` mengubah izin. Bentuk `chmod +x deploy.sh` menambah hak jalankan, dan `chmod 600 rahasia.key` membuat file hanya terbaca pemiliknya, yang memang diwajibkan untuk kunci SSH. Tapi `chmod 777` memberi semua orang hak penuh, dan hampir selalu jawaban yang salah. Kalau agent mengusulkannya untuk "memperbaiki permission denied", itu tanda ia mengambil jalan pintas. Cari tahu dulu siapa pemilik file dan siapa yang perlu aksesnya.
+
+Perintah `sudo` menjalankan sesuatu sebagai administrator, yang mengabaikan hampir semua pembatasan izin. Kekuatannya sebesar risikonya: `sudo rm -rf` dengan path yang salah bisa merusak seluruh sistem. Jangan menyetujui `sudo` dari agent tanpa paham betul apa yang dijalankan di baliknya.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Kalau agent bertemu "Permission denied", jangan langsung setuju pada `chmod 777` atau `sudo`. Minta ia menjalankan `ls -l` pada file itu dan menjelaskan siapa pemiliknya. Perbaikan yang benar biasanya perubahan kecil pada satu file, bukan melonggarkan seluruh folder.
+</Aside>
+
+## Ringkasan
+
+- `ls -l` menampilkan izin untuk pemilik, grup, dan orang lain.
+- `r` bernilai 4, `w` bernilai 2, `x` bernilai 1, jadi 755 berarti `rwxr-xr-x`.
+- `chmod +x` membuat skrip bisa dijalankan, dan `chmod 600` melindungi kunci.
+- `chmod 777` dan `sudo` yang asal mengatasi error patut dicurigai.

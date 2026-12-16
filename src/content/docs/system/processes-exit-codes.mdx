@@ -1,0 +1,88 @@
+---
+title: Proses dan Exit Code
+description: Cara membaca exit code, menyambung perintah dengan && dan ||, menjalankan proses di latar belakang, dan menghentikannya dengan kill.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Setiap perintah yang selesai meninggalkan sebuah angka, yaitu exit code. Angka itulah yang dibaca skrip, CI, dan agent untuk tahu apakah sebuah langkah berhasil. Memahaminya membuatmu bisa membaca log kegagalan dengan benar.
+
+## Exit code
+
+Konvensinya sederhana: 0 berarti berhasil, dan angka lain berarti ada masalah. Nilai terakhir tersimpan di variabel `$?`. Setiap program memilih sendiri arti angka bukan nol, tapi 1 biasanya kegagalan umum. Untuk `grep`, 1 berarti "nggak ada yang cocok" dan 2 berarti error sungguhan, dua hal yang berbeda makna.
+
+```bash
+true
+echo "true -> $?"
+false
+echo "false -> $?"
+echo "kopi teh" > menu.txt
+grep -q kopi menu.txt
+echo "grep kopi -> $?"
+grep -q cokelat menu.txt
+echo "grep cokelat -> $?"
+```
+
+```text
+true -> 0
+false -> 1
+grep kopi -> 0
+grep cokelat -> 1
+```
+
+Opsi `-q` membuat `grep` diam dan hanya memberi exit code. Itu cara umum memakainya di kondisi `if`.
+
+## Menyambung berdasarkan hasil
+
+Dua operator memakai exit code. `a && b` menjalankan `b` hanya kalau `a` berhasil. `a || b` menjalankan `b` hanya kalau `a` gagal. Keduanya bisa digabung untuk pola "coba, kalau gagal lakukan yang lain". Operator `&&` penting untuk keamanan: pada `cd folder && rm -rf *`, penghapusan hanya jalan kalau `cd` berhasil. Tanpa `&&`, kalau `cd` gagal, `rm` berjalan di folder yang salah.
+
+```bash
+echo "kopi teh" > menu.txt
+grep -q kopi menu.txt && echo "kopi ada"
+grep -q cokelat menu.txt || echo "cokelat nggak ada"
+cd folder-yang-nggak-ada 2>/dev/null && echo "pindah berhasil" || echo "pindah gagal, perintah berikutnya dibatalkan"
+```
+
+```text
+kopi ada
+cokelat nggak ada
+pindah gagal, perintah berikutnya dibatalkan
+```
+
+## Proses di latar belakang
+
+Tanda `&` di akhir perintah menjalankannya di latar belakang, jadi terminal langsung bisa dipakai lagi. Variabel `$!` menyimpan nomor proses (PID) yang baru dimulai. `kill` mengirim sinyal ke proses itu, dan `wait` menunggu sampai proses selesai lalu mengembalikan exit code-nya. Proses yang dihentikan dengan `kill` biasa berakhir dengan kode 143, yaitu 128 ditambah nomor sinyal 15 (SIGTERM).
+
+```bash
+sleep 30 &
+pid=$!
+kill "$pid"
+wait "$pid"
+echo "proses berhenti dengan kode $?"
+```
+
+```text
+proses berhenti dengan kode 143
+```
+
+Sinyal SIGTERM meminta proses berhenti baik-baik, sehingga ia sempat membersihkan diri. Sinyal SIGKILL, yang dikirim dengan `kill -9`, memaksa berhenti seketika tanpa kesempatan itu, jadi simpan sebagai cara terakhir. Menekan Ctrl+C mengirim SIGINT, dan program yang dihentikan begitu biasanya berakhir dengan kode 130.
+
+Untuk melihat proses yang berjalan di Linux, pakai `ps aux` atau `top`. Keluarannya bergantung pada mesinmu, jadi contohnya hanya ditampilkan sebagai gambaran.
+
+```text title="Linux"
+$ ps aux | grep node
+sari  4182  0.3  1.2 ... node server.js
+```
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Saat agent bilang "perintahnya berhasil", minta exit code-nya, atau jalankan sendiri `echo $?` setelahnya. Waspadai pola `|| true` yang memaksa exit code jadi 0, dan server yang dijalankan dengan `&` lalu terlupakan: cek dengan `ps` dan hentikan sebelum menutup sesi.
+</Aside>
+
+## Ringkasan
+
+- Exit code 0 berarti berhasil, angka lain berarti gagal, dan nilainya ada di `$?`.
+- `&&` menjalankan perintah berikutnya hanya kalau yang sebelumnya berhasil, dan `||` kalau gagal.
+- `&` menjalankan proses di latar belakang, `$!` menyimpan PID-nya.
+- `kill` mengirim SIGTERM, dan `kill -9` memaksa berhenti sebagai cara terakhir.

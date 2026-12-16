@@ -1,0 +1,81 @@
+---
+title: Mengelola File dan Folder
+description: Membuat, menyalin, memindahkan, dan menghapus file dengan touch, cp, mv, dan rm, memakai wildcard, serta kenapa rm perlu dibaca dua kali.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Mengelola file ialah pekerjaan paling sering di terminal, dan juga pekerjaan yang paling mudah salah. Empat perintah di bab ini cukup untuk hampir semua kebutuhan: `touch`, `cp`, `mv`, dan `rm`.
+
+## Membuat, menyalin, memindahkan
+
+`touch` membuat file kosong, atau memperbarui waktu ubah file yang sudah ada. `cp` menyalin: argumen pertama sumber, kedua tujuan. `mv` memindahkan, dan fungsinya juga untuk mengganti nama, karena mengganti nama sama dengan memindahkan ke nama baru. Untuk menyalin folder, tambahkan `-r` supaya isinya ikut.
+
+```bash
+mkdir -p toko
+cd toko
+touch catatan.txt
+cp catatan.txt cadangan.txt
+mv catatan.txt harian.txt
+mkdir arsip
+cp -r arsip arsip-lama
+ls
+```
+
+```text
+arsip  arsip-lama  cadangan.txt  harian.txt
+```
+
+Perhatikan bahwa `ls` menampilkan nama dalam urutan abjad. `catatan.txt` sudah nggak ada karena dipindahkan, dan yang tersisa ialah `harian.txt` dan salinannya.
+
+## Wildcard
+
+Tanda bintang `*` mewakili karakter apa pun, dan tanda tanya `?` mewakili satu karakter. Shell memperluas pola itu menjadi daftar file sebelum perintah dijalankan. Jadi `ls *.txt` sebenarnya menjalankan `ls harian.txt cadangan.txt`. Ini kuat, tapi juga alasan kamu harus berhati-hati: perintah yang kamu tulis dengan satu pola bisa menyentuh puluhan file.
+
+Cara aman melihat apa yang akan terjadi ialah memakai `echo` lebih dulu. Karena `echo` hanya mencetak, ia menunjukkan hasil perluasan tanpa mengubah apa pun.
+
+```bash
+cd ~ && mkdir -p wild && cd wild
+touch a.txt b.txt c.log
+echo *.txt
+ls *.log
+```
+
+```text
+a.txt b.txt
+c.log
+```
+
+## Menghapus dengan hati-hati
+
+`rm` menghapus file, dan di terminal nggak ada tempat sampah. File yang terhapus hilang. Opsi `-r` menghapus folder beserta isinya, dan `-f` menghapus tanpa bertanya. Gabungan `rm -rf` ialah perintah yang paling sering ditakuti, karena satu salah ketik di path bisa menghapus banyak sekali dalam sekejap.
+
+Kebiasaan yang menyelamatkan: sebelum menjalankan `rm` dengan wildcard, jalankan dulu `ls` atau `echo` dengan pola yang sama dan lihat daftarnya. Kalau daftarnya sesuai, baru ganti dengan `rm`.
+
+```bash
+cd ~ && mkdir -p hapus && cd hapus
+touch lama1.tmp lama2.tmp penting.txt
+echo akan dihapus: *.tmp
+rm *.tmp
+ls
+```
+
+```text
+akan dihapus: lama1.tmp lama2.tmp
+penting.txt
+```
+
+Hanya dua file sementara yang hilang, dan `penting.txt` selamat karena polanya spesifik. Bandingkan dengan `rm *`, yang akan menghapus semuanya.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Saat agent mengusulkan `rm` dengan `-r` atau wildcard, minta ia menjalankan `ls` dengan pola dan path yang sama lebih dulu. Cek juga apakah path-nya diawali `/` atau `~`, karena itu berarti di luar folder proyek.
+</Aside>
+
+## Ringkasan
+
+- `touch` membuat file, `cp` menyalin, `mv` memindahkan dan mengganti nama.
+- Salin folder dengan `cp -r`.
+- Wildcard `*` dan `?` diperluas oleh shell sebelum perintah jalan.
+- `rm` nggak punya tempat sampah, jadi lihat daftar dengan `echo` atau `ls` dulu.

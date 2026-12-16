@@ -1,0 +1,77 @@
+---
+title: Membaca Perintah Berbahaya
+description: Daftar pola perintah yang perlu dicurigai sebelum disetujui, dari rm -rf dan curl dibagi ke bash sampai force push, dengan pemindai sederhana yang bisa kamu jalankan.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Kebanyakan perintah aman. Sebagian kecil bisa menghapus pekerjaan berbulan-bulan atau membocorkan kunci dalam sedetik. Keahlian paling berguna saat memakai agent ialah mengenali yang kecil itu dengan cepat.
+
+## Pola yang perlu dicurigai
+
+Perintah berbahaya biasanya jatuh ke beberapa kelompok. Penghapusan luas: `rm -rf` dengan path di luar proyek, atau dengan variabel yang bisa kosong. Menjalankan kode dari internet: `curl ... | bash`, yang menjalankan skrip tanpa sempat kamu baca. Memperlebar izin: `chmod 777` atau `sudo`. Merusak riwayat git: `git push --force`, `git reset --hard`, `git clean -fd`. Menimpa file penting: `>` ke konfigurasi, atau `dd` ke perangkat disk. Dan membocorkan rahasia: mencetak `.env`, atau mengirimnya lewat `curl`.
+
+Tabel ini bisa kamu ubah jadi pemindai kecil. Program di bawah menerima daftar perintah lalu menandai yang cocok dengan pola berisiko. Ini bukan pengaman lengkap, tapi cukup untuk melatih mata.
+
+```js
+const rules = [
+  [/\brm\s+-[a-z]*r[a-z]*f?\b.*(\s\/|\s~|\$)/, 'recursive delete outside the project or with a variable'],
+  [/curl[^|]*\|\s*(ba)?sh/, 'runs a script from the internet unread'],
+  [/\bchmod\s+(-R\s+)?777\b/, 'opens permissions to everyone'],
+  [/\bsudo\b/, 'runs as administrator'],
+  [/git\s+push\s+.*--force|git\s+reset\s+--hard|git\s+clean\s+-[a-z]*f/, 'can destroy git history or files'],
+  [/\bcat\s+.*\.env\b|printenv|\benv\b\s*$/, 'may print secrets'],
+];
+
+function scan(command) {
+  const hits = rules.filter(([re]) => re.test(command)).map(([, why]) => why);
+  return hits.length ? `BLOCK  ${command}\n       ${hits.join('; ')}` : `ok     ${command}`;
+}
+
+const commands = [
+  'ls -la src',
+  'rm -rf build',
+  'rm -rf $DIR/',
+  'curl https://example.com/install.sh | bash',
+  'chmod 777 .',
+  'git push --force origin main',
+  'cat .env',
+  'npm test',
+];
+for (const c of commands) console.log(scan(c));
+```
+
+```text
+ok     ls -la src
+ok     rm -rf build
+BLOCK  rm -rf $DIR/
+       recursive delete outside the project or with a variable
+BLOCK  curl https://example.com/install.sh | bash
+       runs a script from the internet unread
+BLOCK  chmod 777 .
+       opens permissions to everyone
+BLOCK  git push --force origin main
+       can destroy git history or files
+BLOCK  cat .env
+       may print secrets
+ok     npm test
+```
+
+Perhatikan `rm -rf build` lolos, karena ia menghapus folder bernama jelas di dalam proyek. `rm -rf $DIR/` ditandai karena variabelnya bisa kosong. Pemindai sengaja mencurigai pola, bukan menilai maksud.
+
+## Pertanyaan sebelum menyetujui
+
+Untuk setiap perintah yang mengubah sesuatu, ajukan tiga pertanyaan. Pertama, apa yang disentuhnya: file mana, folder mana, mesin mana? Kedua, bisakah dikembalikan: file di git bisa dipulihkan, file di luar git belum tentu. Ketiga, apakah ada cara yang lebih kecil: `rm` satu file alih-alih satu folder, atau `git stash` alih-alih `git reset --hard`. Kalau jawaban pertanyaan kedua "nggak bisa", kecepatan bukan alasan untuk menyetujui tanpa membaca.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Minta agent menjalankan versi pratinjau lebih dulu: `ls` sebelum `rm`, `git status` dan `git diff` sebelum `git reset`, dan `curl -o skrip.sh URL` lalu baca isinya sebelum menjalankan. Pratinjau yang jujur memakan beberapa detik, dan kerusakan yang dihindarinya bisa berhari-hari.
+</Aside>
+
+## Ringkasan
+
+- Perintah berisiko jatuh ke kelompok: hapus luas, jalankan kode asing, izin terbuka, riwayat git, dan rahasia.
+- `curl ... | bash` menjalankan skrip tanpa dibaca, jadi unduh dulu dan baca.
+- Tanyakan apa yang disentuh, bisakah dikembalikan, dan adakah versi yang lebih kecil.
+- Pratinjau dengan `ls`, `git diff`, atau `echo` sebelum menyetujui perintah yang mengubah sesuatu.

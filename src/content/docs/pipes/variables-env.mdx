@@ -1,0 +1,92 @@
+---
+title: Variabel dan Environment
+description: Variabel shell, tanda kutip yang mencegah bug spasi, environment variable yang diwariskan ke program lain, dan cara menyimpan rahasia tanpa menuliskannya di perintah.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Variabel menyimpan nilai supaya bisa dipakai ulang. Di shell, variabel juga jadi jalur utama untuk menyampaikan pengaturan, termasuk kunci rahasia, dari satu program ke program lain.
+
+## Variabel dasar dan tanda kutip
+
+Variabel dibuat dengan `nama=nilai`, tanpa spasi di sekitar tanda sama dengan, dan dibaca dengan `$nama`. Aturan paling penting: selalu beri tanda kutip ganda pada `"$nama"`. Tanpa kutip, shell memecah nilai berdasarkan spasi, dan satu nama file berspasi berubah jadi dua argumen. Itu sumber bug dan kecelakaan yang sangat umum.
+
+```bash
+folder="data penting"
+mkdir -p "$folder"
+touch "$folder/a.txt"
+ls "$folder"
+echo "jumlah argumen tanpa kutip:"
+set -- $folder
+echo $#
+echo "jumlah argumen dengan kutip:"
+set -- "$folder"
+echo $#
+```
+
+```text
+a.txt
+jumlah argumen tanpa kutip:
+2
+jumlah argumen dengan kutip:
+1
+```
+
+Tanpa kutip, nilai `data penting` terpecah jadi dua argumen. Bayangkan perintah `rm -rf $folder/` dengan nilai itu: shell menjalankan `rm -rf data penting/`, yang menghapus folder bernama `data` dan `penting` terpisah. Kutip ganda menjaga nilai tetap satu kesatuan.
+
+## Nilai bawaan
+
+Bentuk `${nama:-bawaan}` memakai nilai bawaan kalau variabel kosong atau belum ada. Ini cara bersih untuk membuat skrip yang punya pengaturan opsional. Bentuk `${nama:?pesan}` lebih tegas: ia menghentikan skrip dengan pesan error kalau variabelnya kosong, sehingga perintah berbahaya nggak berjalan dengan nilai kosong.
+
+```bash
+echo "env: ${APP_ENV:-development}"
+APP_ENV=production
+echo "env: ${APP_ENV:-development}"
+( : "${TARGET_DIR:?TARGET_DIR must be set}" ) 2>&1 | sed 's/^.*TARGET_DIR/TARGET_DIR/'
+```
+
+```text
+env: development
+env: production
+TARGET_DIR must be set
+```
+
+## Environment variable
+
+Variabel biasa hanya hidup di shell tempat ia dibuat. Dengan `export`, variabel diwariskan ke setiap program yang kamu jalankan sesudahnya. Itulah environment variable. Cara ini lazim dipakai untuk API key, karena kunci nggak perlu ditulis di kode atau di riwayat perintah. Bentuk `NAMA=nilai perintah` memberi variabel hanya untuk satu perintah itu.
+
+```bash
+SECRET=abc
+bash -c 'echo "child sees: [$SECRET]"'
+export SECRET
+bash -c 'echo "child sees: [$SECRET]"'
+OTHER=xyz bash -c 'echo "one-shot: [$OTHER]"'
+echo "after: [$OTHER]"
+```
+
+```text
+child sees: []
+child sees: [abc]
+one-shot: [xyz]
+after: []
+```
+
+Pada panggilan pertama, program anak nggak melihat `SECRET` karena belum diekspor. Setelah `export`, ia terlihat. Variabel `OTHER` hanya ada selama satu perintah.
+
+## Menjaga rahasia
+
+Jangan menulis kunci rahasia langsung di perintah, misalnya `curl -H "Authorization: abc123" ...`, karena nilainya tersimpan di riwayat shell dan tampil di daftar proses. Simpan di environment variable atau file `.env` yang masuk `.gitignore`, lalu rujuk lewat `"$NAMA"`. Dan hati-hati dengan perintah yang mencetak seluruh environment, seperti `env` atau `printenv`, karena hasilnya bisa membocorkan semua kunci sekaligus.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Jangan beri agent kunci produksi lewat environment di sesi yang sama. Kalau agent perlu kunci, beri kunci dengan hak terbatas. Periksa juga perintah yang memuat `$` tanpa kutip di sekitar path, terutama bersama `rm`, dan minta diganti dengan `"$nama"`.
+</Aside>
+
+## Ringkasan
+
+- Variabel dibuat dengan `nama=nilai` tanpa spasi dan dibaca dengan `$nama`.
+- Selalu beri kutip ganda pada `"$nama"` supaya nilai berspasi nggak terpecah.
+- `${nama:-bawaan}` memberi nilai bawaan, dan `${nama:?pesan}` menghentikan skrip kalau kosong.
+- `export` mewariskan variabel ke program yang dijalankan sesudahnya.
+- Jangan menulis rahasia langsung di perintah.

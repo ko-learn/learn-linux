@@ -1,0 +1,80 @@
+---
+title: Pipe dan Redirect
+description: Menyambung perintah dengan pipe, menyimpan keluaran ke file dengan redirect, memisahkan error dari hasil normal, dan membuang keluaran yang nggak dibutuhkan.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Kekuatan terminal ada pada menyambung perintah kecil menjadi alur kerja. Tiap perintah melakukan satu hal, dan pipe serta redirect menghubungkannya. Agent memakai teknik ini terus-menerus, jadi kamu perlu bisa membacanya.
+
+## Pipe: keluaran jadi masukan
+
+Setiap program punya tiga saluran standar: masukan (stdin), keluaran (stdout), dan keluaran error (stderr). Tanda pipe `|` menyambungkan stdout program kiri ke stdin program kanan. Jadi `ls | wc -l` menghitung jumlah file: `ls` mencetak daftar, dan `wc -l` menghitung barisnya.
+
+Pipe bisa dirangkai sepanjang yang kamu mau. Contoh berikut menjawab pertanyaan "tiga kata apa yang paling sering muncul?" dengan lima perintah sederhana. Opsi `LC_ALL=C` membuat urutan sort sama di semua komputer, yang penting kalau hasilnya ingin dibandingkan.
+
+```bash
+cat > kata.txt <<'EOF'
+kopi teh kopi susu kopi
+teh susu kopi teh gula
+EOF
+tr ' ' '\n' < kata.txt | LC_ALL=C sort | uniq -c | sort -rn | head -n 3
+```
+
+```text
+      4 kopi
+      3 teh
+      2 susu
+```
+
+`tr` mengganti spasi dengan baris baru supaya satu kata per baris. Lalu `sort` mengelompokkan, `uniq -c` menghitung, `sort -rn` mengurutkan dari angka terbesar, dan `head` mengambil tiga teratas. Membaca pipe selalu dari kiri ke kanan, satu tahap pada satu waktu.
+
+## Redirect: keluaran ke file
+
+Tanda `>` mengalihkan stdout ke file, dan menimpa isinya kalau file sudah ada. Tanda `>>` menambahkan ke akhir file. Perbedaan satu karakter ini penting: salah memakai `>` di file yang berisi data berharga menghapusnya tanpa peringatan. Redirect `<` bekerja sebaliknya, membaca masukan dari file, seperti pada `tr` di atas.
+
+```bash
+echo "baris pertama" > catatan.txt
+echo "baris kedua" >> catatan.txt
+echo "ditimpa" > catatan.txt
+cat catatan.txt
+```
+
+```text
+ditimpa
+```
+
+Dua baris pertama ditulis, tapi perintah ketiga memakai `>` sehingga semuanya diganti. Hanya "ditimpa" yang tersisa.
+
+## Error dan /dev/null
+
+Pesan error dikirim lewat saluran terpisah, stderr, dan ditulis dengan `2>`. Ini berguna untuk memisahkan hasil dari masalah. Operator `2>&1` menggabungkan stderr ke stdout. File khusus `/dev/null` membuang apa pun yang ditulis ke sana, dipakai saat kamu nggak peduli pada keluaran tertentu.
+
+```bash
+ls tidak-ada 2> error.txt
+echo "exit code: $?"
+cat error.txt
+ls tidak-ada 2> /dev/null
+echo "exit code: $?"
+```
+
+```text
+exit code: 2
+ls: cannot access 'tidak-ada': No such file or directory
+exit code: 2
+```
+
+Perhatikan bahwa exit code tetap bukan nol walau pesan errornya dibuang. Membuang error ke `/dev/null` menyembunyikan masalah dari layar, tapi nggak menghilangkan masalahnya. Waspadai pola `perintah 2>/dev/null || true` yang dipakai agent: ia membuat kegagalan tampak berhasil.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Cari `>` di perintah yang diusulkan agent, dan lihat file apa yang ditimpa. Kalau targetnya file yang sudah ada dan penting, seperti konfigurasi atau `.env`, minta diganti dengan `>>` atau tulis ke file baru dulu. Cari juga `2>/dev/null` yang menyembunyikan error.
+</Aside>
+
+## Ringkasan
+
+- Pipe `|` menyambungkan keluaran satu perintah ke masukan perintah berikutnya.
+- `>` menimpa file, `>>` menambahkan, `<` membaca dari file.
+- `2>` menangkap error, dan `2>&1` menggabungkannya dengan keluaran biasa.
+- `/dev/null` membuang keluaran, tapi nggak menghilangkan masalahnya.

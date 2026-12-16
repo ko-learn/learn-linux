@@ -1,0 +1,74 @@
+---
+title: Shell dan Direktori Kerja
+description: Apa itu shell, anatomi sebuah perintah, dan cara berpindah antar direktori dengan pwd, ls, cd, dan mkdir, dasar dari semua yang dijalankan AI agent di terminalmu.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Saat AI agent "menjalankan perintah", yang terjadi ialah mengetik baris teks di shell, lalu membaca hasilnya. Kalau kamu paham baris itu, kamu paham apa yang dilakukan agent.
+
+## Shell dan terminal
+
+Terminal ialah jendela tempat kamu mengetik. Shell ialah program di dalamnya yang membaca perintahmu, menjalankannya, dan menampilkan hasilnya. Shell yang paling umum bernama Bash. Di Linux dan macOS ia sudah ada, dan di Windows kamu bisa memakai Git Bash atau WSL. Semua contoh di situs ini memakai Bash.
+
+Sebuah perintah punya tiga bagian: nama program, opsi yang diawali tanda minus, dan argumen yang menyebut targetnya. Pada `ls -l latihan`, `ls` ialah programnya, `-l` opsinya, dan `latihan` argumennya. Hampir semua perintah punya opsi `--help` yang menampilkan cara pakainya, jadi kamu jarang perlu menghafal.
+
+## Di mana aku?
+
+Shell selalu berada di satu direktori, yang disebut direktori kerja. Perintah `pwd` menampilkannya. Hampir semua perintah bekerja relatif terhadap direktori ini, jadi salah direktori bisa berarti salah file. Itu alasan pertama kamu perlu selalu tahu posisimu, dan alasan agent sering menjalankan `pwd` di awal.
+
+```bash
+pwd
+mkdir -p latihan/belanja
+cd latihan
+pwd
+ls
+```
+
+```text
+/home/kamu
+/home/kamu/latihan
+belanja
+```
+
+`mkdir -p` membuat folder bersarang sekaligus, dan nggak protes kalau foldernya sudah ada. `cd` berpindah direktori, dan `ls` menampilkan isinya. Setelah `cd latihan`, `pwd` menunjukkan posisi baru.
+
+## Path absolut dan relatif
+
+Path yang diawali garis miring, seperti `/home/kamu/latihan`, disebut absolut: jalurnya dihitung dari akar sistem. Path tanpa garis miring di depan, seperti `belanja`, disebut relatif: dihitung dari direktori kerja. Dua simbol khusus perlu kamu kenal. Satu titik `.` berarti direktori sekarang, dan dua titik `..` berarti satu tingkat di atasnya. Tanda `~` berarti direktori home milikmu.
+
+```bash
+cd ~
+cd latihan/belanja
+pwd
+cd ..
+pwd
+cd ~
+pwd
+```
+
+```text
+/home/kamu/latihan/belanja
+/home/kamu/latihan
+/home/kamu
+```
+
+Perhatikan bahwa `cd` tanpa argumen juga membawamu ke home. Saat tersesat di terminal, `cd` lalu `pwd` mengembalikanmu ke titik yang jelas.
+
+## Membaca bantuan
+
+Kalau lupa opsi, tanyakan ke programnya sendiri. Cara cepat ialah `ls --help`, yang mencetak ringkasan di terminal. Di Linux dan macOS ada juga `man ls` untuk halaman manual yang lebih lengkap. Membiasakan diri membaca bantuan jauh lebih berguna daripada menyalin perintah dari internet tanpa paham artinya, apalagi perintah yang disarankan agent.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Saat agent menampilkan perintah, perhatikan dua hal pertama: di direktori mana perintah itu jalan, dan path mana yang disentuhnya. Perintah yang sama bisa aman di folder proyek dan merusak di folder home. Minta agent menjalankan `pwd` kalau kamu ragu.
+</Aside>
+
+## Ringkasan
+
+- Shell membaca perintahmu dan menjalankannya, dan terminal cuma jendelanya.
+- Perintah terdiri dari program, opsi, dan argumen.
+- `pwd` menampilkan direktori kerja, `cd` berpindah, `ls` menampilkan isi.
+- Path absolut diawali `/`, path relatif dihitung dari direktori kerja.
+- Gunakan `--help` untuk membaca cara pakai sebuah perintah.

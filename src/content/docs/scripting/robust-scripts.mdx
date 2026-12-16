@@ -1,0 +1,100 @@
+---
+title: Skrip yang Tahan Banting
+description: Menjaga skrip tetap aman dengan set -euo pipefail, trap untuk membersihkan file sementara, dan pemeriksaan variabel kosong sebelum perintah yang merusak.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Secara bawaan, Bash lanjut ke baris berikutnya walau satu baris gagal. Untuk skrip pendek itu nyaman, tapi untuk skrip yang menghapus atau memindahkan file, itu berbahaya. Bab ini menunjukkan cara membuat skrip berhenti saat ada yang salah.
+
+## Berhenti saat gagal
+
+Tiga opsi membuat skrip jauh lebih ketat. `set -e` menghentikan skrip begitu sebuah perintah gagal. `set -u` menghentikan skrip kalau memakai variabel yang belum diisi. `set -o pipefail` membuat pipe dianggap gagal kalau salah satu bagiannya gagal, bukan hanya bagian terakhir. Biasanya ketiganya ditulis sekaligus sebagai `set -euo pipefail` di awal skrip.
+
+```bash
+cat > tanpa.sh <<'EOF'
+#!/bin/bash
+echo "mulai"
+false
+echo "tetap lanjut"
+EOF
+cat > dengan.sh <<'EOF'
+#!/bin/bash
+set -euo pipefail
+echo "mulai"
+false
+echo "nggak akan tercetak"
+EOF
+bash tanpa.sh; echo "exit: $?"
+bash dengan.sh; echo "exit: $?"
+```
+
+```text
+mulai
+tetap lanjut
+exit: 0
+mulai
+exit: 1
+```
+
+Skrip pertama terus berjalan walau `false` gagal. Skrip kedua berhenti di sana dan mengembalikan kode 1. Dalam skrip yang menghapus sesuatu, selisih itu bisa jadi pembeda antara kerusakan kecil dan kerusakan besar.
+
+## Variabel kosong yang berbahaya
+
+Contoh klasik: `rm -rf "$DIR/"` saat `DIR` kosong menjadi `rm -rf /`. Dengan `set -u`, variabel yang belum diisi menghentikan skrip. Untuk lebih tegas, `${DIR:?pesan}` menolak nilai kosong dengan pesan yang jelas.
+
+```bash
+cat > bersih.sh <<'EOF'
+#!/bin/bash
+set -euo pipefail
+TARGET="${1:?usage: bersih.sh DIR}"
+echo "akan membersihkan: $TARGET/"
+EOF
+bash bersih.sh 2>&1 | sed 's/^bersih.sh: line [0-9]*: 1: //'
+bash bersih.sh build
+```
+
+```text
+usage: bersih.sh DIR
+akan membersihkan: build/
+```
+
+Tanpa argumen, skrip berhenti sebelum sempat melakukan apa pun. Dengan argumen, ia lanjut. Pola `${1:?...}` murah dipasang dan menyelamatkan banyak masalah.
+
+## Membersihkan dengan trap
+
+Skrip yang membuat file sementara sebaiknya menghapusnya sendiri, juga saat gagal di tengah jalan. `trap 'perintah' EXIT` menjalankan perintah itu setiap kali skrip selesai, apa pun penyebabnya.
+
+```bash
+cat > sementara.sh <<'EOF'
+#!/bin/bash
+set -euo pipefail
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+echo "bekerja di folder sementara"
+test -d "$WORK" && echo "folder ada"
+false
+EOF
+bash sementara.sh; echo "exit: $?"
+```
+
+```text
+bekerja di folder sementara
+folder ada
+exit: 1
+```
+
+Skrip gagal di `false`, tapi `trap` tetap menghapus folder sementaranya. Kamu bisa memeriksa dengan `ls /tmp` bahwa nggak ada sisa.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Cek apakah skrip buatan agent punya `set -euo pipefail` dan apakah setiap `rm -rf` memakai variabel yang dijaga `:?`. Cari juga `|| true` yang membungkam error. Skrip tanpa pengaman ini sebaiknya diperbaiki sebelum disetujui.
+</Aside>
+
+## Ringkasan
+
+- `set -euo pipefail` membuat skrip berhenti saat ada kegagalan atau variabel kosong.
+- `${VAR:?pesan}` menolak variabel kosong sebelum perintah yang merusak.
+- `trap '...' EXIT` membersihkan file sementara, termasuk saat skrip gagal.
+- Skrip yang menghapus atau memindahkan file wajib punya pengaman ini.
