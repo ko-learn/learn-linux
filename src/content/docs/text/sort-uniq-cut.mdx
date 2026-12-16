@@ -50,6 +50,8 @@ Kolom kedua berisi alamat IP. Kamu juga bisa mengambil beberapa kolom sekaligus,
 
 `sort` mengurutkan baris. `uniq` membuang baris yang sama, tapi hanya yang bersebelahan, jadi hampir selalu dipasang setelah `sort`. Ini kesalahan umum: `uniq` tanpa `sort` terlihat jalan tapi hasilnya nggak lengkap.
 
+![Rangkaian pipa untuk menghitung kemunculan](../../../assets/diagrams/sort-pipeline.svg)
+
 ```bash
 cut -d' ' -f2 akses.log | sort | uniq
 ```

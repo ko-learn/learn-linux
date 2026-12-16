@@ -34,6 +34,8 @@ Cara mengedit jadwalmu ialah `crontab -e`, dan `crontab -l` menampilkan isinya. 
 
 Tugas cron berjalan dengan lingkungan yang jauh lebih sederhana daripada terminalmu. `PATH` pendek, variabel dari `.bashrc` nggak dimuat, dan direktori kerjanya biasanya folder rumah. Akibatnya, perintah yang berjalan lancar di terminal bisa gagal diam-diam di cron.
 
+![Alur tugas cron](../../../assets/diagrams/cron-flow.svg)
+
 Tiga kebiasaan menghindarinya. Pakai path lengkap untuk perintah dan berkas, misalnya `/usr/bin/python3`. Masuk ke direktori yang benar di awal skrip. Dan jangan mengandalkan variabel yang cuma ada di sesi interaktifmu.
 
 ## Selalu catat hasilnya

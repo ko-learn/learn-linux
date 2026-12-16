@@ -1,0 +1,45 @@
+<svg width="891pt" height="561pt"
+ viewBox="0.00 0.00 891.00 561.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 532.01)">
+<title>G</title>
+<text xml:space="preserve" text-anchor="middle" x="416.72" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Uji skrip dengan env &#45;i sebelum dijadwalkan</text>
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M182.69,-308.4C182.69,-308.4 12.18,-308.4 12.18,-308.4 6.18,-308.4 0.18,-302.4 0.18,-296.4 0.18,-296.4 0.18,-241.2 0.18,-241.2 0.18,-235.2 6.18,-229.2 12.18,-229.2 12.18,-229.2 182.69,-229.2 182.69,-229.2 188.69,-229.2 194.69,-235.2 194.69,-241.2 194.69,-241.2 194.69,-296.4 194.69,-296.4 194.69,-302.4 188.69,-308.4 182.69,-308.4"/>
+<text xml:space="preserve" text-anchor="middle" x="97.43" y="-259.8" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Jadwal cron</text>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M432.12,-326.4C432.12,-326.4 260.75,-326.4 260.75,-326.4 254.75,-326.4 248.75,-320.4 248.75,-314.4 248.75,-314.4 248.75,-223.2 248.75,-223.2 248.75,-217.2 254.75,-211.2 260.75,-211.2 260.75,-211.2 432.12,-211.2 432.12,-211.2 438.12,-211.2 444.12,-217.2 444.12,-223.2 444.12,-223.2 444.12,-314.4 444.12,-314.4 444.12,-320.4 438.12,-326.4 432.12,-326.4"/>
+<text xml:space="preserve" text-anchor="middle" x="346.43" y="-277.8" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Lingkungan</text>
+<text xml:space="preserve" text-anchor="middle" x="346.43" y="-241.8" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">minimal</text>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#6b9b27" stroke-width="3" d="M196.05,-268.8C207.51,-268.8 219.28,-268.8 230.94,-268.8"/>
+<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="230.77,-273 242.77,-268.8 230.77,-264.6 230.77,-273"/>
+</g>
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M632.94,-326.4C632.94,-326.4 509.93,-326.4 509.93,-326.4 503.93,-326.4 497.93,-320.4 497.93,-314.4 497.93,-314.4 497.93,-223.2 497.93,-223.2 497.93,-217.2 503.93,-211.2 509.93,-211.2 509.93,-211.2 632.94,-211.2 632.94,-211.2 638.94,-211.2 644.94,-217.2 644.94,-223.2 644.94,-223.2 644.94,-314.4 644.94,-314.4 644.94,-320.4 638.94,-326.4 632.94,-326.4"/>
+<text xml:space="preserve" text-anchor="middle" x="571.43" y="-277.8" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Skrip</text>
+<text xml:space="preserve" text-anchor="middle" x="571.43" y="-241.8" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">berjalan</text>
+</g>
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#6b9b27" stroke-width="3" d="M445.57,-268.8C457.11,-268.8 468.85,-268.8 480.27,-268.8"/>
+<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="480.19,-273 492.19,-268.8 480.19,-264.6 480.19,-273"/>
+</g>
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M821.7,-326.4C821.7,-326.4 711.16,-326.4 711.16,-326.4 705.16,-326.4 699.16,-320.4 699.16,-314.4 699.16,-314.4 699.16,-223.2 699.16,-223.2 699.16,-217.2 705.16,-211.2 711.16,-211.2 711.16,-211.2 821.7,-211.2 821.7,-211.2 827.7,-211.2 833.7,-217.2 833.7,-223.2 833.7,-223.2 833.7,-314.4 833.7,-314.4 833.7,-320.4 827.7,-326.4 821.7,-326.4"/>
+<text xml:space="preserve" text-anchor="middle" x="766.43" y="-277.8" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Log ke</text>
+<text xml:space="preserve" text-anchor="middle" x="766.43" y="-241.8" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">berkas</text>
+</g>
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#6b9b27" stroke-width="3" d="M646.23,-268.8C657.73,-268.8 669.68,-268.8 681.39,-268.8"/>
+<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="681.16,-273 693.16,-268.8 681.16,-264.6 681.16,-273"/>
+</g>
+</g>
+</svg>
