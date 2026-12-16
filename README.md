@@ -1,6 +1,6 @@
 # Learn Linux
 
-An English-language website: Terminal dan shell. Each chapter provides a concise explanation, small runnable examples together with their expected output, and a summary.
+An English-language website: The terminal and the shell. Each chapter provides a concise explanation, small runnable examples together with their expected output, and a summary.
 
 Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The site is published at https://ko-learn.github.io/learn-linux/.
 

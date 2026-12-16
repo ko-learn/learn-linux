@@ -1,45 +1,45 @@
-<svg width="891pt" height="561pt"
- viewBox="0.00 0.00 891.00 561.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 532.01)">
+<svg width="909pt" height="571pt"
+ viewBox="0.00 0.00 909.00 571.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 541.88)">
 <title>G</title>
-<text xml:space="preserve" text-anchor="middle" x="416.72" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Uji skrip dengan env &#45;i sebelum dijadwalkan</text>
+<text xml:space="preserve" text-anchor="middle" x="425.49" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Test the script with env &#45;i before scheduling it</text>
 <g id="node1" class="node">
 <title>n0</title>
-<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M182.69,-308.4C182.69,-308.4 12.18,-308.4 12.18,-308.4 6.18,-308.4 0.18,-302.4 0.18,-296.4 0.18,-296.4 0.18,-241.2 0.18,-241.2 0.18,-235.2 6.18,-229.2 12.18,-229.2 12.18,-229.2 182.69,-229.2 182.69,-229.2 188.69,-229.2 194.69,-235.2 194.69,-241.2 194.69,-241.2 194.69,-296.4 194.69,-296.4 194.69,-302.4 188.69,-308.4 182.69,-308.4"/>
-<text xml:space="preserve" text-anchor="middle" x="97.43" y="-259.8" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Jadwal cron</text>
+<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M143.66,-331.34C143.66,-331.34 12.3,-331.34 12.3,-331.34 6.3,-331.34 0.3,-325.34 0.3,-319.34 0.3,-319.34 0.3,-228.14 0.3,-228.14 0.3,-222.14 6.3,-216.14 12.3,-216.14 12.3,-216.14 143.66,-216.14 143.66,-216.14 149.66,-216.14 155.66,-222.14 155.66,-228.14 155.66,-228.14 155.66,-319.34 155.66,-319.34 155.66,-325.34 149.66,-331.34 143.66,-331.34"/>
+<text xml:space="preserve" text-anchor="middle" x="77.98" y="-282.74" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Cron</text>
+<text xml:space="preserve" text-anchor="middle" x="77.98" y="-246.74" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">schedule</text>
 </g>
 <g id="node2" class="node">
 <title>n1</title>
-<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M432.12,-326.4C432.12,-326.4 260.75,-326.4 260.75,-326.4 254.75,-326.4 248.75,-320.4 248.75,-314.4 248.75,-314.4 248.75,-223.2 248.75,-223.2 248.75,-217.2 254.75,-211.2 260.75,-211.2 260.75,-211.2 432.12,-211.2 432.12,-211.2 438.12,-211.2 444.12,-217.2 444.12,-223.2 444.12,-223.2 444.12,-314.4 444.12,-314.4 444.12,-320.4 438.12,-326.4 432.12,-326.4"/>
-<text xml:space="preserve" text-anchor="middle" x="346.43" y="-277.8" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Lingkungan</text>
-<text xml:space="preserve" text-anchor="middle" x="346.43" y="-241.8" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">minimal</text>
+<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M399,-331.34C399,-331.34 220.97,-331.34 220.97,-331.34 214.97,-331.34 208.97,-325.34 208.97,-319.34 208.97,-319.34 208.97,-228.14 208.97,-228.14 208.97,-222.14 214.97,-216.14 220.97,-216.14 220.97,-216.14 399,-216.14 399,-216.14 405,-216.14 411,-222.14 411,-228.14 411,-228.14 411,-319.34 411,-319.34 411,-325.34 405,-331.34 399,-331.34"/>
+<text xml:space="preserve" text-anchor="middle" x="309.98" y="-282.74" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Minimal</text>
+<text xml:space="preserve" text-anchor="middle" x="309.98" y="-246.74" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">environment</text>
 </g>
 <g id="edge1" class="edge">
 <title>n0&#45;&gt;n1</title>
-<path fill="none" stroke="#6b9b27" stroke-width="3" d="M196.05,-268.8C207.51,-268.8 219.28,-268.8 230.94,-268.8"/>
-<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="230.77,-273 242.77,-268.8 230.77,-264.6 230.77,-273"/>
+<path fill="none" stroke="#6b9b27" stroke-width="3" d="M156.85,-273.74C167.92,-273.74 179.51,-273.74 191.13,-273.74"/>
+<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="191.01,-277.94 203.01,-273.74 191.01,-269.54 191.01,-277.94"/>
 </g>
 <g id="node3" class="node">
 <title>n2</title>
-<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M632.94,-326.4C632.94,-326.4 509.93,-326.4 509.93,-326.4 503.93,-326.4 497.93,-320.4 497.93,-314.4 497.93,-314.4 497.93,-223.2 497.93,-223.2 497.93,-217.2 503.93,-211.2 509.93,-211.2 509.93,-211.2 632.94,-211.2 632.94,-211.2 638.94,-211.2 644.94,-217.2 644.94,-223.2 644.94,-223.2 644.94,-314.4 644.94,-314.4 644.94,-320.4 638.94,-326.4 632.94,-326.4"/>
-<text xml:space="preserve" text-anchor="middle" x="571.43" y="-277.8" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Skrip</text>
-<text xml:space="preserve" text-anchor="middle" x="571.43" y="-241.8" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">berjalan</text>
+<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M634.6,-313.34C634.6,-313.34 477.37,-313.34 477.37,-313.34 471.37,-313.34 465.37,-307.34 465.37,-301.34 465.37,-301.34 465.37,-246.14 465.37,-246.14 465.37,-240.14 471.37,-234.14 477.37,-234.14 477.37,-234.14 634.6,-234.14 634.6,-234.14 640.6,-234.14 646.6,-240.14 646.6,-246.14 646.6,-246.14 646.6,-301.34 646.6,-301.34 646.6,-307.34 640.6,-313.34 634.6,-313.34"/>
+<text xml:space="preserve" text-anchor="middle" x="555.98" y="-264.74" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Script runs</text>
 </g>
 <g id="edge2" class="edge">
 <title>n1&#45;&gt;n2</title>
-<path fill="none" stroke="#6b9b27" stroke-width="3" d="M445.57,-268.8C457.11,-268.8 468.85,-268.8 480.27,-268.8"/>
-<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="480.19,-273 492.19,-268.8 480.19,-264.6 480.19,-273"/>
+<path fill="none" stroke="#6b9b27" stroke-width="3" d="M412.34,-273.74C424,-273.74 435.92,-273.74 447.65,-273.74"/>
+<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="447.53,-277.94 459.53,-273.74 447.53,-269.54 447.53,-277.94"/>
 </g>
 <g id="node4" class="node">
 <title>n3</title>
-<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M821.7,-326.4C821.7,-326.4 711.16,-326.4 711.16,-326.4 705.16,-326.4 699.16,-320.4 699.16,-314.4 699.16,-314.4 699.16,-223.2 699.16,-223.2 699.16,-217.2 705.16,-211.2 711.16,-211.2 711.16,-211.2 821.7,-211.2 821.7,-211.2 827.7,-211.2 833.7,-217.2 833.7,-223.2 833.7,-223.2 833.7,-314.4 833.7,-314.4 833.7,-320.4 827.7,-326.4 821.7,-326.4"/>
-<text xml:space="preserve" text-anchor="middle" x="766.43" y="-277.8" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Log ke</text>
-<text xml:space="preserve" text-anchor="middle" x="766.43" y="-241.8" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">berkas</text>
+<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M839.17,-331.34C839.17,-331.34 712.8,-331.34 712.8,-331.34 706.8,-331.34 700.8,-325.34 700.8,-319.34 700.8,-319.34 700.8,-228.14 700.8,-228.14 700.8,-222.14 706.8,-216.14 712.8,-216.14 712.8,-216.14 839.17,-216.14 839.17,-216.14 845.17,-216.14 851.17,-222.14 851.17,-228.14 851.17,-228.14 851.17,-319.34 851.17,-319.34 851.17,-325.34 845.17,-331.34 839.17,-331.34"/>
+<text xml:space="preserve" text-anchor="middle" x="775.98" y="-282.74" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Log to a</text>
+<text xml:space="preserve" text-anchor="middle" x="775.98" y="-246.74" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">file</text>
 </g>
 <g id="edge3" class="edge">
 <title>n2&#45;&gt;n3</title>
-<path fill="none" stroke="#6b9b27" stroke-width="3" d="M646.23,-268.8C657.73,-268.8 669.68,-268.8 681.39,-268.8"/>
-<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="681.16,-273 693.16,-268.8 681.16,-264.6 681.16,-273"/>
+<path fill="none" stroke="#6b9b27" stroke-width="3" d="M647.86,-273.74C659.53,-273.74 671.49,-273.74 683.17,-273.74"/>
+<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="682.92,-277.94 694.92,-273.74 682.92,-269.54 682.92,-277.94"/>
 </g>
 </g>
 </svg>

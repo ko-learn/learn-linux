@@ -1,63 +1,63 @@
-<svg width="1212pt" height="741pt"
- viewBox="0.00 0.00 1212.00 741.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 712.29)">
+<svg width="1167pt" height="716pt"
+ viewBox="0.00 0.00 1167.00 716.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 687.43)">
 <title>G</title>
-<text xml:space="preserve" text-anchor="middle" x="576.97" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Tiap tahap menerima keluaran tahap sebelumnya</text>
+<text xml:space="preserve" text-anchor="middle" x="554.87" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Each stage reads the output of the stage before it</text>
 <g id="node1" class="node">
 <title>n0</title>
-<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M167.71,-398.55C167.71,-398.55 12.17,-398.55 12.17,-398.55 6.17,-398.55 0.17,-392.55 0.17,-386.55 0.17,-386.55 0.17,-331.35 0.17,-331.35 0.17,-325.35 6.17,-319.35 12.17,-319.35 12.17,-319.35 167.71,-319.35 167.71,-319.35 173.71,-319.35 179.71,-325.35 179.71,-331.35 179.71,-331.35 179.71,-386.55 179.71,-386.55 179.71,-392.55 173.71,-398.55 167.71,-398.55"/>
-<text xml:space="preserve" text-anchor="middle" x="89.94" y="-349.95" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Berkas log</text>
+<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M133.85,-386.12C133.85,-386.12 11.65,-386.12 11.65,-386.12 5.65,-386.12 -0.35,-380.12 -0.35,-374.12 -0.35,-374.12 -0.35,-318.92 -0.35,-318.92 -0.35,-312.92 5.65,-306.92 11.65,-306.92 11.65,-306.92 133.85,-306.92 133.85,-306.92 139.85,-306.92 145.85,-312.92 145.85,-318.92 145.85,-318.92 145.85,-374.12 145.85,-374.12 145.85,-380.12 139.85,-386.12 133.85,-386.12"/>
+<text xml:space="preserve" text-anchor="middle" x="72.75" y="-337.52" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Log file</text>
 </g>
 <g id="node2" class="node">
 <title>n1</title>
-<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M392.55,-416.55C392.55,-416.55 245.34,-416.55 245.34,-416.55 239.34,-416.55 233.34,-410.55 233.34,-404.55 233.34,-404.55 233.34,-313.35 233.34,-313.35 233.34,-307.35 239.34,-301.35 245.34,-301.35 245.34,-301.35 392.55,-301.35 392.55,-301.35 398.55,-301.35 404.55,-307.35 404.55,-313.35 404.55,-313.35 404.55,-404.55 404.55,-404.55 404.55,-410.55 398.55,-416.55 392.55,-416.55"/>
-<text xml:space="preserve" text-anchor="middle" x="318.94" y="-367.95" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">cut: ambil</text>
-<text xml:space="preserve" text-anchor="middle" x="318.94" y="-331.95" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">kolom</text>
+<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M361.58,-404.12C361.58,-404.12 211.92,-404.12 211.92,-404.12 205.92,-404.12 199.92,-398.12 199.92,-392.12 199.92,-392.12 199.92,-300.92 199.92,-300.92 199.92,-294.92 205.92,-288.92 211.92,-288.92 211.92,-288.92 361.58,-288.92 361.58,-288.92 367.58,-288.92 373.58,-294.92 373.58,-300.92 373.58,-300.92 373.58,-392.12 373.58,-392.12 373.58,-398.12 367.58,-404.12 361.58,-404.12"/>
+<text xml:space="preserve" text-anchor="middle" x="286.75" y="-355.52" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">cut: take a</text>
+<text xml:space="preserve" text-anchor="middle" x="286.75" y="-319.52" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">column</text>
 </g>
 <g id="edge1" class="edge">
 <title>n0&#45;&gt;n1</title>
-<path fill="none" stroke="#6b9b27" stroke-width="3" d="M180.99,-358.95C192.43,-358.95 204.2,-358.95 215.82,-358.95"/>
-<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="215.54,-363.15 227.54,-358.95 215.54,-354.75 215.54,-363.15"/>
+<path fill="none" stroke="#6b9b27" stroke-width="3" d="M147.3,-346.52C158.52,-346.52 170.27,-346.52 181.99,-346.52"/>
+<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="181.93,-350.72 193.93,-346.52 181.93,-342.32 181.93,-350.72"/>
 </g>
 <g id="node3" class="node">
 <title>n2</title>
-<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M542.64,-398.55C542.64,-398.55 471.24,-398.55 471.24,-398.55 465.24,-398.55 459.24,-392.55 459.24,-386.55 459.24,-386.55 459.24,-331.35 459.24,-331.35 459.24,-325.35 465.24,-319.35 471.24,-319.35 471.24,-319.35 542.64,-319.35 542.64,-319.35 548.64,-319.35 554.64,-325.35 554.64,-331.35 554.64,-331.35 554.64,-386.55 554.64,-386.55 554.64,-392.55 548.64,-398.55 542.64,-398.55"/>
-<text xml:space="preserve" text-anchor="middle" x="506.94" y="-349.95" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">sort</text>
+<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M511.45,-386.12C511.45,-386.12 440.05,-386.12 440.05,-386.12 434.05,-386.12 428.05,-380.12 428.05,-374.12 428.05,-374.12 428.05,-318.92 428.05,-318.92 428.05,-312.92 434.05,-306.92 440.05,-306.92 440.05,-306.92 511.45,-306.92 511.45,-306.92 517.45,-306.92 523.45,-312.92 523.45,-318.92 523.45,-318.92 523.45,-374.12 523.45,-374.12 523.45,-380.12 517.45,-386.12 511.45,-386.12"/>
+<text xml:space="preserve" text-anchor="middle" x="475.75" y="-337.52" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">sort</text>
 </g>
 <g id="edge2" class="edge">
 <title>n1&#45;&gt;n2</title>
-<path fill="none" stroke="#6b9b27" stroke-width="3" d="M405.87,-358.95C417.89,-358.95 430.07,-358.95 441.6,-358.95"/>
-<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="441.39,-363.15 453.39,-358.95 441.39,-354.75 441.39,-363.15"/>
+<path fill="none" stroke="#6b9b27" stroke-width="3" d="M374.95,-346.52C386.92,-346.52 399.02,-346.52 410.47,-346.52"/>
+<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="410.15,-350.72 422.15,-346.52 410.15,-342.32 410.15,-350.72"/>
 </g>
 <g id="node4" class="node">
 <title>n3</title>
-<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M730.21,-398.55C730.21,-398.55 619.67,-398.55 619.67,-398.55 613.67,-398.55 607.67,-392.55 607.67,-386.55 607.67,-386.55 607.67,-331.35 607.67,-331.35 607.67,-325.35 613.67,-319.35 619.67,-319.35 619.67,-319.35 730.21,-319.35 730.21,-319.35 736.21,-319.35 742.21,-325.35 742.21,-331.35 742.21,-331.35 742.21,-386.55 742.21,-386.55 742.21,-392.55 736.21,-398.55 730.21,-398.55"/>
-<text xml:space="preserve" text-anchor="middle" x="674.94" y="-349.95" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">uniq &#45;c</text>
+<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M700.02,-386.12C700.02,-386.12 589.48,-386.12 589.48,-386.12 583.48,-386.12 577.48,-380.12 577.48,-374.12 577.48,-374.12 577.48,-318.92 577.48,-318.92 577.48,-312.92 583.48,-306.92 589.48,-306.92 589.48,-306.92 700.02,-306.92 700.02,-306.92 706.02,-306.92 712.02,-312.92 712.02,-318.92 712.02,-318.92 712.02,-374.12 712.02,-374.12 712.02,-380.12 706.02,-386.12 700.02,-386.12"/>
+<text xml:space="preserve" text-anchor="middle" x="644.75" y="-337.52" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">uniq &#45;c</text>
 </g>
 <g id="edge3" class="edge">
 <title>n2&#45;&gt;n3</title>
-<path fill="none" stroke="#6b9b27" stroke-width="3" d="M555.96,-358.95C566.63,-358.95 578.25,-358.95 589.9,-358.95"/>
-<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="589.74,-363.15 601.74,-358.95 589.74,-354.75 589.74,-363.15"/>
+<path fill="none" stroke="#6b9b27" stroke-width="3" d="M524.6,-346.52C535.67,-346.52 547.76,-346.52 559.87,-346.52"/>
+<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="559.75,-350.72 571.75,-346.52 559.75,-342.32 559.75,-350.72"/>
 </g>
 <g id="node5" class="node">
 <title>n4</title>
-<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M922.88,-398.55C922.88,-398.55 809,-398.55 809,-398.55 803,-398.55 797,-392.55 797,-386.55 797,-386.55 797,-331.35 797,-331.35 797,-325.35 803,-319.35 809,-319.35 809,-319.35 922.88,-319.35 922.88,-319.35 928.88,-319.35 934.88,-325.35 934.88,-331.35 934.88,-331.35 934.88,-386.55 934.88,-386.55 934.88,-392.55 928.88,-398.55 922.88,-398.55"/>
-<text xml:space="preserve" text-anchor="middle" x="865.94" y="-349.95" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">sort &#45;rn</text>
+<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M891.69,-386.12C891.69,-386.12 777.81,-386.12 777.81,-386.12 771.81,-386.12 765.81,-380.12 765.81,-374.12 765.81,-374.12 765.81,-318.92 765.81,-318.92 765.81,-312.92 771.81,-306.92 777.81,-306.92 777.81,-306.92 891.69,-306.92 891.69,-306.92 897.69,-306.92 903.69,-312.92 903.69,-318.92 903.69,-318.92 903.69,-374.12 903.69,-374.12 903.69,-380.12 897.69,-386.12 891.69,-386.12"/>
+<text xml:space="preserve" text-anchor="middle" x="834.75" y="-337.52" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">sort &#45;rn</text>
 </g>
 <g id="edge4" class="edge">
 <title>n3&#45;&gt;n4</title>
-<path fill="none" stroke="#6b9b27" stroke-width="3" d="M743.64,-358.95C755.29,-358.95 767.54,-358.95 779.58,-358.95"/>
-<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="779.27,-363.15 791.27,-358.95 779.27,-354.75 779.27,-363.15"/>
+<path fill="none" stroke="#6b9b27" stroke-width="3" d="M713.36,-346.52C724.66,-346.52 736.52,-346.52 748.2,-346.52"/>
+<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="747.99,-350.72 759.99,-346.52 747.99,-342.32 747.99,-350.72"/>
 </g>
 <g id="node6" class="node">
 <title>n5</title>
-<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M1141.63,-398.55C1141.63,-398.55 1000.26,-398.55 1000.26,-398.55 994.26,-398.55 988.26,-392.55 988.26,-386.55 988.26,-386.55 988.26,-331.35 988.26,-331.35 988.26,-325.35 994.26,-319.35 1000.26,-319.35 1000.26,-319.35 1141.63,-319.35 1141.63,-319.35 1147.63,-319.35 1153.63,-325.35 1153.63,-331.35 1153.63,-331.35 1153.63,-386.55 1153.63,-386.55 1153.63,-392.55 1147.63,-398.55 1141.63,-398.55"/>
-<text xml:space="preserve" text-anchor="middle" x="1070.94" y="-349.95" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Peringkat</text>
+<path fill="#eff8e2" stroke="#6b9b27" stroke-width="3" d="M1097.78,-386.12C1097.78,-386.12 969.72,-386.12 969.72,-386.12 963.72,-386.12 957.72,-380.12 957.72,-374.12 957.72,-374.12 957.72,-318.92 957.72,-318.92 957.72,-312.92 963.72,-306.92 969.72,-306.92 969.72,-306.92 1097.78,-306.92 1097.78,-306.92 1103.78,-306.92 1109.78,-312.92 1109.78,-318.92 1109.78,-318.92 1109.78,-374.12 1109.78,-374.12 1109.78,-380.12 1103.78,-386.12 1097.78,-386.12"/>
+<text xml:space="preserve" text-anchor="middle" x="1033.75" y="-337.52" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Ranking</text>
 </g>
 <g id="edge5" class="edge">
 <title>n4&#45;&gt;n5</title>
-<path fill="none" stroke="#6b9b27" stroke-width="3" d="M936.24,-358.95C947.32,-358.95 958.98,-358.95 970.6,-358.95"/>
-<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="970.4,-363.15 982.4,-358.95 970.4,-354.75 970.4,-363.15"/>
+<path fill="none" stroke="#6b9b27" stroke-width="3" d="M904.93,-346.52C916.23,-346.52 928.1,-346.52 939.86,-346.52"/>
+<polygon fill="#6b9b27" stroke="#6b9b27" stroke-width="3" points="939.81,-350.72 951.81,-346.52 939.81,-342.32 939.81,-350.72"/>
 </g>
 </g>
 </svg>
