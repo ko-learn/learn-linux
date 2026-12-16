@@ -1,90 +1,90 @@
 ---
-title: Proses dan Exit Code
-description: Cara membaca exit code, menyambung perintah dengan && dan ||, menjalankan proses di latar belakang, dan menghentikannya dengan kill.
+title: "Processes and Exit Codes"
+description: "How to read exit codes, connect commands with && and ||, run processes in the background, and stop them with kill."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Setiap perintah yang selesai meninggalkan sebuah angka, yaitu exit code. Angka itulah yang dibaca skrip, CI, dan agent untuk tahu apakah sebuah langkah berhasil. Memahaminya membuatmu bisa membaca log kegagalan dengan benar.
+Every command that finishes leaves behind a number, the exit code. That number is what scripts, CI, and agents read to know whether a step worked. Understanding it lets you read failure logs correctly.
 
-![Ilustrasi untuk bab Proses dan Exit Code](../../../assets/chapter-art/system-processes-exit-codes.svg)
+![Illustration for the chapter Processes and Exit Codes](../../../assets/chapter-art/system-processes-exit-codes.svg)
 
-## Exit code
+## Exit codes
 
-Konvensinya sederhana: 0 berarti berhasil, dan angka lain berarti ada masalah. Nilai terakhir tersimpan di variabel `$?`. Setiap program memilih sendiri arti angka bukan nol, tapi 1 biasanya kegagalan umum. Untuk `grep`, 1 berarti "nggak ada yang cocok" dan 2 berarti error sungguhan, dua hal yang berbeda makna.
+The convention is simple: 0 means success, and any other number means a problem. The last value is kept in the variable `$?`. Each program chooses the meaning of nonzero numbers for itself, but 1 is usually a general failure. For `grep`, 1 means "nothing matched" and 2 means a real error, two things with different meanings.
 
 ```bash
 true
 echo "true -> $?"
 false
 echo "false -> $?"
-echo "kopi teh" > menu.txt
-grep -q kopi menu.txt
-echo "grep kopi -> $?"
-grep -q cokelat menu.txt
-echo "grep cokelat -> $?"
+echo "coffee tea" > menu.txt
+grep -q coffee menu.txt
+echo "grep coffee -> $?"
+grep -q chocolate menu.txt
+echo "grep chocolate -> $?"
 ```
 
 ```text
 true -> 0
 false -> 1
-grep kopi -> 0
-grep cokelat -> 1
+grep coffee -> 0
+grep chocolate -> 1
 ```
 
-Opsi `-q` membuat `grep` diam dan hanya memberi exit code. Itu cara umum memakainya di kondisi `if`.
+The option `-q` makes `grep` quiet and gives only the exit code. That is the usual way to use it in an `if` condition.
 
-## Menyambung berdasarkan hasil
+## Connecting by result
 
-Dua operator memakai exit code. `a && b` menjalankan `b` hanya kalau `a` berhasil. `a || b` menjalankan `b` hanya kalau `a` gagal. Keduanya bisa digabung untuk pola "coba, kalau gagal lakukan yang lain". Operator `&&` penting untuk keamanan: pada `cd folder && rm -rf *`, penghapusan hanya jalan kalau `cd` berhasil. Tanpa `&&`, kalau `cd` gagal, `rm` berjalan di folder yang salah.
+Two operators use the exit code. `a && b` runs `b` only if `a` succeeded. `a || b` runs `b` only if `a` failed. Both can be combined for a "try, and if it fails do something else" pattern. The `&&` operator matters for safety: in `cd folder && rm -rf *`, the deletion only runs if `cd` succeeded. Without `&&`, if `cd` fails, `rm` runs in the wrong folder.
 
 ```bash
-echo "kopi teh" > menu.txt
-grep -q kopi menu.txt && echo "kopi ada"
-grep -q cokelat menu.txt || echo "cokelat nggak ada"
-cd folder-yang-nggak-ada 2>/dev/null && echo "pindah berhasil" || echo "pindah gagal, perintah berikutnya dibatalkan"
+echo "coffee tea" > menu.txt
+grep -q coffee menu.txt && echo "coffee found"
+grep -q chocolate menu.txt || echo "chocolate not found"
+cd no-such-folder 2>/dev/null && echo "moved" || echo "cd failed, next command skipped"
 ```
 
 ```text
-kopi ada
-cokelat nggak ada
-pindah gagal, perintah berikutnya dibatalkan
+coffee found
+chocolate not found
+cd failed, next command skipped
 ```
 
-## Proses di latar belakang
+## Background processes
 
-Tanda `&` di akhir perintah menjalankannya di latar belakang, jadi terminal langsung bisa dipakai lagi. Variabel `$!` menyimpan nomor proses (PID) yang baru dimulai. `kill` mengirim sinyal ke proses itu, dan `wait` menunggu sampai proses selesai lalu mengembalikan exit code-nya. Proses yang dihentikan dengan `kill` biasa berakhir dengan kode 143, yaitu 128 ditambah nomor sinyal 15 (SIGTERM).
+The sign `&` at the end of a command runs it in the background, so the terminal can be used again right away. The variable `$!` holds the process number (PID) that was just started. `kill` sends a signal to that process, and `wait` waits until the process finishes, then returns its exit code. A process stopped with a plain `kill` ends with code 143, which is 128 plus signal number 15 (SIGTERM).
 
 ```bash
 sleep 30 &
 pid=$!
 kill "$pid"
 wait "$pid"
-echo "proses berhenti dengan kode $?"
+echo "process stopped with code $?"
 ```
 
 ```text
-proses berhenti dengan kode 143
+process stopped with code 143
 ```
 
-Sinyal SIGTERM meminta proses berhenti baik-baik, sehingga ia sempat membersihkan diri. Sinyal SIGKILL, yang dikirim dengan `kill -9`, memaksa berhenti seketika tanpa kesempatan itu, jadi simpan sebagai cara terakhir. Menekan Ctrl+C mengirim SIGINT, dan program yang dihentikan begitu biasanya berakhir dengan kode 130.
+The SIGTERM signal asks a process to stop politely, so it has a chance to clean up. The SIGKILL signal, sent with `kill -9`, forces it to stop instantly with no such chance, so keep it as a last resort. Pressing Ctrl+C sends SIGINT, and a program stopped that way usually ends with code 130.
 
-Untuk melihat proses yang berjalan di Linux, pakai `ps aux` atau `top`. Keluarannya bergantung pada mesinmu, jadi contohnya hanya ditampilkan sebagai gambaran.
+To see the processes running on Linux, use `ps aux` or `top`. The output depends on your machine, so the example is only shown as an illustration.
 
 ```text title="Linux"
 $ ps aux | grep node
 sari  4182  0.3  1.2 ... node server.js
 ```
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Saat agent bilang "perintahnya berhasil", minta exit code-nya, atau jalankan sendiri `echo $?` setelahnya. Waspadai pola `|| true` yang memaksa exit code jadi 0, dan server yang dijalankan dengan `&` lalu terlupakan: cek dengan `ps` dan hentikan sebelum menutup sesi.
+<Aside type="tip" title="If an AI agent does the work">
+When an agent says "the command worked", ask for its exit code, or run `echo $?` yourself afterward. Watch out for the `|| true` pattern that forces the exit code to 0, and for servers started with `&` and then forgotten: check with `ps` and stop them before closing the session.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Exit code 0 berarti berhasil, angka lain berarti gagal, dan nilainya ada di `$?`.
-- `&&` menjalankan perintah berikutnya hanya kalau yang sebelumnya berhasil, dan `||` kalau gagal.
-- `&` menjalankan proses di latar belakang, `$!` menyimpan PID-nya.
-- `kill` mengirim SIGTERM, dan `kill -9` memaksa berhenti sebagai cara terakhir.
+- Exit code 0 means success, any other number means failure, and the value is in `$?`.
+- `&&` runs the next command only if the previous one succeeded, and `||` if it failed.
+- `&` runs a process in the background, and `$!` holds its PID.
+- `kill` sends SIGTERM, and `kill -9` forces a stop as a last resort.

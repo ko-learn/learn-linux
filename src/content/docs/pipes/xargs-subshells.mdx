@@ -1,91 +1,91 @@
 ---
-title: xargs dan Substitusi Perintah
-description: Mengubah keluaran satu perintah menjadi argumen perintah lain dengan xargs dan $(...), menangani nama berkas dengan spasi, dan melihat batas rangkaian pipa biasa.
+title: "xargs and Command Substitution"
+description: "Turn the output of one command into the arguments of another with xargs and $(...), handle file names with spaces, and see the limits of a plain chain of pipes."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Pipa meneruskan keluaran sebagai masukan. Tapi banyak perintah, seperti `rm` atau `cp`, nggak membaca masukan, mereka membaca argumen. Di situlah `xargs` dan substitusi perintah berguna.
+A pipe passes output along as input. But many commands, like `rm` or `cp`, don't read input, they read arguments. That is where `xargs` and command substitution are useful.
 
-![Ilustrasi untuk bab xargs dan Substitusi Perintah](../../../assets/chapter-art/pipes-xargs-subshells.svg)
+![Illustration for the chapter xargs and Command Substitution](../../../assets/chapter-art/pipes-xargs-subshells.svg)
 
-## Pipa bukan argumen
+## A pipe is not an argument
 
-Perintah `echo` nggak membaca dari pipa. Kalau kamu menulis `echo halo | cat`, `cat` menerima teks dari masukan. Tapi untuk memberi tahu `rm` berkas mana yang dihapus, nama berkas harus menjadi argumennya. `xargs` mengubah masukan menjadi argumen.
+The command `echo` doesn't read from a pipe. If you write `echo hello | cat`, `cat` receives the text as input. But to tell `rm` which files to delete, the file names have to be its arguments. `xargs` turns input into arguments.
 
 ```bash
 mkdir -p tmp && cd tmp
 touch a.log b.log c.txt
-ls *.log | xargs echo hapus:
+ls *.log | xargs echo delete:
 ```
 
 ```text
-hapus: a.log b.log
+delete: a.log b.log
 ```
 
-`xargs` mengambil nama-nama berkas dari pipa lalu menempelkannya setelah `echo hapus:`. Mengganti `echo` dengan perintah sungguhan menjalankan aksi itu pada semua berkas. Menjalankan dengan `echo` di depan ialah kebiasaan aman: kamu melihat dulu perintah apa yang akan dijalankan.
+`xargs` takes file names from the pipe and attaches them after `echo delete:`. Replacing `echo` with a real command runs that action on all the files. Running with `echo` in front is a safe habit: you see first what command would be run.
 
-## Satu argumen per perintah
+## One argument per command
 
-Opsi `-n 1` memanggil perintah sekali untuk tiap item, bukan sekali untuk semuanya.
+The option `-n 1` calls the command once for each item, instead of once for all of them.
 
 ```bash
-ls *.log | xargs -n 1 echo proses:
+ls *.log | xargs -n 1 echo process:
 ```
 
 ```text
-proses: a.log
-proses: b.log
+process: a.log
+process: b.log
 ```
 
-Itu berguna saat perintahnya hanya menerima satu berkas, seperti banyak alat konversi.
+That is useful when the command only accepts one file, like many conversion tools.
 
-## Nama berkas dengan spasi
+## File names with spaces
 
-Spasi di nama berkas ialah jebakan klasik. `xargs` memecah masukan pada spasi, jadi `laporan akhir.txt` dianggap dua berkas. Solusinya memakai pemisah null: `find` dengan `-print0` dan `xargs` dengan `-0`.
+Spaces in file names are a classic trap. `xargs` splits its input on spaces, so `final report.txt` counts as two files. The fix is to use a null separator: `find` with `-print0` and `xargs` with `-0`.
 
 ```bash
-touch "laporan akhir.txt"
-find . -name "*.txt" -print0 | xargs -0 -n 1 echo berkas:
+touch "final report.txt"
+find . -name "*.txt" -print0 | xargs -0 -n 1 echo file:
 ```
 
 ```text
-berkas: ./c.txt
-berkas: ./laporan akhir.txt
+file: ./c.txt
+file: ./final report.txt
 ```
 
-Dengan pemisah null, nama berkas utuh walau memuat spasi. Setiap kali `xargs` dipasang setelah `find`, biasakan pasangan `-print0` dan `-0`.
+With a null separator, the file name stays whole even if it contains a space. Every time `xargs` is placed after `find`, get used to the pair `-print0` and `-0`.
 
-## Substitusi perintah
+## Command substitution
 
-Cara lain mengubah keluaran menjadi argumen ialah `$(...)`. Shell menjalankan perintah di dalamnya dan menempelkan hasilnya ke tempatnya.
+Another way to turn output into arguments is `$(...)`. The shell runs the command inside and pastes the result in its place.
 
 ```bash
-echo "jumlah baris: $(printf 'a\nb\n' | wc -l)"
-nama="cadangan-$(echo 2026-01-15)"
-echo $nama
+echo "line count: $(printf 'a\nb\n' | wc -l)"
+name="backup-$(echo 2026-01-15)"
+echo $name
 ```
 
 ```text
-jumlah baris: 2
-cadangan-2026-01-15
+line count: 2
+backup-2026-01-15
 ```
 
-Pola ini umum untuk membuat nama berkas bertanggal atau menyimpan hasil perintah ke variabel. Pakai `$(...)`, bukan tanda petik balik yang lebih tua, karena `$(...)` bisa bersarang dan lebih mudah dibaca.
+This pattern is common for making dated file names or saving a command's result in a variable. Use `$(...)`, not the older backticks, because `$(...)` can be nested and is easier to read.
 
-## Batas yang perlu diingat
+## Limits to remember
 
-Kalau daftar argumennya sangat panjang, shell bisa menolak dengan pesan argumen terlalu panjang. `xargs` menanganinya dengan memecah menjadi beberapa panggilan. Itu alasan lain memakainya untuk ribuan berkas.
+If the list of arguments is very long, the shell may refuse with an "argument list too long" message. `xargs` handles that by splitting it into several calls. That is another reason to use it for thousands of files.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Perintah seperti `find ... | xargs rm` yang dibuat agent harus diperiksa dua kali. Ganti `rm` dengan `echo` dulu untuk melihat daftarnya, dan pastikan ada `-print0` dengan `-0` kalau nama berkas mungkin memuat spasi.
+<Aside type="tip" title="If an AI agent does the work">
+A command like `find ... | xargs rm` written by an agent must be checked twice. Swap `rm` for `echo` first to see the list, and make sure `-print0` with `-0` is there if the file names may contain spaces.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- `xargs` mengubah masukan dari pipa menjadi argumen perintah lain.
-- Uji dengan `echo` di depan sebelum menjalankan aksi yang menghapus atau mengubah.
-- Pakai `-print0` dengan `-0` supaya nama berkas berspasi nggak terpecah.
-- `$(...)` menempelkan hasil sebuah perintah ke perintah lain atau ke variabel.
+- `xargs` turns input from a pipe into arguments for another command.
+- Test with `echo` in front before running an action that deletes or changes things.
+- Use `-print0` with `-0` so file names with spaces aren't split.
+- `$(...)` pastes the result of a command into another command or a variable.

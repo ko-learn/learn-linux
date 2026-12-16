@@ -1,27 +1,27 @@
 ---
-title: Bekerja Aman dengan Agent di Terminal
-description: Kebiasaan praktis saat agent menjalankan perintah di mesinmu, mulai dari git sebagai jaring pengaman, folder kerja terpisah, sampai membaca log perintah yang sudah dijalankan.
+title: "Working Safely with an Agent in the Terminal"
+description: "Practical habits for when an agent runs commands on your machine, from git as a safety net and a separate working folder to reading the log of commands that were run."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Kamu nggak perlu menolak semua perintah agent, dan juga nggak perlu menyetujui semuanya. Yang kamu butuhkan ialah susunan kerja yang membuat kesalahan murah, supaya satu perintah buruk nggak berubah jadi bencana.
+You don't have to refuse every agent command, and you don't have to approve all of them either. What you need is a way of working that makes mistakes cheap, so one bad command doesn't turn into a disaster.
 
-![Ilustrasi untuk bab Bekerja Aman dengan Agent di Terminal](../../../assets/chapter-art/safety-agent-safe-work.svg)
+![Illustration for the chapter Working Safely with an Agent in the Terminal](../../../assets/chapter-art/safety-agent-safe-work.svg)
 
-## Git sebagai jaring pengaman
+## Git as a safety net
 
-Sebelum agent mulai bekerja, pastikan pekerjaanmu sudah di-commit. Dengan begitu semua perubahan agent muncul sebagai selisih yang bisa dilihat dan dibuang. `git status` menunjukkan file apa yang berubah, dan `git diff` menunjukkan isinya. Kalau hasilnya buruk, `git restore` mengembalikan file ke keadaan terakhir yang di-commit.
+Before the agent starts work, make sure your own work is committed. That way all of the agent's changes show up as a difference that can be looked at and thrown away. `git status` shows which files changed, and `git diff` shows the contents. If the result is bad, `git restore` puts a file back to the last committed state.
 
 ```bash
 git init -q -b main
-git config user.email "kamu@example.com"
-git config user.name "Kamu"
-echo "harga=1000" > config.txt
+git config user.email "you@example.com"
+git config user.name "You"
+echo "price=1000" > config.txt
 git add . && git commit -q -m "initial"
-echo "harga=999999" > config.txt
+echo "price=999999" > config.txt
 git status --short
 git diff --stat
 git restore config.txt
@@ -32,20 +32,20 @@ cat config.txt
  M config.txt
  config.txt | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
-harga=1000
+price=1000
 ```
 
-Perubahan agent sempat terlihat sebagai ` M config.txt`, lalu dibuang dengan satu perintah. Jaring pengaman ini hanya bekerja untuk file yang dilacak git, jadi file di luar repo, seperti folder home, tetap berisiko.
+The agent's change briefly showed as ` M config.txt`, then was dropped with one command. This safety net only works for files tracked by git, so files outside a repo, like your home folder, are still at risk.
 
-## Batasi tempat kerja
+## Limit where it works
 
-Jalankan agent di folder proyek, bukan di home atau akar sistem. Kalau agent perlu mencoba sesuatu yang berisiko, minta ia bekerja di salinan: `git worktree`, folder sementara dari `mktemp -d`, atau kontainer. Bagian Docker di situs ini membahas cara membuat sandbox yang benar-benar terpisah dari mesinmu.
+Run the agent in the project folder, not in your home or the root of the system. If the agent needs to try something risky, ask it to work in a copy: `git worktree`, a temporary folder from `mktemp -d`, or a container. The Docker section of this site covers how to build a sandbox that is truly separate from your machine.
 
-Pisahkan juga rahasia dari tempat kerja agent. File `.env` produksi, kunci SSH, dan token cloud sebaiknya nggak berada di folder yang bisa dibaca agent. Kalau agent butuh akses, beri kunci khusus dengan hak sekecil mungkin.
+Keep secrets away from the agent's workspace too. A production `.env` file, SSH keys, and cloud tokens shouldn't sit in a folder the agent can read. If the agent needs access, give it a dedicated key with the smallest rights possible.
 
-## Meninjau yang sudah dijalankan
+## Reviewing what was run
 
-Setelah agent selesai, jangan hanya membaca ringkasannya. Periksa apa yang sungguh terjadi. `git log` dan `git diff` menunjukkan perubahan kode. Riwayat perintah di sesi agent menunjukkan apa yang dijalankan, jadi cari perintah yang mengubah hal di luar proyek. Dan jalankan tes sendiri, jangan percaya laporan "semua lulus" begitu saja.
+When the agent is finished, don't just read its summary. Check what really happened. `git log` and `git diff` show the code changes. The command history of the agent's session shows what was run, so look for commands that changed things outside the project. And run the tests yourself, don't just believe a report of "all passing".
 
 ```bash
 echo "v1" > app.txt
@@ -60,15 +60,15 @@ git status --short
 ?? .env
 ```
 
-Ada dua hal yang tampak di sini: `app.txt` berubah, dan ada file `.env` baru yang belum dilacak. File baru seperti itu mudah terlewat, apalagi kalau berisi rahasia dan ikut ter-commit karena `git add .`. Periksa `git status` sebelum menyetujui commit.
+Two things show up here: `app.txt` changed, and there is a new `.env` file that isn't tracked yet. New files like that are easy to miss, especially if they hold secrets and get committed through `git add .`. Check `git status` before approving a commit.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Aturan tiga langkah: commit dulu sebelum agent mulai, baca `git status` dan `git diff` sesudah agent selesai, lalu jalankan tes sendiri. Kalau ada file baru yang nggak kamu kenali, atau perubahan di luar folder proyek, tanyakan alasannya sebelum lanjut.
+<Aside type="tip" title="If an AI agent does the work">
+A three-step rule: commit before the agent starts, read `git status` and `git diff` after it finishes, then run the tests yourself. If there is a new file you don't recognize, or a change outside the project folder, ask why before going on.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Commit pekerjaanmu sebelum agent mulai, supaya perubahannya bisa dilihat dan dibuang.
-- Jalankan agent di folder proyek atau salinan, bukan di home.
-- Jauhkan rahasia produksi dari tempat kerja agent.
-- Tinjau `git status` dan `git diff` setelahnya, dan jalankan tes sendiri.
+- Commit your work before the agent starts, so its changes can be seen and thrown away.
+- Run the agent in the project folder or a copy, not in your home.
+- Keep production secrets away from the agent's workspace.
+- Review `git status` and `git diff` afterward, and run the tests yourself.

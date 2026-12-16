@@ -1,80 +1,80 @@
 ---
-title: Menjadwalkan Tugas dengan cron
-description: Membaca dan menulis jadwal cron dengan lima kolom waktu, menghindari jebakan lingkungan yang berbeda, dan memastikan tugas terjadwal mencatat hasilnya.
+title: "Scheduling Tasks with cron"
+description: "Read and write cron schedules with five time fields, avoid the traps of a different environment, and make sure scheduled tasks record their results."
 sidebar:
   order: 4
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Cadangan malam hari, pembersihan log tiap minggu, laporan pagi: semuanya pekerjaan yang harus jalan sendiri. Di Linux, `cron` ialah penjadwal klasik untuk itu.
+A nightly backup, a weekly log cleanup, a morning report: all of these are jobs that have to run by themselves. On Linux, `cron` is the classic scheduler for that.
 
-![Ilustrasi untuk bab Menjadwalkan Tugas dengan cron](../../../assets/chapter-art/system-cron-scheduling.svg)
+![Illustration for the chapter Scheduling Tasks with cron](../../../assets/chapter-art/system-cron-scheduling.svg)
 
-## Lima kolom waktu
+## Five time fields
 
-Satu baris crontab terdiri dari lima kolom waktu lalu perintahnya. Kolom itu berurutan: menit, jam, tanggal, bulan, dan hari dalam minggu. Tanda bintang berarti "setiap".
+One crontab line is made of five time fields, then the command. The fields are in order: minute, hour, day of the month, month, and day of the week. An asterisk means "every".
 
-```text title="format crontab"
-menit jam tanggal bulan hari  perintah
-0     2   *       *     *     /home/kamu/cadangan.sh
+```text title="crontab format"
+minute hour day month weekday  command
+0      2    *    *     *       /home/you/backup.sh
 ```
 
-Baris di atas menjalankan skrip cadangan tiap hari pukul 02.00. Beberapa contoh lain untuk membiasakan mata:
+The line above runs the backup script every day at 02:00. A few more examples to get your eye used to it:
 
-```text title="contoh jadwal"
-*/15 * * * *   tiap 15 menit
-0 9 * * 1-5    pukul 09.00 hari Senin sampai Jumat
-30 23 1 * *    pukul 23.30 tanggal 1 tiap bulan
+```text title="schedule examples"
+*/15 * * * *   every 15 minutes
+0 9 * * 1-5    at 09:00, Monday to Friday
+30 23 1 * *    at 23:30 on the 1st of each month
 ```
 
-Cara mengedit jadwalmu ialah `crontab -e`, dan `crontab -l` menampilkan isinya. Karena bergantung pada layanan cron di mesinmu, perintah itu nggak dijalankan di sini.
+You edit your schedule with `crontab -e`, and `crontab -l` shows its contents. Because it depends on the cron service on your machine, those commands aren't run here.
 
-## Jebakan lingkungan
+## The environment trap
 
-Tugas cron berjalan dengan lingkungan yang jauh lebih sederhana daripada terminalmu. `PATH` pendek, variabel dari `.bashrc` nggak dimuat, dan direktori kerjanya biasanya folder rumah. Akibatnya, perintah yang berjalan lancar di terminal bisa gagal diam-diam di cron.
+A cron job runs in a much simpler environment than your terminal. `PATH` is short, variables from `.bashrc` aren't loaded, and the working directory is usually the home folder. As a result, a command that runs fine in the terminal can fail silently in cron.
 
-![Alur tugas cron](../../../assets/diagrams/cron-flow.svg)
+![The flow of a cron job](../../../assets/diagrams/cron-flow.svg)
 
-Tiga kebiasaan menghindarinya. Pakai path lengkap untuk perintah dan berkas, misalnya `/usr/bin/python3`. Masuk ke direktori yang benar di awal skrip. Dan jangan mengandalkan variabel yang cuma ada di sesi interaktifmu.
+Three habits avoid it. Use full paths for commands and files, for example `/usr/bin/python3`. Move into the right directory at the start of the script. And don't count on variables that only exist in your interactive session.
 
-## Selalu catat hasilnya
+## Always record the result
 
-Cron mengirim keluaran lewat surel lokal, yang hampir nggak pernah dibaca orang. Arahkan keluaran dan error ke berkas log supaya kamu bisa memeriksanya.
+Cron sends output by local mail, which almost nobody reads. Redirect the output and errors to a log file so you can check them.
 
-```text title="crontab dengan log"
-0 2 * * * /home/kamu/cadangan.sh >> /home/kamu/cadangan.log 2>&1
+```text title="crontab with a log"
+0 2 * * * /home/you/backup.sh >> /home/you/backup.log 2>&1
 ```
 
-Tanda `>>` menambahkan ke akhir berkas, dan `2>&1` mengirim pesan error ke tempat yang sama dengan keluaran biasa. Tanpa itu, tugas yang gagal nggak meninggalkan jejak.
+The sign `>>` appends to the end of the file, and `2>&1` sends error messages to the same place as normal output. Without that, a failed job leaves no trace.
 
-## Menguji skrip sebelum menjadwalkan
+## Test the script before scheduling it
 
-Jangan menulis jadwal lalu menunggu semalam untuk tahu apakah jalan. Jalankan skripnya langsung dengan lingkungan sesedikit mungkin, lalu baru jadwalkan. Untuk meniru lingkungan cron, jalankan dengan `env -i`, yang membuang semua variabel.
+Don't write a schedule and then wait overnight to find out whether it works. Run the script directly with as little environment as possible, then schedule it. To imitate the cron environment, run with `env -i`, which clears all variables.
 
 ```bash
-printf '#!/bin/bash\necho "cadangan selesai"\n' > cadangan.sh
-chmod +x cadangan.sh
-env -i /bin/bash ./cadangan.sh
+printf '#!/bin/bash\necho "backup finished"\n' > backup.sh
+chmod +x backup.sh
+env -i /bin/bash ./backup.sh
 ```
 
 ```text
-cadangan selesai
+backup finished
 ```
 
-Skrip itu jalan walau tanpa variabel lingkungan. Kalau skripmu gagal di `env -i`, hampir pasti ia akan gagal di cron juga, dan kamu bisa memperbaikinya sebelum menjadwalkan.
+The script runs even with no environment variables. If your script fails under `env -i`, it will almost certainly fail in cron too, and you can fix it before scheduling.
 
-## Cegah tumpang tindih
+## Prevent overlap
 
-Tugas yang berjalan lebih lama dari jeda jadwalnya bisa menumpuk. Tugas tiap menit yang kadang butuh dua menit akan berjalan dobel. Pakai `flock` atau berkas penanda supaya satu tugas hanya jalan satu kali pada satu waktu.
+A job that runs longer than the gap in its schedule can pile up. A job every minute that sometimes needs two minutes will run twice at once. Use `flock` or a marker file so one job only runs once at a time.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Kalau agent membuatkan entri cron, periksa tiga hal: jalur lengkap pada semua perintah, pengalihan keluaran ke berkas log, dan bahwa skripnya sudah diuji dengan `env -i`. Jangan biarkan ia mengedit crontab produksi tanpa kamu membaca barisnya.
+<Aside type="tip" title="If an AI agent does the work">
+If an agent writes a cron entry for you, check three things: full paths on all commands, output redirected to a log file, and that the script was tested with `env -i`. Don't let it edit the production crontab without you reading the line.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Satu baris cron berisi menit, jam, tanggal, bulan, hari, lalu perintah.
-- Lingkungan cron sederhana, jadi pakai path lengkap dan jangan mengandalkan variabel sesi.
-- Arahkan keluaran dan error ke berkas log dengan `>> log 2>&1`.
-- Uji skrip dengan `env -i` dan cegah tugas yang tumpang tindih.
+- A cron line holds minute, hour, day, month, weekday, then the command.
+- The cron environment is simple, so use full paths and don't rely on session variables.
+- Redirect output and errors to a log file with `>> log 2>&1`.
+- Test the script with `env -i` and prevent overlapping jobs.

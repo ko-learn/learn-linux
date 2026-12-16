@@ -1,74 +1,74 @@
 ---
-title: Skrip Shell Pertama
-description: Menulis file skrip Bash dengan shebang, argumen $1, kondisi if, dan perulangan for, lalu menjalankannya dengan chmod +x dan memeriksa exit code.
+title: "Your First Shell Script"
+description: "Write a Bash script file with a shebang, the argument $1, an if condition, and a for loop, then run it with chmod +x and check the exit code."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Skrip shell ialah file berisi perintah yang dijalankan berurutan. Kalau sebuah tugas kamu ulang lebih dari dua kali, jadikan skrip. Agent juga sering menulis skrip kecil, jadi kamu perlu bisa membacanya sampai habis.
+A shell script is a file of commands that run in order. If you repeat a task more than twice, turn it into a script. Agents often write small scripts too, so you need to be able to read them all the way through.
 
-![Ilustrasi untuk bab Skrip Shell Pertama](../../../assets/chapter-art/scripting-script-basics.svg)
+![Illustration for the chapter Your First Shell Script](../../../assets/chapter-art/scripting-script-basics.svg)
 
-## File skrip pertama
+## The first script file
 
-Baris pertama skrip biasanya shebang, yaitu `#!/bin/bash`, yang memberi tahu sistem program apa yang menjalankan isinya. Sesudah itu perintah biasa. Agar bisa dijalankan langsung, file perlu hak eksekusi lewat `chmod +x`, lalu dipanggil dengan `./nama`.
+The first line of a script is usually the shebang, which is `#!/bin/bash`, and tells the system which program runs its contents. After that come ordinary commands. To run it directly, the file needs execute permission through `chmod +x`, then it is called with `./name`.
 
 ```bash
-cat > halo.sh <<'EOF'
+cat > hello.sh <<'EOF'
 #!/bin/bash
-echo "Halo dari skrip"
-echo "Direktori: $(basename "$PWD")"
+echo "Hello from the script"
+echo "Directory: $(basename "$PWD")"
 EOF
-chmod +x halo.sh
-./halo.sh
+chmod +x hello.sh
+./hello.sh
 echo "exit code: $?"
 ```
 
 ```text
-Halo dari skrip
-Direktori: kamu
+Hello from the script
+Directory: you
 exit code: 0
 ```
 
-Bentuk `$(perintah)` menjalankan perintah di dalamnya dan memasukkan hasilnya ke teks. Exit code skrip ialah exit code perintah terakhirnya, jadi skrip yang berjalan mulus berakhir dengan 0.
+The form `$(command)` runs the command inside and puts its result into the text. A script's exit code is the exit code of its last command, so a script that runs smoothly ends with 0.
 
-## Argumen dan kondisi
+## Arguments and conditions
 
-Argumen yang diberikan saat memanggil skrip tersedia sebagai `$1`, `$2`, dan seterusnya. Variabel `$#` menyimpan jumlah argumen. Dengan `if`, skrip bisa memeriksa kondisi dulu sebelum bertindak. Tanda `[ ... ]` menguji sesuatu, misalnya `-z "$1"` benar kalau argumen pertama kosong, dan `-f file` benar kalau file itu ada.
+Arguments given when calling the script are available as `$1`, `$2`, and so on. The variable `$#` holds the number of arguments. With `if`, a script can check a condition before acting. The sign `[ ... ]` tests something, for example `-z "$1"` is true if the first argument is empty, and `-f file` is true if the file exists.
 
 ```bash
-cat > sapa.sh <<'EOF'
+cat > greet.sh <<'EOF'
 #!/bin/bash
 if [ -z "$1" ]; then
-  echo "usage: sapa.sh NAME" >&2
+  echo "usage: greet.sh NAME" >&2
   exit 2
 fi
-echo "Halo, $1!"
+echo "Hello, $1!"
 EOF
-chmod +x sapa.sh
-./sapa.sh Sari
+chmod +x greet.sh
+./greet.sh Sari
 echo "exit: $?"
-./sapa.sh
+./greet.sh
 echo "exit: $?"
 ```
 
 ```text
-Halo, Sari!
+Hello, Sari!
 exit: 0
-usage: sapa.sh NAME
+usage: greet.sh NAME
 exit: 2
 ```
 
-Pesan penggunaan dikirim ke stderr dengan `>&2`, dan skrip keluar dengan kode 2 supaya pemanggilnya tahu ada yang salah. Kebiasaan ini membuat skrip kamu bisa diandalkan CI dan agent.
+The usage message is sent to stderr with `>&2`, and the script exits with code 2 so its caller knows something is wrong. This habit makes your script something CI and agents can rely on.
 
-## Perulangan
+## Loops
 
-`for` mengulang perintah untuk setiap item. Wildcard cocok dipakai di sini, karena shell memperluasnya jadi daftar file. Selalu beri kutip pada `"$file"` supaya nama berspasi nggak terpecah.
+`for` repeats commands for each item. Wildcards fit well here, because the shell expands them into a list of files. Always put quotes around `"$file"` so names with spaces aren't split.
 
 ```bash
-mkdir -p laporan && cd laporan
+mkdir -p reports && cd reports
 echo "a" > jan.txt; echo "bb" > feb.txt; echo "ccc" > mar.txt
 for file in *.txt; do
   echo "$file: $(wc -c < "$file") bytes"
@@ -81,15 +81,15 @@ jan.txt: 2 bytes
 mar.txt: 4 bytes
 ```
 
-Setiap file diproses satu per satu, dan ukurannya dihitung dengan `wc -c`. Pola yang sama dipakai untuk mengganti nama massal, memeriksa banyak berkas, atau menjalankan tes di tiap folder.
+Each file is processed one by one, and its size is counted with `wc -c`. The same pattern is used for bulk renaming, checking many files, or running tests in each folder.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Sebelum menjalankan skrip buatan agent, baca dari atas ke bawah dan cari perintah yang mengubah sesuatu: `rm`, `mv`, `>`, `curl | bash`. Jalankan dulu dengan `bash -n skrip.sh` untuk memeriksa sintaks tanpa mengeksekusi apa pun.
+<Aside type="tip" title="If an AI agent does the work">
+Before running a script an agent wrote, read it from top to bottom and look for commands that change something: `rm`, `mv`, `>`, `curl | bash`. First run it with `bash -n script.sh` to check the syntax without executing anything.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Skrip dimulai dengan shebang, diberi `chmod +x`, dan dijalankan dengan `./nama`.
-- `$1`, `$2`, dan `$#` memberi akses ke argumen.
-- `if [ ... ]` menguji kondisi, dan `exit N` mengakhiri skrip dengan kode tertentu.
-- `for` mengulang perintah untuk setiap item, dan `"$var"` harus selalu dikutip.
+- A script starts with a shebang, gets `chmod +x`, and is run with `./name`.
+- `$1`, `$2`, and `$#` give access to the arguments.
+- `if [ ... ]` tests a condition, and `exit N` ends the script with a given code.
+- `for` repeats commands for each item, and `"$var"` must always be quoted.

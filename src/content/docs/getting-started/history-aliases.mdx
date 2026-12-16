@@ -1,52 +1,52 @@
 ---
-title: Riwayat Perintah dan Alias
-description: Menghemat ketikan dengan riwayat perintah, pencarian mundur, tanda seru, dan alias, serta cara menyimpan alias yang berguna tanpa membuatnya berbahaya.
+title: "Command History and Aliases"
+description: "Save typing with command history, reverse search, bang shortcuts, and aliases, and how to keep useful aliases without making them dangerous."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Pengguna terminal yang cepat bukan yang mengetik paling gesit, tapi yang jarang mengetik hal yang sama dua kali. Riwayat dan alias menyimpan pekerjaan berulang supaya kamu nggak perlu melakukannya lagi.
+A fast terminal user isn't the one who types the quickest, but the one who rarely types the same thing twice. History and aliases keep repeated work so you don't have to do it again.
 
-![Ilustrasi untuk bab Riwayat Perintah dan Alias](../../../assets/chapter-art/getting-started-history-aliases.svg)
+![Illustration for the chapter Command History and Aliases](../../../assets/chapter-art/getting-started-history-aliases.svg)
 
-## Riwayat
+## History
 
-Shell mengingat perintah yang pernah kamu jalankan. Perintah `history` menampilkannya dengan nomor. Panah atas memunculkan perintah sebelumnya, dan yang paling sering terlupa: `Ctrl+R` membuka pencarian mundur. Ketik potongan kata dan shell menampilkan perintah terakhir yang mengandungnya.
+The shell remembers the commands you have run. The `history` command shows them with numbers. The up arrow brings back the previous command, and the one people forget most: `Ctrl+R` opens a reverse search. Type a piece of a word and the shell shows the latest command that contains it.
 
-Ada juga singkatan dengan tanda seru. `!!` berarti perintah terakhir, dan `!$` berarti argumen terakhir dari perintah sebelumnya. Kebiasaan yang berguna: saat lupa `sudo`, ketik `sudo !!`.
+There are also shortcuts with an exclamation mark. `!!` means the last command, and `!$` means the last argument of the previous command. A useful habit: when you forget `sudo`, type `sudo !!`.
 
 ```text title="sesi interaktif"
-$ echo satu dua tiga
-satu dua tiga
+$ echo one two three
+one two three
 $ echo !$
-echo tiga
-tiga
+echo three
+three
 ```
 
-Pada sesi interaktif, `!$` diganti dengan `tiga`, argumen terakhir dari perintah sebelumnya. Ekspansi riwayat dimatikan di dalam skrip, jadi contoh ini hanya berlaku di terminal biasa dan nggak dijalankan oleh pemeriksa contoh.
+In an interactive session, `!$` is replaced with `three`, the last argument of the previous command. History expansion is turned off inside scripts, so this example only works in a normal terminal and isn't run by the example checker.
 
-## Alias
+## Aliases
 
-Alias ialah nama pendek untuk perintah yang panjang. Format dasarnya `alias nama='perintah'`.
+An alias is a short name for a long command. The basic format is `alias name='command'`.
 
 ```bash
 shopt -s expand_aliases
 alias ll='ls -l'
-alias gs='echo status git'
+alias gs='echo git status'
 gs
 ```
 
 ```text
-status git
+git status
 ```
 
-Alias `gs` menggantikan teks yang lebih panjang. Baris `shopt` hanya diperlukan agar alias bekerja di skrip non-interaktif seperti contoh ini. Di terminalmu, alias langsung aktif.
+The alias `gs` replaces the longer text. The `shopt` line is only needed so aliases work in a non-interactive script like this example. In your own terminal, an alias is active right away.
 
-## Menyimpan alias secara permanen
+## Keeping aliases permanently
 
-Alias yang kamu ketik hanya hidup selama sesi. Untuk menyimpannya, tulis ke berkas konfigurasi shell, biasanya `~/.bashrc`, lalu muat ulang.
+An alias you type only lives for the session. To keep it, write it into the shell's config file, usually `~/.bashrc`, then reload it.
 
 ```text title="~/.bashrc"
 alias ll='ls -lah'
@@ -55,25 +55,25 @@ alias gs='git status'
 alias gl='git log --oneline -n 10'
 ```
 
-Setelah menyimpan, jalankan `source ~/.bashrc` agar berlaku di sesi yang sedang terbuka. Karena berkasnya milik mesinmu, contoh ini nggak dijalankan di sini.
+After saving, run `source ~/.bashrc` so it takes effect in the session that is open. Because the file belongs to your machine, this example isn't run here.
 
-## Alias yang berbahaya
+## Dangerous aliases
 
-Hati-hati menimpa perintah yang sudah ada dengan perilaku berbeda. Alias `rm` yang menjadi `rm -rf` ialah resep kecelakaan. Sebaliknya, alias yang menambah keamanan, seperti `rm -i` yang bertanya dulu, masih wajar, tapi bisa membuatmu terbiasa menekan `y` tanpa membaca.
+Be careful about overwriting an existing command with different behavior. An alias that turns `rm` into `rm -rf` is a recipe for an accident. On the other side, an alias that adds safety, like `rm -i` which asks first, is still reasonable, but it can get you used to pressing `y` without reading.
 
-Prinsipnya: beri nama baru untuk perilaku baru, dan jangan mengubah arti perintah yang sudah dikenal. Dengan begitu, di mesin lain yang nggak punya aliasmu, kebiasaanmu nggak berbahaya.
+The principle: give new behavior a new name, and don't change the meaning of a familiar command. That way, on another machine that doesn't have your aliases, your habits aren't dangerous.
 
-## Fungsi untuk yang lebih rumit
+## Functions for anything more complicated
 
-Alias nggak menerima argumen di tengah perintah. Kalau butuh itu, buat fungsi di `~/.bashrc`, seperti fungsi dari bab skrip.
+An alias can't take arguments in the middle of a command. If you need that, write a function in `~/.bashrc`, like the functions in the scripting chapter.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Agent kadang menyarankan menambah alias atau mengedit `~/.bashrc` sebagai bagian dari solusi. Baca baris yang akan ditambahkan, dan tolak yang menimpa perintah standar atau memuat skrip dari internet.
+<Aside type="tip" title="If an AI agent does the work">
+Agents sometimes suggest adding an alias or editing `~/.bashrc` as part of a solution. Read the lines that would be added, and refuse the ones that overwrite a standard command or load a script from the internet.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- `Ctrl+R` mencari riwayat mundur, `!!` mengulang perintah terakhir, dan `!$` mengambil argumen terakhir.
-- Alias menyingkat perintah panjang dan disimpan permanen di `~/.bashrc`.
-- Jangan menimpa perintah standar dengan perilaku berbeda.
-- Untuk logika dengan argumen, pakai fungsi, bukan alias.
+- `Ctrl+R` searches history backward, `!!` repeats the last command, and `!$` takes the last argument.
+- Aliases shorten long commands and are kept permanently in `~/.bashrc`.
+- Don't overwrite a standard command with different behavior.
+- For logic with arguments, use a function, not an alias.

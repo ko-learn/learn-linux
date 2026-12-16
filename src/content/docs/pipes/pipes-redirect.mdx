@@ -1,82 +1,82 @@
 ---
-title: Pipe dan Redirect
-description: Menyambung perintah dengan pipe, menyimpan keluaran ke file dengan redirect, memisahkan error dari hasil normal, dan membuang keluaran yang nggak dibutuhkan.
+title: "Pipes and Redirects"
+description: "Connect commands with pipes, save output to a file with redirects, separate errors from normal results, and throw away output you don't need."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Kekuatan terminal ada pada menyambung perintah kecil menjadi alur kerja. Tiap perintah melakukan satu hal, dan pipe serta redirect menghubungkannya. Agent memakai teknik ini terus-menerus, jadi kamu perlu bisa membacanya.
+The power of the terminal is in connecting small commands into a workflow. Each command does one thing, and pipes and redirects join them. Agents use this technique all the time, so you need to be able to read it.
 
-![Ilustrasi untuk bab Pipe dan Redirect](../../../assets/chapter-art/pipes-pipes-redirect.svg)
+![Illustration for the chapter Pipes and Redirects](../../../assets/chapter-art/pipes-pipes-redirect.svg)
 
-## Pipe: keluaran jadi masukan
+## Pipes: output becomes input
 
-Setiap program punya tiga saluran standar: masukan (stdin), keluaran (stdout), dan keluaran error (stderr). Tanda pipe `|` menyambungkan stdout program kiri ke stdin program kanan. Jadi `ls | wc -l` menghitung jumlah file: `ls` mencetak daftar, dan `wc -l` menghitung barisnya.
+Every program has three standard channels: input (stdin), output (stdout), and error output (stderr). The pipe sign `|` connects the stdout of the program on the left to the stdin of the program on the right. So `ls | wc -l` counts the files: `ls` prints the list, and `wc -l` counts its lines.
 
-Pipe bisa dirangkai sepanjang yang kamu mau. Contoh berikut menjawab pertanyaan "tiga kata apa yang paling sering muncul?" dengan lima perintah sederhana. Opsi `LC_ALL=C` membuat urutan sort sama di semua komputer, yang penting kalau hasilnya ingin dibandingkan.
+Pipes can be chained as long as you like. The example below answers the question "which three words appear most often?" with five simple commands. The option `LC_ALL=C` makes the sort order the same on every computer, which matters if you want to compare results.
 
 ```bash
-cat > kata.txt <<'EOF'
-kopi teh kopi susu kopi
-teh susu kopi teh gula
+cat > words.txt <<'EOF'
+coffee tea coffee milk coffee
+tea milk coffee tea sugar
 EOF
-tr ' ' '\n' < kata.txt | LC_ALL=C sort | uniq -c | sort -rn | head -n 3
+tr ' ' '\n' < words.txt | LC_ALL=C sort | uniq -c | sort -rn | head -n 3
 ```
 
 ```text
-      4 kopi
-      3 teh
-      2 susu
+      4 coffee
+      3 tea
+      2 milk
 ```
 
-`tr` mengganti spasi dengan baris baru supaya satu kata per baris. Lalu `sort` mengelompokkan, `uniq -c` menghitung, `sort -rn` mengurutkan dari angka terbesar, dan `head` mengambil tiga teratas. Membaca pipe selalu dari kiri ke kanan, satu tahap pada satu waktu.
+`tr` replaces spaces with newlines so there is one word per line. Then `sort` groups them, `uniq -c` counts them, `sort -rn` orders from the biggest number, and `head` takes the top three. Read a pipe from left to right, one stage at a time.
 
-## Redirect: keluaran ke file
+## Redirects: output to a file
 
-Tanda `>` mengalihkan stdout ke file, dan menimpa isinya kalau file sudah ada. Tanda `>>` menambahkan ke akhir file. Perbedaan satu karakter ini penting: salah memakai `>` di file yang berisi data berharga menghapusnya tanpa peringatan. Redirect `<` bekerja sebaliknya, membaca masukan dari file, seperti pada `tr` di atas.
+The sign `>` redirects stdout to a file, and overwrites its contents if the file already exists. The sign `>>` appends to the end of the file. This one character matters: using `>` by mistake on a file that holds valuable data erases it with no warning. The redirect `<` works the other way, reading input from a file, as with `tr` above.
 
 ```bash
-echo "baris pertama" > catatan.txt
-echo "baris kedua" >> catatan.txt
-echo "ditimpa" > catatan.txt
-cat catatan.txt
+echo "first line" > notes.txt
+echo "second line" >> notes.txt
+echo "overwritten" > notes.txt
+cat notes.txt
 ```
 
 ```text
-ditimpa
+overwritten
 ```
 
-Dua baris pertama ditulis, tapi perintah ketiga memakai `>` sehingga semuanya diganti. Hanya "ditimpa" yang tersisa.
+The first two lines were written, but the third command used `>` so everything was replaced. Only "overwritten" is left.
 
-## Error dan /dev/null
+## Errors and /dev/null
 
-Pesan error dikirim lewat saluran terpisah, stderr, dan ditulis dengan `2>`. Ini berguna untuk memisahkan hasil dari masalah. Operator `2>&1` menggabungkan stderr ke stdout. File khusus `/dev/null` membuang apa pun yang ditulis ke sana, dipakai saat kamu nggak peduli pada keluaran tertentu.
+Error messages are sent through a separate channel, stderr, and are written with `2>`. This is useful for separating results from problems. The operator `2>&1` merges stderr into stdout. The special file `/dev/null` throws away anything written to it, and is used when you don't care about some output.
 
 ```bash
-ls tidak-ada 2> error.txt
+ls missing 2> error.txt
 echo "exit code: $?"
 cat error.txt
-ls tidak-ada 2> /dev/null
+ls missing 2> /dev/null
 echo "exit code: $?"
 ```
 
 ```text
 exit code: 2
-ls: cannot access 'tidak-ada': No such file or directory
+ls: cannot access 'missing': No such file or directory
 exit code: 2
 ```
 
-Perhatikan bahwa exit code tetap bukan nol walau pesan errornya dibuang. Membuang error ke `/dev/null` menyembunyikan masalah dari layar, tapi nggak menghilangkan masalahnya. Waspadai pola `perintah 2>/dev/null || true` yang dipakai agent: ia membuat kegagalan tampak berhasil.
+Notice that the exit code is still not zero even though the error message was thrown away. Sending errors to `/dev/null` hides the problem from the screen, but it doesn't make the problem go away. Watch out for the pattern `command 2>/dev/null || true` that agents use: it makes a failure look like a success.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Cari `>` di perintah yang diusulkan agent, dan lihat file apa yang ditimpa. Kalau targetnya file yang sudah ada dan penting, seperti konfigurasi atau `.env`, minta diganti dengan `>>` atau tulis ke file baru dulu. Cari juga `2>/dev/null` yang menyembunyikan error.
+<Aside type="tip" title="If an AI agent does the work">
+Look for `>` in the commands an agent proposes, and see which file gets overwritten. If the target is an existing file that matters, like a config or `.env`, ask for `>>` instead or write to a new file first. Also look for `2>/dev/null` that hides errors.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Pipe `|` menyambungkan keluaran satu perintah ke masukan perintah berikutnya.
-- `>` menimpa file, `>>` menambahkan, `<` membaca dari file.
-- `2>` menangkap error, dan `2>&1` menggabungkannya dengan keluaran biasa.
-- `/dev/null` membuang keluaran, tapi nggak menghilangkan masalahnya.
+- The pipe `|` connects the output of one command to the input of the next.
+- `>` overwrites a file, `>>` appends, and `<` reads from a file.
+- `2>` catches errors, and `2>&1` merges them with the normal output.
+- `/dev/null` throws away output, but doesn't make the problem go away.

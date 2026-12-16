@@ -1,19 +1,19 @@
 ---
-title: Memeriksa Ruang Disk dengan df dan du
-description: Mencari tahu disk yang penuh dan folder yang paling besar dengan df, du, dan sort, serta cara mengukur ukuran folder tanpa menghapus apa pun.
+title: "Checking Disk Space with df and du"
+description: "Find out which disk is full and which folders are the biggest with df, du, and sort, and how to measure folder sizes without deleting anything."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Disk penuh ialah salah satu penyebab masalah paling membingungkan: aplikasi gagal menulis, log berhenti, dan error-nya sering nggak menyebut disk sama sekali. Dua perintah menjawabnya: `df` untuk melihat seberapa penuh, `du` untuk mencari siapa yang makan tempat.
+A full disk is one of the most confusing causes of trouble: the application fails to write, logs stop, and the error often doesn't mention the disk at all. Two commands answer it: `df` to see how full it is, and `du` to find who is eating the space.
 
-![Ilustrasi untuk bab Memeriksa Ruang Disk dengan df dan du](../../../assets/chapter-art/system-disk-space-du.svg)
+![Illustration for the chapter Checking Disk Space with df and du](../../../assets/chapter-art/system-disk-space-du.svg)
 
-## df: seberapa penuh
+## df: how full
 
-`df` menampilkan ruang di tiap sistem berkas. Opsi `-h` membuat ukurannya mudah dibaca (K, M, G). Angka yang perlu dilihat ialah kolom Use% dan Avail. Karena isi tabelnya berbeda di tiap mesin, kita nggak menjalankannya di sini, tapi bentuknya seperti ini.
+`df` shows the space on each file system. The option `-h` makes sizes easy to read (K, M, G). The numbers to look at are the Use% and Avail columns. Because the table differs on every machine, we don't run it here, but its shape looks like this.
 
 ```text title="df -h"
 Filesystem      Size  Used Avail Use% Mounted on
@@ -21,72 +21,72 @@ Filesystem      Size  Used Avail Use% Mounted on
 tmpfs           3.9G     0  3.9G   0% /dev/shm
 ```
 
-Baris pertama menunjukkan disk utama hampir penuh, 97 persen. Itu lampu merah: sisa 1,5 giga bisa habis dalam hitungan jam kalau ada log yang tumbuh cepat.
+The first row shows the main disk almost full, 97 percent. That is a red light: the remaining 1.5 gigabytes can be gone within hours if a log is growing fast.
 
-## du: siapa yang besar
+## du: who is big
 
-`du` menghitung ukuran folder. Dengan `-s` ia memberi satu angka ringkasan per folder, dan `-h` membuatnya terbaca. Kita buat beberapa folder dengan isi berukuran berbeda untuk dicoba.
+`du` computes the size of folders. With `-s` it gives one summary number per folder, and `-h` makes it readable. We make a few folders with contents of different sizes to try it on.
 
 ```bash
-mkdir -p proyek/log proyek/cache proyek/src
-head -c 300000 /dev/zero > proyek/log/app.log
-head -c 90000 /dev/zero > proyek/cache/data.bin
-echo 'print' > proyek/src/main.py
-du -s proyek/*
+mkdir -p project/log project/cache project/src
+head -c 300000 /dev/zero > project/log/app.log
+head -c 90000 /dev/zero > project/cache/data.bin
+echo 'print' > project/src/main.py
+du -s project/*
 ```
 
 ```text
-88      proyek/cache
-296     proyek/log
-1       proyek/src
+88      project/cache
+296     project/log
+1       project/src
 ```
 
-Angka di kolom pertama ialah ukuran dalam blok. Untuk melihat folder terbesar, urutkan hasilnya secara numerik dan terbalik.
+The number in the first column is the size in blocks. To see the biggest folder, sort the result numerically and in reverse.
 
 ```bash
-du -s proyek/* | sort -rn
+du -s project/* | sort -rn
 ```
 
 ```text
-296     proyek/log
-88      proyek/cache
-1       proyek/src
+296     project/log
+88      project/cache
+1       project/src
 ```
 
-Folder `log` paling besar. Dalam kasus nyata, begitulah biasanya jawabannya: log yang nggak pernah diputar atau cache yang nggak pernah dibersihkan.
+The `log` folder is the biggest. In a real case, that is usually the answer: a log that is never rotated or a cache that is never cleaned.
 
-## Menelusuri ke bawah
+## Drilling down
 
-Mulai dari akar disk, cari folder terbesar, lalu masuk ke dalamnya dan ulangi. Dua atau tiga putaran biasanya cukup untuk menemukan pelakunya.
+Start from the root of the disk, find the biggest folder, then go into it and repeat. Two or three rounds are usually enough to find the culprit.
 
 ```bash
-du -s proyek/log/* | sort -rn | head -n 3
+du -s project/log/* | sort -rn | head -n 3
 ```
 
 ```text
-296     proyek/log/app.log
+296     project/log/app.log
 ```
 
-Hasilnya menunjuk berkas `app.log` sebagai penyebab. Sebelum menghapus, periksa apakah berkas itu masih dipakai sebuah proses, dan lebih aman mengosongkannya daripada menghapus.
+The result points at the file `app.log` as the cause. Before deleting, check whether the file is still in use by a process, and it is safer to empty it than to delete it.
 
 ```bash
-: > proyek/log/app.log
-du -s proyek/log
+: > project/log/app.log
+du -s project/log
 ```
 
 ```text
-0       proyek/log
+0       project/log
 ```
 
-Perintah `: >` mengosongkan isi berkas tanpa menghapusnya, jadi proses yang masih membukanya tetap bisa menulis.
+The command `: >` empties the contents of a file without deleting it, so a process that still has it open can keep writing.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Jangan biarkan agent menjalankan `rm -rf` pada folder yang baru ditemukan lewat `du`. Minta ia menampilkan daftar berkas dan ukuran dulu, lalu setujui penghapusannya satu per satu.
+<Aside type="tip" title="If an AI agent does the work">
+Don't let an agent run `rm -rf` on a folder it just found through `du`. Ask it to show the list of files and sizes first, then approve the deletions one by one.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- `df -h` menunjukkan seberapa penuh tiap disk, dan Use% di atas 90 persen perlu tindakan.
-- `du -s folder/* | sort -rn` menunjukkan folder terbesar di suatu lokasi.
-- Telusuri ke bawah beberapa putaran sampai menemukan berkas penyebabnya.
-- Kosongkan log dengan `: > berkas` alih-alih menghapus kalau prosesnya masih berjalan.
+- `df -h` shows how full each disk is, and Use% above 90 percent needs action.
+- `du -s folder/* | sort -rn` shows the biggest folders in a location.
+- Drill down a few rounds until you find the file that is the cause.
+- Empty a log with `: > file` instead of deleting it if its process is still running.

@@ -1,19 +1,19 @@
 ---
-title: Izin File
-description: Cara membaca izin rwx pada ls -l, arti angka seperti 755 dan 644, kapan memakai chmod, dan kenapa chmod 777 dan sudo patut dicurigai.
+title: "File Permissions"
+description: "How to read rwx permissions in ls -l, what numbers like 755 and 644 mean, when to use chmod, and why chmod 777 and sudo deserve suspicion."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Setiap file di Linux punya aturan siapa yang boleh membaca, menulis, dan menjalankannya. Aturan itu menahan program yang salah jalan dari merusak sistem, dan menjelaskan banyak pesan "Permission denied" yang kamu temui.
+Every file on Linux has rules about who may read, write, and run it. Those rules keep a misbehaving program from damaging the system, and explain many of the "Permission denied" messages you will meet.
 
-![Ilustrasi untuk bab Izin File](../../../assets/chapter-art/system-permissions.svg)
+![Illustration for the chapter File Permissions](../../../assets/chapter-art/system-permissions.svg)
 
-## Membaca rwx
+## Reading rwx
 
-Perintah `ls -l` menampilkan izin sebagai sepuluh karakter, misalnya `-rwxr-xr--`. Karakter pertama menandai jenis: strip untuk file biasa, `d` untuk folder. Sembilan karakter sisanya terbagi tiga kelompok. Kelompok pertama untuk pemilik (user), kedua untuk grup, ketiga untuk semua orang lain (other). Di setiap kelompok, `r` berarti boleh membaca, `w` boleh menulis, `x` boleh menjalankan, dan strip berarti nggak boleh.
+The command `ls -l` shows permissions as ten characters, for example `-rwxr-xr--`. The first character marks the type: a dash for an ordinary file, `d` for a folder. The remaining nine characters split into three groups. The first is for the owner (user), the second for the group, and the third for everyone else (other). In each group, `r` means may read, `w` may write, `x` may run, and a dash means not allowed.
 
 ```text title="Linux"
 $ ls -l
@@ -22,13 +22,13 @@ $ ls -l
 drwxr-xr-x 2 sari dev 4096 Dec  1 10:00 src
 ```
 
-`deploy.sh` boleh dijalankan oleh pemilik dan grup, dan hanya dibaca oleh orang lain. `config.json` boleh ditulis pemilik saja. Contoh ini ditandai karena izin asli bergantung pada sistem file di komputermu. Di Git Bash pada Windows, misalnya, `chmod` nggak mengubah izin seperti di Linux.
+`deploy.sh` may be run by the owner and the group, and only read by others. `config.json` may be written by the owner only. This example is marked as not run because the real permissions depend on the file system on your computer. In Git Bash on Windows, for example, `chmod` doesn't change permissions the way it does on Linux.
 
-## Angka oktal
+## Octal numbers
 
-Izin sering ditulis sebagai tiga angka. Tiap hak bernilai: `r` empat, `w` dua, `x` satu, lalu dijumlahkan per kelompok. Jadi `rwx` ialah 7, `r-x` ialah 5, dan `r--` ialah 4. Angka `755` berarti pemilik `rwx`, lainnya `r-x`. Angka `644` berarti pemilik `rw-`, lainnya `r--`. Dua angka itu paling umum: 755 untuk skrip dan folder, 644 untuk file biasa.
+Permissions are often written as three numbers. Each right has a value: `r` is four, `w` is two, `x` is one, then they are added up per group. So `rwx` is 7, `r-x` is 5, and `r--` is 4. The number `755` means `rwx` for the owner and `r-x` for the others. The number `644` means `rw-` for the owner and `r--` for the others. Those two are the most common: 755 for scripts and folders, 644 for ordinary files.
 
-Kamu bisa memeriksa hitungannya dengan program kecil. Fungsi di bawah mengubah angka oktal jadi teks rwx.
+You can check the math with a small program. The function below turns an octal number into rwx text.
 
 ```js
 function toRwx(mode) {
@@ -53,19 +53,19 @@ for (const mode of [0o755, 0o644, 0o600, 0o777]) {
 777 rwxrwxrwx
 ```
 
-## chmod, sudo, dan yang berbahaya
+## chmod, sudo, and what is dangerous
 
-`chmod` mengubah izin. Bentuk `chmod +x deploy.sh` menambah hak jalankan, dan `chmod 600 rahasia.key` membuat file hanya terbaca pemiliknya, yang memang diwajibkan untuk kunci SSH. Tapi `chmod 777` memberi semua orang hak penuh, dan hampir selalu jawaban yang salah. Kalau agent mengusulkannya untuk "memperbaiki permission denied", itu tanda ia mengambil jalan pintas. Cari tahu dulu siapa pemilik file dan siapa yang perlu aksesnya.
+`chmod` changes permissions. The form `chmod +x deploy.sh` adds the right to run, and `chmod 600 secret.key` makes a file readable only by its owner, which is in fact required for SSH keys. But `chmod 777` gives everyone full rights, and is almost always the wrong answer. If an agent proposes it to "fix permission denied", that is a sign it is taking a shortcut. First find out who owns the file and who needs access.
 
-Perintah `sudo` menjalankan sesuatu sebagai administrator, yang mengabaikan hampir semua pembatasan izin. Kekuatannya sebesar risikonya: `sudo rm -rf` dengan path yang salah bisa merusak seluruh sistem. Jangan menyetujui `sudo` dari agent tanpa paham betul apa yang dijalankan di baliknya.
+The command `sudo` runs something as the administrator, which ignores almost every permission limit. Its power is as big as its risk: `sudo rm -rf` with a wrong path can destroy the whole system. Don't approve `sudo` from an agent without really understanding what runs behind it.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Kalau agent bertemu "Permission denied", jangan langsung setuju pada `chmod 777` atau `sudo`. Minta ia menjalankan `ls -l` pada file itu dan menjelaskan siapa pemiliknya. Perbaikan yang benar biasanya perubahan kecil pada satu file, bukan melonggarkan seluruh folder.
+<Aside type="tip" title="If an AI agent does the work">
+When an agent meets "Permission denied", don't immediately agree to `chmod 777` or `sudo`. Ask it to run `ls -l` on that file and explain who owns it. The right fix is usually a small change on one file, not loosening a whole folder.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- `ls -l` menampilkan izin untuk pemilik, grup, dan orang lain.
-- `r` bernilai 4, `w` bernilai 2, `x` bernilai 1, jadi 755 berarti `rwxr-xr-x`.
-- `chmod +x` membuat skrip bisa dijalankan, dan `chmod 600` melindungi kunci.
-- `chmod 777` dan `sudo` yang asal mengatasi error patut dicurigai.
+- `ls -l` shows permissions for the owner, the group, and others.
+- `r` is worth 4, `w` is worth 2, `x` is worth 1, so 755 means `rwxr-xr-x`.
+- `chmod +x` makes a script runnable, and `chmod 600` protects a key.
+- `chmod 777` and a careless `sudo` to get past an error deserve suspicion.

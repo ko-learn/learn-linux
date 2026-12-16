@@ -1,21 +1,21 @@
 ---
-title: Membaca Perintah Berbahaya
-description: Daftar pola perintah yang perlu dicurigai sebelum disetujui, dari rm -rf dan curl dibagi ke bash sampai force push, dengan pemindai sederhana yang bisa kamu jalankan.
+title: "Reading Dangerous Commands"
+description: "A list of command patterns to be suspicious of before approving, from rm -rf and curl piped to bash to force push, with a simple scanner you can run."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Kebanyakan perintah aman. Sebagian kecil bisa menghapus pekerjaan berbulan-bulan atau membocorkan kunci dalam sedetik. Keahlian paling berguna saat memakai agent ialah mengenali yang kecil itu dengan cepat.
+Most commands are safe. A small number can erase months of work or leak a key in a second. The most useful skill when working with an agent is spotting that small number quickly.
 
-![Ilustrasi untuk bab Membaca Perintah Berbahaya](../../../assets/chapter-art/safety-dangerous-commands.svg)
+![Illustration for the chapter Reading Dangerous Commands](../../../assets/chapter-art/safety-dangerous-commands.svg)
 
-## Pola yang perlu dicurigai
+## Patterns to be suspicious of
 
-Perintah berbahaya biasanya jatuh ke beberapa kelompok. Penghapusan luas: `rm -rf` dengan path di luar proyek, atau dengan variabel yang bisa kosong. Menjalankan kode dari internet: `curl ... | bash`, yang menjalankan skrip tanpa sempat kamu baca. Memperlebar izin: `chmod 777` atau `sudo`. Merusak riwayat git: `git push --force`, `git reset --hard`, `git clean -fd`. Menimpa file penting: `>` ke konfigurasi, atau `dd` ke perangkat disk. Dan membocorkan rahasia: mencetak `.env`, atau mengirimnya lewat `curl`.
+Dangerous commands usually fall into a few groups. Wide deletion: `rm -rf` with a path outside the project, or with a variable that could be empty. Running code from the internet: `curl ... | bash`, which runs a script before you have had a chance to read it. Widening permissions: `chmod 777` or `sudo`. Breaking git history: `git push --force`, `git reset --hard`, `git clean -fd`. Overwriting an important file: `>` into a config, or `dd` onto a disk device. And leaking secrets: printing `.env`, or sending it through `curl`.
 
-Tabel ini bisa kamu ubah jadi pemindai kecil. Program di bawah menerima daftar perintah lalu menandai yang cocok dengan pola berisiko. Ini bukan pengaman lengkap, tapi cukup untuk melatih mata.
+You can turn this table into a small scanner. The program below takes a list of commands and flags the ones that match a risky pattern. It isn't a complete safeguard, but it is enough to train your eye.
 
 ```js
 const rules = [
@@ -61,19 +61,19 @@ BLOCK  cat .env
 ok     npm test
 ```
 
-Perhatikan `rm -rf build` lolos, karena ia menghapus folder bernama jelas di dalam proyek. `rm -rf $DIR/` ditandai karena variabelnya bisa kosong. Pemindai sengaja mencurigai pola, bukan menilai maksud.
+Notice that `rm -rf build` gets through, because it deletes a clearly named folder inside the project. `rm -rf $DIR/` is flagged because the variable could be empty. The scanner is deliberately suspicious of patterns, it doesn't judge intent.
 
-## Pertanyaan sebelum menyetujui
+## Questions before approving
 
-Untuk setiap perintah yang mengubah sesuatu, ajukan tiga pertanyaan. Pertama, apa yang disentuhnya: file mana, folder mana, mesin mana? Kedua, bisakah dikembalikan: file di git bisa dipulihkan, file di luar git belum tentu. Ketiga, apakah ada cara yang lebih kecil: `rm` satu file alih-alih satu folder, atau `git stash` alih-alih `git reset --hard`. Kalau jawaban pertanyaan kedua "nggak bisa", kecepatan bukan alasan untuk menyetujui tanpa membaca.
+For every command that changes something, ask three questions. First, what does it touch: which file, which folder, which machine? Second, can it be undone: a file in git can be restored, a file outside git may not be. Third, is there a smaller way: `rm` one file instead of one folder, or `git stash` instead of `git reset --hard`. If the answer to the second question is "no", speed is no reason to approve without reading.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Minta agent menjalankan versi pratinjau lebih dulu: `ls` sebelum `rm`, `git status` dan `git diff` sebelum `git reset`, dan `curl -o skrip.sh URL` lalu baca isinya sebelum menjalankan. Pratinjau yang jujur memakan beberapa detik, dan kerusakan yang dihindarinya bisa berhari-hari.
+<Aside type="tip" title="If an AI agent does the work">
+Ask the agent to run a preview version first: `ls` before `rm`, `git status` and `git diff` before `git reset`, and `curl -o script.sh URL` then read the contents before running it. An honest preview takes a few seconds, and the damage it avoids can be days of work.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Perintah berisiko jatuh ke kelompok: hapus luas, jalankan kode asing, izin terbuka, riwayat git, dan rahasia.
-- `curl ... | bash` menjalankan skrip tanpa dibaca, jadi unduh dulu dan baca.
-- Tanyakan apa yang disentuh, bisakah dikembalikan, dan adakah versi yang lebih kecil.
-- Pratinjau dengan `ls`, `git diff`, atau `echo` sebelum menyetujui perintah yang mengubah sesuatu.
+- Risky commands fall into groups: wide deletes, running foreign code, open permissions, git history, and secrets.
+- `curl ... | bash` runs a script without reading it, so download it first and read it.
+- Ask what it touches, whether it can be undone, and whether a smaller version exists.
+- Preview with `ls`, `git diff`, or `echo` before approving a command that changes something.

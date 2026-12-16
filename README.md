@@ -1,6 +1,6 @@
 # Learn Linux
 
-An Indonesian-language website: Terminal dan shell. Each chapter provides a concise explanation, small runnable examples together with their expected output, and a summary.
+An English-language website: Terminal dan shell. Each chapter provides a concise explanation, small runnable examples together with their expected output, and a summary.
 
 Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The site is published at https://ko-learn.github.io/learn-linux/.
 
@@ -23,12 +23,12 @@ The lessons are located in `src/content/docs/`, with one folder per section:
 
 | Folder | Topics |
 |---|---|
-| `getting-started/` | Shell dan Direktori Kerja, Mengelola File dan Folder, Riwayat Perintah dan Alias |
-| `text/` | Membaca Isi File, Mencari dengan grep dan find, Mengubah Teks dengan sed dan awk, Mengurutkan dan Menghitung dengan sort, uniq, dan cut |
-| `pipes/` | Pipe dan Redirect, Variabel dan Environment, xargs dan Substitusi Perintah |
-| `system/` | Izin File, Proses dan Exit Code, Memeriksa Ruang Disk dengan df dan du, Menjadwalkan Tugas dengan cron |
-| `scripting/` | Skrip Shell Pertama, Skrip yang Tahan Banting, Fungsi dan Array di Bash |
-| `safety/` | Membaca Perintah Berbahaya, Bekerja Aman dengan Agent di Terminal, Cadangan Sebelum Mengubah |
+| `getting-started/` | The Shell and the Working Directory, Managing Files and Folders, Command History and Aliases |
+| `text/` | Reading File Contents, Searching with grep and find, Changing Text with sed and awk, Sorting and Counting with sort, uniq, and cut |
+| `pipes/` | Pipes and Redirects, Variables and the Environment, xargs and Command Substitution |
+| `system/` | File Permissions, Processes and Exit Codes, Checking Disk Space with df and du, Scheduling Tasks with cron |
+| `scripting/` | Your First Shell Script, Scripts That Hold Up, Functions and Arrays in Bash |
+| `safety/` | Reading Dangerous Commands, Working Safely with an Agent in the Terminal, Backups Before Changing Things |
 
 The order of chapters in the sidebar is controlled by `sidebar.order` in each file's frontmatter.
 

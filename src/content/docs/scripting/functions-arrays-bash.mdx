@@ -1,118 +1,118 @@
 ---
-title: Fungsi dan Array di Bash
-description: Membungkus langkah berulang dalam fungsi, mengembalikan hasil dan status keluar, dan memakai array untuk menyimpan beberapa nilai tanpa memecah nama berspasi.
+title: "Functions and Arrays in Bash"
+description: "Wrap repeated steps in functions, return results and exit status, and use arrays to hold several values without splitting names that contain spaces."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Skrip yang tumbuh cepat jadi sulit dibaca kalau semuanya ditulis berurutan dari atas ke bawah. Fungsi dan array memberi struktur yang sama seperti di bahasa lain, dengan beberapa kebiasaan khas Bash.
+A script that grows gets hard to read quickly if everything is written in order from top to bottom. Functions and arrays give it the same structure as in other languages, with a few habits that are particular to Bash.
 
-![Ilustrasi untuk bab Fungsi dan Array di Bash](../../../assets/chapter-art/scripting-functions-arrays-bash.svg)
+![Illustration for the chapter Functions and Arrays in Bash](../../../assets/chapter-art/scripting-functions-arrays-bash.svg)
 
-## Fungsi
+## Functions
 
-Fungsi didefinisikan dengan nama dan kurung kurawal. Argumennya dibaca lewat `$1`, `$2`, dan seterusnya, mirip skrip kecil di dalam skrip.
+A function is defined with a name and curly braces. Its arguments are read through `$1`, `$2`, and so on, like a small script inside a script.
 
 ```bash
-sapa() {
-  echo "halo, $1"
+greet() {
+  echo "hello, $1"
 }
-sapa Sari
-sapa Budi
+greet Sari
+greet Budi
 ```
 
 ```text
-halo, Sari
-halo, Budi
+hello, Sari
+hello, Budi
 ```
 
-Fungsi harus didefinisikan sebelum dipanggil. Karena itu, kebiasaan yang rapi ialah menaruh semua fungsi di bagian atas dan alur utama di bawahnya.
+A function must be defined before it is called. That is why a tidy habit is to put all the functions at the top and the main flow below them.
 
-## Variabel lokal
+## Local variables
 
-Secara bawaan, variabel di dalam fungsi bisa bocor ke luar. Gunakan `local` supaya variabel hanya hidup di dalam fungsi.
+By default, a variable inside a function can leak out. Use `local` so the variable only lives inside the function.
 
 ```bash
-hitung() {
-  local hasil=$(( $1 * 2 ))
-  echo $hasil
+double() {
+  local result=$(( $1 * 2 ))
+  echo $result
 }
-hasil=100
-dua=$(hitung 21)
-echo "$dua dan $hasil"
+result=100
+two=$(double 21)
+echo "$two and $result"
 ```
 
 ```text
-42 dan 100
+42 and 100
 ```
 
-Variabel `hasil` di luar tetap 100, karena versi di dalam fungsi bersifat lokal. Tanpa `local`, fungsi itu akan menimpa nilainya.
+The variable `result` outside stays 100, because the version inside the function is local. Without `local`, the function would overwrite its value.
 
-## Hasil dan status keluar
+## Results and exit status
 
-Fungsi Bash punya dua jenis keluaran. Teks yang dicetak bisa ditangkap dengan `$(...)`. Status keluar, angka 0 untuk sukses dan lainnya untuk gagal, diatur dengan `return` dan dibaca lewat `$?`.
+A Bash function has two kinds of output. The text it prints can be captured with `$(...)`. The exit status, 0 for success and anything else for failure, is set with `return` and read through `$?`.
 
 ```bash
-ada_berkas() {
+file_exists() {
   [ -f "$1" ]
 }
-touch contoh.txt
-ada_berkas contoh.txt && echo "ada"
-ada_berkas hilang.txt || echo "tidak ada"
+touch example.txt
+file_exists example.txt && echo "exists"
+file_exists missing.txt || echo "does not exist"
 ```
 
 ```text
-ada
-tidak ada
+exists
+does not exist
 ```
 
-Fungsi `ada_berkas` hanya mengembalikan status dari tes `[ -f ... ]`, sehingga cocok dipakai langsung dengan `&&` dan `||`. Itu cara idiomatis menulis pemeriksaan.
+The function `file_exists` only returns the status of the `[ -f ... ]` test, so it fits right into `&&` and `||`. That is the idiomatic way to write a check.
 
-## Array
+## Arrays
 
-Array menyimpan beberapa nilai. Tulis dengan kurung, baca satu elemen dengan `${nama[0]}`, dan semua elemen dengan `${nama[@]}`. Kunci untuk nama berspasi ialah menaruh `"${nama[@]}"` di dalam tanda petik ganda, supaya tiap elemen tetap utuh.
+An array holds several values. Write it with parentheses, read one element with `${name[0]}`, and all the elements with `${name[@]}`. The key for names with spaces is to put `"${name[@]}"` inside double quotes, so each element stays whole.
 
 ```bash
-nama=("Sari Dewi" "Budi" "Citra")
-echo "jumlah: ${#nama[@]}"
-for n in "${nama[@]}"; do
+names=("Sari Dewi" "Budi" "Citra")
+echo "count: ${#names[@]}"
+for n in "${names[@]}"; do
   echo "- $n"
 done
 ```
 
 ```text
-jumlah: 3
+count: 3
 - Sari Dewi
 - Budi
 - Citra
 ```
 
-Elemen "Sari Dewi" tetap satu item walau memuat spasi. Tanpa tanda petik ganda, ia pecah jadi dua. Itu salah satu bug Bash paling umum, dan alasan utama untuk selalu mengutip variabel.
+The element "Sari Dewi" stays one item even though it has a space. Without the double quotes, it splits in two. That is one of the most common Bash bugs, and the main reason to always quote variables.
 
-## Menambah elemen
+## Adding elements
 
-Tambahkan elemen ke akhir array dengan `+=`.
+Add an element to the end of an array with `+=`.
 
 ```bash
-daftar=()
-daftar+=("satu")
-daftar+=("dua")
-echo "${daftar[@]}"
+items=()
+items+=("one")
+items+=("two")
+echo "${items[@]}"
 ```
 
 ```text
-satu dua
+one two
 ```
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Cari `$var` tanpa tanda petik di skrip buatan agent, terutama di dalam perulangan dan perintah yang menghapus. Jalankan `shellcheck skrip.sh` kalau tersedia, karena alat itu menangkap kebanyakan kesalahan semacam ini.
+<Aside type="tip" title="If an AI agent does the work">
+Look for `$var` with no quotes in an agent's script, especially inside loops and commands that delete. Run `shellcheck script.sh` if it is available, because that tool catches most mistakes of this kind.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Fungsi dibaca lewat `$1`, `$2`, dan harus didefinisikan sebelum dipanggil.
-- Pakai `local` supaya variabel fungsi nggak menimpa variabel di luar.
-- Teks keluaran ditangkap dengan `$(...)`, tapi status keluar dibaca lewat `$?` atau `&&` dan `||`.
-- Array dengan `"${nama[@]}"` menjaga elemen berspasi tetap utuh.
+- Function arguments are read through `$1`, `$2`, and the function must be defined before it is called.
+- Use `local` so a function's variables don't overwrite variables outside.
+- Output text is captured with `$(...)`, but exit status is read through `$?` or `&&` and `||`.
+- An array with `"${name[@]}"` keeps elements with spaces whole.

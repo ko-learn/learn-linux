@@ -1,42 +1,42 @@
 ---
-title: Mengelola File dan Folder
-description: Membuat, menyalin, memindahkan, dan menghapus file dengan touch, cp, mv, dan rm, memakai wildcard, serta kenapa rm perlu dibaca dua kali.
+title: "Managing Files and Folders"
+description: "Create, copy, move, and delete files with touch, cp, mv, and rm, use wildcards, and learn why rm deserves a second read."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Mengelola file ialah pekerjaan paling sering di terminal, dan juga pekerjaan yang paling mudah salah. Empat perintah di bab ini cukup untuk hampir semua kebutuhan: `touch`, `cp`, `mv`, dan `rm`.
+Managing files is the most common work in a terminal, and also the easiest to get wrong. The four commands in this chapter cover almost every need: `touch`, `cp`, `mv`, and `rm`.
 
-![Ilustrasi untuk bab Mengelola File dan Folder](../../../assets/chapter-art/getting-started-files-folders.svg)
+![Illustration for the chapter Managing Files and Folders](../../../assets/chapter-art/getting-started-files-folders.svg)
 
-## Membuat, menyalin, memindahkan
+## Creating, copying, moving
 
-`touch` membuat file kosong, atau memperbarui waktu ubah file yang sudah ada. `cp` menyalin: argumen pertama sumber, kedua tujuan. `mv` memindahkan, dan fungsinya juga untuk mengganti nama, karena mengganti nama sama dengan memindahkan ke nama baru. Untuk menyalin folder, tambahkan `-r` supaya isinya ikut.
+`touch` creates an empty file, or updates the modification time of one that exists. `cp` copies: the first argument is the source, the second is the destination. `mv` moves, and it also renames, because renaming is the same as moving to a new name. To copy a folder, add `-r` so its contents come along.
 
 ```bash
-mkdir -p toko
-cd toko
-touch catatan.txt
-cp catatan.txt cadangan.txt
-mv catatan.txt harian.txt
-mkdir arsip
-cp -r arsip arsip-lama
+mkdir -p shop
+cd shop
+touch notes.txt
+cp notes.txt backup.txt
+mv notes.txt daily.txt
+mkdir archive
+cp -r archive old-archive
 ls
 ```
 
 ```text
-arsip  arsip-lama  cadangan.txt  harian.txt
+archive  backup.txt  daily.txt  old-archive
 ```
 
-Perhatikan bahwa `ls` menampilkan nama dalam urutan abjad. `catatan.txt` sudah nggak ada karena dipindahkan, dan yang tersisa ialah `harian.txt` dan salinannya.
+Notice that `ls` lists names in alphabetical order. `notes.txt` is gone because it was moved, and what remains are `daily.txt` and its copy.
 
-## Wildcard
+## Wildcards
 
-Tanda bintang `*` mewakili karakter apa pun, dan tanda tanya `?` mewakili satu karakter. Shell memperluas pola itu menjadi daftar file sebelum perintah dijalankan. Jadi `ls *.txt` sebenarnya menjalankan `ls harian.txt cadangan.txt`. Ini kuat, tapi juga alasan kamu harus berhati-hati: perintah yang kamu tulis dengan satu pola bisa menyentuh puluhan file.
+The asterisk `*` stands for any characters, and the question mark `?` stands for one character. The shell expands the pattern into a list of files before the command runs. So `ls *.txt` really runs `ls daily.txt backup.txt`. This is powerful, but it is also why you need to be careful: a command you write with one pattern can touch dozens of files.
 
-Cara aman melihat apa yang akan terjadi ialah memakai `echo` lebih dulu. Karena `echo` hanya mencetak, ia menunjukkan hasil perluasan tanpa mengubah apa pun.
+A safe way to see what will happen is to use `echo` first. Because `echo` only prints, it shows the result of the expansion without changing anything.
 
 ```bash
 cd ~ && mkdir -p wild && cd wild
@@ -50,34 +50,34 @@ a.txt b.txt
 c.log
 ```
 
-## Menghapus dengan hati-hati
+## Deleting carefully
 
-`rm` menghapus file, dan di terminal nggak ada tempat sampah. File yang terhapus hilang. Opsi `-r` menghapus folder beserta isinya, dan `-f` menghapus tanpa bertanya. Gabungan `rm -rf` ialah perintah yang paling sering ditakuti, karena satu salah ketik di path bisa menghapus banyak sekali dalam sekejap.
+`rm` deletes files, and the terminal has no recycle bin. A file that is deleted is gone. The `-r` option deletes a folder with its contents, and `-f` deletes without asking. The combination `rm -rf` is the command people fear most, because a single typo in the path can delete an enormous amount in an instant.
 
-Kebiasaan yang menyelamatkan: sebelum menjalankan `rm` dengan wildcard, jalankan dulu `ls` atau `echo` dengan pola yang sama dan lihat daftarnya. Kalau daftarnya sesuai, baru ganti dengan `rm`.
+A habit that saves you: before running `rm` with a wildcard, run `ls` or `echo` with the same pattern first and look at the list. If the list is what you expect, then swap in `rm`.
 
 ```bash
-cd ~ && mkdir -p hapus && cd hapus
-touch lama1.tmp lama2.tmp penting.txt
-echo akan dihapus: *.tmp
+cd ~ && mkdir -p remove && cd remove
+touch old1.tmp old2.tmp important.txt
+echo will delete: *.tmp
 rm *.tmp
 ls
 ```
 
 ```text
-akan dihapus: lama1.tmp lama2.tmp
-penting.txt
+will delete: old1.tmp old2.tmp
+important.txt
 ```
 
-Hanya dua file sementara yang hilang, dan `penting.txt` selamat karena polanya spesifik. Bandingkan dengan `rm *`, yang akan menghapus semuanya.
+Only the two temporary files are gone, and `important.txt` survived because the pattern was specific. Compare that with `rm *`, which would delete everything.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Saat agent mengusulkan `rm` dengan `-r` atau wildcard, minta ia menjalankan `ls` dengan pola dan path yang sama lebih dulu. Cek juga apakah path-nya diawali `/` atau `~`, karena itu berarti di luar folder proyek.
+<Aside type="tip" title="If an AI agent does the work">
+When an agent proposes `rm` with `-r` or a wildcard, ask it to run `ls` with the same pattern and path first. Also check whether the path starts with `/` or `~`, because that means it is outside the project folder.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- `touch` membuat file, `cp` menyalin, `mv` memindahkan dan mengganti nama.
-- Salin folder dengan `cp -r`.
-- Wildcard `*` dan `?` diperluas oleh shell sebelum perintah jalan.
-- `rm` nggak punya tempat sampah, jadi lihat daftar dengan `echo` atau `ls` dulu.
+- `touch` creates a file, `cp` copies, and `mv` moves and renames.
+- Copy a folder with `cp -r`.
+- The wildcards `*` and `?` are expanded by the shell before the command runs.
+- `rm` has no recycle bin, so look at the list with `echo` or `ls` first.

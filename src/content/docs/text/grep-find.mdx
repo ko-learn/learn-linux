@@ -1,38 +1,38 @@
 ---
-title: Mencari dengan grep dan find
-description: Mencari isi file dengan grep dan mencari file berdasarkan nama atau jenis dengan find, cara yang dipakai agent untuk memahami proyek yang belum dikenalnya.
+title: "Searching with grep and find"
+description: "Search the contents of files with grep and find files by name or type with find, the way an agent understands a project it doesn't know yet."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Di proyek yang belum kamu kenal, pertanyaan pertama biasanya "di mana kode yang mengurus ini?" Agent menjawabnya dengan dua perintah: `grep` untuk mencari isi file, dan `find` untuk mencari file berdasarkan nama.
+In a project you don't know, the first question is usually "where is the code that handles this?" An agent answers it with two commands: `grep` to search the contents of files, and `find` to look for files by name.
 
-![Ilustrasi untuk bab Mencari dengan grep dan find](../../../assets/chapter-art/text-grep-find.svg)
+![Illustration for the chapter Searching with grep and find](../../../assets/chapter-art/text-grep-find.svg)
 
-## grep: mencari isi
+## grep: searching contents
 
-`grep` mencetak baris yang cocok dengan sebuah pola. Opsi yang paling berguna: `-n` menampilkan nomor baris, `-i` mengabaikan huruf besar dan kecil, `-r` mencari rekursif di seluruh folder, dan `-c` hanya menghitung jumlah kecocokan. Contoh di bawah menyiapkan proyek kecil lalu mencari kata `discount` di dalamnya.
+`grep` prints the lines that match a pattern. The most useful options: `-n` shows line numbers, `-i` ignores upper and lower case, `-r` searches recursively through a whole folder, and `-c` only counts the number of matches. The example below sets up a small project and then searches it for the word `discount`.
 
 ```bash
-mkdir -p proyek/src proyek/test
-cat > proyek/src/cart.js <<'EOF'
+mkdir -p project/src project/test
+cat > project/src/cart.js <<'EOF'
 export function total(items) {
   return items.reduce((s, i) => s + i.price, 0);
 }
 EOF
-cat > proyek/src/promo.js <<'EOF'
+cat > project/src/promo.js <<'EOF'
 export function discount(total) {
   // TODO: handle vouchers
   return total >= 100000 ? total * 0.9 : total;
 }
 EOF
-cat > proyek/test/promo.test.js <<'EOF'
+cat > project/test/promo.test.js <<'EOF'
 import { discount } from '../src/promo.js';
 console.log(discount(200000));
 EOF
-cd proyek
+cd project
 grep -rn "discount" .
 ```
 
@@ -42,11 +42,11 @@ grep -rn "discount" .
 ./test/promo.test.js:2:console.log(discount(200000));
 ```
 
-Hasilnya menunjukkan file, nomor baris, dan barisnya. Dari situ kamu tahu fungsi didefinisikan di `src/promo.js` dan dipakai di tes. Titik di akhir perintah berarti "mulai dari folder ini".
+The result shows the file, the line number, and the line. From that you know the function is defined in `src/promo.js` and used in the tests. The dot at the end of the command means "start from this folder".
 
-## Konteks dan pengecualian
+## Context and exclusions
 
-Kadang baris yang cocok saja kurang. Opsi `-A 2` menampilkan dua baris sesudahnya, `-B 2` dua baris sebelumnya, dan `-C 2` keduanya. Opsi `-l` hanya mencetak nama file, berguna saat jumlah kecocokan besar. Untuk mencari semua penanda pekerjaan yang belum selesai, cari `TODO`.
+Sometimes the matching line alone isn't enough. The option `-A 2` shows two lines after, `-B 2` two lines before, and `-C 2` both. The option `-l` prints only file names, useful when the number of matches is big. To find every marker of unfinished work, search for `TODO`.
 
 ```bash
 grep -rn -A 1 "TODO" src
@@ -59,33 +59,33 @@ src/promo.js-3-  return total >= 100000 ? total * 0.9 : total;
 src/promo.js
 ```
 
-## find: mencari file
+## find: searching for files
 
-`find` menelusuri folder dan mencetak file yang cocok dengan kriteria. Opsi `-name` mencocokkan nama dengan wildcard, dan `-type f` membatasi pada file biasa, lalu `-type d` pada folder. Berbeda dengan grep, find nggak membaca isi file. Ia menjawab "file apa yang ada", bukan "apa isinya".
+`find` walks through folders and prints the files that match your criteria. The option `-name` matches names with a wildcard, `-type f` limits it to ordinary files, and `-type d` to folders. Unlike grep, find doesn't read file contents. It answers "which files exist", not "what is inside".
 
 ```bash
 cd ~
-touch proyek/README.md
-find proyek -name "*.test.js"
-find proyek -type f -name "*.js" | sort
+touch project/README.md
+find project -name "*.test.js"
+find project -type f -name "*.js" | sort
 ```
 
 ```text
-proyek/test/promo.test.js
-proyek/src/cart.js
-proyek/src/promo.js
-proyek/test/promo.test.js
+project/test/promo.test.js
+project/src/cart.js
+project/src/promo.js
+project/test/promo.test.js
 ```
 
-Dua perintah ini sering digabung: `find` untuk mempersempit daftar file, lalu `grep` untuk mencari di dalamnya. Pada proyek besar, folder seperti `node_modules` dan `.git` sebaiknya dikecualikan, karena isinya ribuan file yang nggak relevan.
+The two commands are often combined: `find` to narrow the list of files, then `grep` to search inside them. In a big project, folders like `node_modules` and `.git` should be excluded, because they hold thousands of files that aren't relevant.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Kalau agent mengaku "sudah mencari ke seluruh proyek", jalankan sendiri `grep -rn "kata-kuncinya" .` dan bandingkan. Agent kadang lupa mengecualikan `node_modules`, atau mencari di folder yang salah, sehingga hasilnya terlalu banyak atau justru kosong.
+<Aside type="tip" title="If an AI agent does the work">
+If an agent claims it "searched the whole project", run `grep -rn "the keyword" .` yourself and compare. Agents sometimes forget to exclude `node_modules`, or search in the wrong folder, so the result is too big or just empty.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- `grep -rn "pola" .` mencari isi file di seluruh folder dan menampilkan nomor baris.
-- `-i`, `-c`, `-l`, `-A`, `-B`, dan `-C` mengatur huruf, hitungan, nama file, dan konteks.
-- `find -name` dan `-type` mencari file berdasarkan nama dan jenis.
-- Kecualikan folder besar seperti `node_modules` saat mencari.
+- `grep -rn "pattern" .` searches file contents across a whole folder and shows line numbers.
+- `-i`, `-c`, `-l`, `-A`, `-B`, and `-C` control case, counts, file names, and context.
+- `find -name` and `-type` look for files by name and type.
+- Exclude big folders like `node_modules` when searching.

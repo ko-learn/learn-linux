@@ -1,19 +1,19 @@
 ---
-title: Cadangan Sebelum Mengubah
-description: Membuat salinan berkas dan folder sebelum perubahan berisiko, memverifikasi bahwa salinan itu utuh, dan memulihkannya, termasuk saat pekerjaan dilakukan oleh AI agent.
+title: "Backups Before Changing Things"
+description: "Make copies of files and folders before a risky change, verify that the copy is intact, and restore it, including when the work is done by an AI agent."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Setiap perubahan yang menimpa atau menghapus data punya satu pertanyaan sebelum dijalankan: kalau hasilnya salah, bagaimana aku kembali? Jawabannya harus sudah ada sebelum perintah ditekan, bukan sesudahnya.
+Every change that overwrites or deletes data has one question to answer before it runs: if the result is wrong, how do I get back? The answer has to exist before the command is pressed, not after.
 
-![Ilustrasi untuk bab Cadangan Sebelum Mengubah](../../../assets/chapter-art/safety-backups-before-change.svg)
+![Illustration for the chapter Backups Before Changing Things](../../../assets/chapter-art/safety-backups-before-change.svg)
 
-## Salin dulu
+## Copy first
 
-Cara paling sederhana ialah menyalin berkas yang akan diubah, dengan akhiran yang jelas. Opsi `-p` pada `cp` mempertahankan izin dan waktu modifikasi.
+The simplest way is to copy the file you are about to change, with a clear suffix. The `-p` option of `cp` keeps permissions and modification time.
 
 ```bash
 printf 'port=8080\ndebug=false\n' > app.conf
@@ -29,30 +29,30 @@ port=8080
 debug=false
 ```
 
-Kita sengaja menimpa `app.conf`, dan isi lamanya masih aman di `app.conf.bak`. Untuk folder, tambahkan `-r`, dan opsi `-a` mempertahankan semuanya sekaligus.
+We overwrote `app.conf` on purpose, and its old contents are still safe in `app.conf.bak`. For a folder, add `-r`, and the option `-a` keeps everything at once.
 
-## Verifikasi salinan
+## Verify the copy
 
-Cadangan yang belum diperiksa hanyalah harapan. Bandingkan salinan dengan aslinya sebelum melanjutkan. Perintah `diff` membandingkan isi, dan `cmp -s` hanya mengembalikan status sukses kalau isinya sama.
+A backup that hasn't been checked is only hope. Compare the copy with the original before going on. The command `diff` compares contents, and `cmp -s` only returns a success status if the contents are the same.
 
 ```bash
-printf 'port=8080\ndebug=false\n' > asli.conf
-cp -p asli.conf salinan.conf
-cmp -s asli.conf salinan.conf && echo "salinan identik"
+printf 'port=8080\ndebug=false\n' > original.conf
+cp -p original.conf copy.conf
+cmp -s original.conf copy.conf && echo "copy is identical"
 ```
 
 ```text
-salinan identik
+copy is identical
 ```
 
-Untuk banyak berkas, `diff -r folder-asli folder-salinan` membandingkan seluruh folder, dan keluaran kosong berarti identik.
+For many files, `diff -r original-folder copy-folder` compares a whole folder, and empty output means they are identical.
 
-## Arsip bertanggal
+## Dated archives
 
-Untuk folder besar, buat arsip dengan tanggal di namanya supaya beberapa versi bisa berdampingan. Perintah `tar` mengemas folder ke satu berkas.
+For a big folder, make an archive with the date in its name so several versions can sit side by side. The command `tar` packs a folder into one file.
 
 ```bash
-mkdir -p data && echo "baris satu" > data/a.txt && echo "baris dua" > data/b.txt
+mkdir -p data && echo "line one" > data/a.txt && echo "line two" > data/b.txt
 tar -czf data-2026-01-15.tar.gz data
 tar -tzf data-2026-01-15.tar.gz
 ```
@@ -63,11 +63,11 @@ data/a.txt
 data/b.txt
 ```
 
-Opsi `-c` membuat arsip, `-z` mengompres, dan `-f` menamai berkasnya. Opsi `-t` menampilkan isinya tanpa mengekstrak, cara cepat untuk memastikan arsipnya terisi.
+The option `-c` creates the archive, `-z` compresses it, and `-f` names the file. The option `-t` lists its contents without extracting, a quick way to make sure the archive isn't empty.
 
-## Memulihkan
+## Restoring
 
-Memulihkan dari cadangan sama pentingnya dengan membuatnya. Latih sekali saat nggak ada tekanan, supaya saat butuh kamu tahu caranya.
+Restoring from a backup matters as much as making it. Practice once when there is no pressure, so when you need it you know how.
 
 ```bash
 rm -rf data
@@ -76,22 +76,22 @@ cat data/a.txt
 ```
 
 ```text
-baris satu
+line one
 ```
 
-Folder `data` kembali utuh dari arsip. Cadangan yang nggak pernah dicoba dipulihkan sering ternyata rusak atau kosong tepat saat dibutuhkan.
+The `data` folder came back whole from the archive. A backup that has never been tried in a restore often turns out to be broken or empty at exactly the moment it is needed.
 
-## Git bukan satu-satunya cadangan
+## Git is not the only backup
 
-Repositori Git melindungi kode yang sudah di-commit, tapi bukan berkas yang diabaikan, data aplikasi, atau perubahan yang belum di-commit. Sebelum pekerjaan berisiko, commit dulu atau buat cadangan terpisah.
+A Git repository protects committed code, but not ignored files, application data, or uncommitted changes. Before risky work, commit first or make a separate backup.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Sebelum agent mengubah banyak berkas, minta ia membuat commit atau cabang terpisah, lalu periksa `git status`. Untuk data di luar repositori, buat arsip bertanggal sendiri dan jangan mengandalkan agent mengingatnya.
+<Aside type="tip" title="If an AI agent does the work">
+Before an agent changes many files, ask it to make a commit or a separate branch, then check `git status`. For data outside the repository, make your own dated archive and don't count on the agent remembering.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Salin berkas dengan `cp -p` sebelum menimpanya, dan arsipkan folder dengan `tar -czf`.
-- Verifikasi salinan dengan `cmp -s` atau `diff -r` sebelum melanjutkan.
-- Cadangan baru berguna kalau kamu pernah mencoba memulihkannya.
-- Git hanya melindungi yang sudah di-commit, bukan data di luarnya.
+- Copy a file with `cp -p` before overwriting it, and archive a folder with `tar -czf`.
+- Verify the copy with `cmp -s` or `diff -r` before going on.
+- A backup is only useful if you have tried restoring it.
+- Git only protects what is committed, not data outside it.

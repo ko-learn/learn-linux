@@ -1,17 +1,17 @@
 ---
-title: Mengurutkan dan Menghitung dengan sort, uniq, dan cut
-description: Mengurutkan baris, membuang duplikat, menghitung kemunculan, dan memotong kolom dengan sort, uniq, dan cut, lalu merangkainya jadi laporan cepat dari log.
+title: "Sorting and Counting with sort, uniq, and cut"
+description: "Sort lines, remove duplicates, count occurrences, and cut columns with sort, uniq, and cut, then chain them into a quick report from a log."
 sidebar:
   order: 4
 ---
 
-Tiga perintah kecil ini jarang dibahas sendiri, padahal dipakai di hampir semua rangkaian pipa. Mereka mengubah daftar mentah menjadi ringkasan yang bisa dibaca.
+These three small commands are rarely covered on their own, yet they are used in almost every chain of pipes. They turn a raw list into a summary you can read.
 
-![Ilustrasi untuk bab Mengurutkan dan Menghitung dengan sort, uniq, dan cut](../../../assets/chapter-art/text-sort-uniq-cut.svg)
+![Illustration for the chapter Sorting and Counting with sort, uniq, and cut](../../../assets/chapter-art/text-sort-uniq-cut.svg)
 
-## Data contoh
+## Sample data
 
-Anggap kita punya log akses sederhana: waktu, alamat IP, dan status. Kita buat berkasnya supaya hasilnya bisa dicocokkan.
+Say we have a simple access log: time, IP address, and status. We create the file so the results can be matched.
 
 ```bash
 printf '10:01 10.0.0.5 200\n10:02 10.0.0.7 404\n10:03 10.0.0.5 200\n10:04 10.0.0.9 500\n10:05 10.0.0.5 404\n10:06 10.0.0.7 200\n' > akses.log
@@ -27,9 +27,9 @@ cat akses.log
 10:06 10.0.0.7 200
 ```
 
-## cut: potong kolom
+## cut: cut columns
 
-`cut` mengambil bagian tertentu dari tiap baris. Dengan `-d' '` pemisahnya spasi, dan `-f2` mengambil kolom kedua.
+`cut` takes a certain part of each line. With `-d' '` the separator is a space, and `-f2` takes the second column.
 
 ```bash
 cut -d' ' -f2 akses.log
@@ -44,13 +44,13 @@ cut -d' ' -f2 akses.log
 10.0.0.7
 ```
 
-Kolom kedua berisi alamat IP. Kamu juga bisa mengambil beberapa kolom sekaligus, misalnya `-f2,3`.
+The second column holds the IP address. You can also take several columns at once, for example `-f2,3`.
 
-## sort dan uniq
+## sort and uniq
 
-`sort` mengurutkan baris. `uniq` membuang baris yang sama, tapi hanya yang bersebelahan, jadi hampir selalu dipasang setelah `sort`. Ini kesalahan umum: `uniq` tanpa `sort` terlihat jalan tapi hasilnya nggak lengkap.
+`sort` orders lines. `uniq` removes identical lines, but only the ones next to each other, so it is almost always placed after `sort`. This is a common mistake: `uniq` without `sort` looks like it works but the result isn't complete.
 
-![Rangkaian pipa untuk menghitung kemunculan](../../../assets/diagrams/sort-pipeline.svg)
+![A pipeline for counting occurrences](../../../assets/diagrams/sort-pipeline.svg)
 
 ```bash
 cut -d' ' -f2 akses.log | sort | uniq
@@ -62,7 +62,7 @@ cut -d' ' -f2 akses.log | sort | uniq
 10.0.0.9
 ```
 
-Alamat yang muncul berkali-kali kini tampil sekali. Tambahkan `-c` untuk menghitung berapa kali tiap baris muncul.
+An address that showed up many times now appears once. Add `-c` to count how many times each line appeared.
 
 ```bash
 cut -d' ' -f2 akses.log | sort | uniq -c
@@ -74,9 +74,9 @@ cut -d' ' -f2 akses.log | sort | uniq -c
       1 10.0.0.9
 ```
 
-## Peringkat dari yang terbanyak
+## Ranking from the most common
 
-Untuk melihat siapa yang paling sering muncul, urutkan hasil hitungan secara numerik dan terbalik. Opsi `-n` mengurutkan sebagai angka, dan `-r` membalik urutan.
+To see who appears most often, sort the counts numerically and in reverse. The option `-n` sorts as numbers, and `-r` reverses the order.
 
 ```bash
 cut -d' ' -f2 akses.log | sort | uniq -c | sort -rn | head -n 2
@@ -87,11 +87,11 @@ cut -d' ' -f2 akses.log | sort | uniq -c | sort -rn | head -n 2
       2 10.0.0.7
 ```
 
-Pola `sort | uniq -c | sort -rn` ialah salah satu rangkaian paling berguna yang bisa kamu hafal. Ia menjawab pertanyaan "apa yang paling sering terjadi" untuk data apa pun yang berbentuk daftar.
+The pattern `sort | uniq -c | sort -rn` is one of the most useful chains you can memorize. It answers the question "what happens most" for any data that is shaped like a list.
 
-## Menghitung status
+## Counting statuses
 
-Dengan pola yang sama, kita bisa menghitung berapa permintaan per status.
+With the same pattern, we can count how many requests there are per status.
 
 ```bash
 cut -d' ' -f3 akses.log | sort | uniq -c
@@ -103,17 +103,17 @@ cut -d' ' -f3 akses.log | sort | uniq -c
       1 500
 ```
 
-Hasilnya menunjukkan tiga status: 200, 404, dan 500, beserta jumlahnya. Dari sini, mencari tahu apakah ada lonjakan error tinggal soal membandingkan hitungan antar-hari.
+The result shows three statuses: 200, 404, and 500, with their counts. From here, finding out whether there is a spike in errors is just a matter of comparing the counts between days.
 
-## Kesalahan yang sering terjadi
+## Common mistakes
 
-Ada tiga kesalahan yang berulang. Pertama, lupa sort sebelum uniq, sehingga duplikat yang nggak bersebelahan tetap muncul. Kedua, memakai pemisah yang salah pada cut: kalau berkasmu dipisahkan koma, pakai -d',', bukan spasi. Ketiga, mengurutkan angka sebagai teks. Tanpa -n, angka 10 dianggap lebih kecil dari 9 karena karakter pertamanya 1 lebih kecil dari 9.
+Three mistakes come up again and again. First, forgetting sort before uniq, so duplicates that aren't next to each other still show up. Second, using the wrong separator with cut: if your file is separated by commas, use -d',', not a space. Third, sorting numbers as text. Without -n, the number 10 counts as smaller than 9, because its first character 1 is smaller than 9.
 
-Kalau hasilmu terlihat aneh, jalankan rangkaian itu satu langkah per kali dan lihat keluaran tiap tahap. Menghapus pipa terakhir dan memeriksa apa yang masuk ke sana hampir selalu menunjukkan di mana rangkaianmu menyimpang.
+If your result looks strange, run the chain one step at a time and look at the output of each stage. Removing the last pipe and checking what goes into it almost always shows where your chain goes off track.
 
-## Ringkasan
+## Summary
 
-- `cut -d' ' -f2` mengambil kolom tertentu dari tiap baris.
-- `uniq` hanya membuang duplikat yang bersebelahan, jadi pasang setelah `sort`.
-- `uniq -c` menghitung kemunculan, dan `sort -rn` mengurutkannya dari yang terbanyak.
-- Rangkaian `sort | uniq -c | sort -rn` menjawab "apa yang paling sering" untuk data berupa daftar.
+- `cut -d' ' -f2` takes a given column from each line.
+- `uniq` only removes duplicates that are next to each other, so place it after `sort`.
+- `uniq -c` counts occurrences, and `sort -rn` orders them from the most common.
+- The chain `sort | uniq -c | sort -rn` answers "what is most common" for data in the form of a list.

@@ -1,49 +1,49 @@
 ---
-title: Shell dan Direktori Kerja
-description: Apa itu shell, anatomi sebuah perintah, dan cara berpindah antar direktori dengan pwd, ls, cd, dan mkdir, dasar dari semua yang dijalankan AI agent di terminalmu.
+title: "The Shell and the Working Directory"
+description: "What a shell is, the anatomy of a command, and how to move between directories with pwd, ls, cd, and mkdir, the basis of everything an AI agent runs in your terminal."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Saat AI agent "menjalankan perintah", yang terjadi ialah mengetik baris teks di shell, lalu membaca hasilnya. Kalau kamu paham baris itu, kamu paham apa yang dilakukan agent.
+When an AI agent "runs a command", what happens is that it types a line of text into a shell, then reads the result. If you understand that line, you understand what the agent is doing.
 
-![Ilustrasi untuk bab Shell dan Direktori Kerja](../../../assets/chapter-art/getting-started-shell-basics.svg)
+![Illustration for the chapter The Shell and the Working Directory](../../../assets/chapter-art/getting-started-shell-basics.svg)
 
-## Shell dan terminal
+## The shell and the terminal
 
-Terminal ialah jendela tempat kamu mengetik. Shell ialah program di dalamnya yang membaca perintahmu, menjalankannya, dan menampilkan hasilnya. Shell yang paling umum bernama Bash. Di Linux dan macOS ia sudah ada, dan di Windows kamu bisa memakai Git Bash atau WSL. Semua contoh di situs ini memakai Bash.
+The terminal is the window where you type. The shell is the program inside it that reads your commands, runs them, and shows the result. The most common shell is called Bash. On Linux and macOS it is already there, and on Windows you can use Git Bash or WSL. All the examples on this site use Bash.
 
-Sebuah perintah punya tiga bagian: nama program, opsi yang diawali tanda minus, dan argumen yang menyebut targetnya. Pada `ls -l latihan`, `ls` ialah programnya, `-l` opsinya, dan `latihan` argumennya. Hampir semua perintah punya opsi `--help` yang menampilkan cara pakainya, jadi kamu jarang perlu menghafal.
+A command has three parts: the name of the program, options that start with a minus sign, and arguments that name the target. In `ls -l practice`, `ls` is the program, `-l` is the option, and `practice` is the argument. Almost every command has a `--help` option that shows how to use it, so you rarely need to memorize anything.
 
-## Di mana aku?
+## Where am I?
 
-Shell selalu berada di satu direktori, yang disebut direktori kerja. Perintah `pwd` menampilkannya. Hampir semua perintah bekerja relatif terhadap direktori ini, jadi salah direktori bisa berarti salah file. Itu alasan pertama kamu perlu selalu tahu posisimu, dan alasan agent sering menjalankan `pwd` di awal.
+The shell is always in one directory, called the working directory. The command `pwd` shows it. Almost every command works relative to this directory, so the wrong directory can mean the wrong file. That is the first reason to always know where you are, and the reason agents often run `pwd` at the start.
 
 ```bash
 pwd
-mkdir -p latihan/belanja
-cd latihan
+mkdir -p practice/shopping
+cd practice
 pwd
 ls
 ```
 
 ```text
-/home/kamu
-/home/kamu/latihan
-belanja
+/home/you
+/home/you/practice
+shopping
 ```
 
-`mkdir -p` membuat folder bersarang sekaligus, dan nggak protes kalau foldernya sudah ada. `cd` berpindah direktori, dan `ls` menampilkan isinya. Setelah `cd latihan`, `pwd` menunjukkan posisi baru.
+`mkdir -p` creates nested folders at once, and doesn't complain if the folder already exists. `cd` changes directory, and `ls` shows its contents. After `cd practice`, `pwd` shows the new position.
 
-## Path absolut dan relatif
+## Absolute and relative paths
 
-Path yang diawali garis miring, seperti `/home/kamu/latihan`, disebut absolut: jalurnya dihitung dari akar sistem. Path tanpa garis miring di depan, seperti `belanja`, disebut relatif: dihitung dari direktori kerja. Dua simbol khusus perlu kamu kenal. Satu titik `.` berarti direktori sekarang, dan dua titik `..` berarti satu tingkat di atasnya. Tanda `~` berarti direktori home milikmu.
+A path that starts with a slash, like `/home/you/practice`, is called absolute: its route is counted from the root of the system. A path with no slash in front, like `shopping`, is called relative: it is counted from the working directory. There are two special symbols to know. One dot `.` means the current directory, and two dots `..` mean one level above it. The sign `~` means your own home directory.
 
 ```bash
 cd ~
-cd latihan/belanja
+cd practice/shopping
 pwd
 cd ..
 pwd
@@ -52,25 +52,25 @@ pwd
 ```
 
 ```text
-/home/kamu/latihan/belanja
-/home/kamu/latihan
-/home/kamu
+/home/you/practice/shopping
+/home/you/practice
+/home/you
 ```
 
-Perhatikan bahwa `cd` tanpa argumen juga membawamu ke home. Saat tersesat di terminal, `cd` lalu `pwd` mengembalikanmu ke titik yang jelas.
+Notice that `cd` with no argument also takes you home. When you get lost in a terminal, `cd` followed by `pwd` puts you back at a clear point.
 
-## Membaca bantuan
+## Reading the help
 
-Kalau lupa opsi, tanyakan ke programnya sendiri. Cara cepat ialah `ls --help`, yang mencetak ringkasan di terminal. Di Linux dan macOS ada juga `man ls` untuk halaman manual yang lebih lengkap. Membiasakan diri membaca bantuan jauh lebih berguna daripada menyalin perintah dari internet tanpa paham artinya, apalagi perintah yang disarankan agent.
+If you forget an option, ask the program itself. The quick way is `ls --help`, which prints a summary in the terminal. On Linux and macOS there is also `man ls` for a fuller manual page. Getting used to reading the help is far more useful than copying commands from the internet without understanding them, especially commands suggested by an agent.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Saat agent menampilkan perintah, perhatikan dua hal pertama: di direktori mana perintah itu jalan, dan path mana yang disentuhnya. Perintah yang sama bisa aman di folder proyek dan merusak di folder home. Minta agent menjalankan `pwd` kalau kamu ragu.
+<Aside type="tip" title="If an AI agent does the work">
+When an agent shows a command, look at two things first: in which directory it runs, and which paths it touches. The same command can be safe in a project folder and destructive in your home folder. Ask the agent to run `pwd` if you are unsure.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Shell membaca perintahmu dan menjalankannya, dan terminal cuma jendelanya.
-- Perintah terdiri dari program, opsi, dan argumen.
-- `pwd` menampilkan direktori kerja, `cd` berpindah, `ls` menampilkan isi.
-- Path absolut diawali `/`, path relatif dihitung dari direktori kerja.
-- Gunakan `--help` untuk membaca cara pakai sebuah perintah.
+- The shell reads your commands and runs them, and the terminal is just the window.
+- A command is made of a program, options, and arguments.
+- `pwd` shows the working directory, `cd` moves, and `ls` shows contents.
+- An absolute path starts with `/`, and a relative path is counted from the working directory.
+- Use `--help` to read how a command is used.
