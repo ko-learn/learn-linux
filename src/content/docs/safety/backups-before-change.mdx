@@ -1,0 +1,97 @@
+---
+title: Cadangan Sebelum Mengubah
+description: Membuat salinan berkas dan folder sebelum perubahan berisiko, memverifikasi bahwa salinan itu utuh, dan memulihkannya, termasuk saat pekerjaan dilakukan oleh AI agent.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Setiap perubahan yang menimpa atau menghapus data punya satu pertanyaan sebelum dijalankan: kalau hasilnya salah, bagaimana aku kembali? Jawabannya harus sudah ada sebelum perintah ditekan, bukan sesudahnya.
+
+![Ilustrasi untuk bab Cadangan Sebelum Mengubah](../../../assets/chapter-art/safety-backups-before-change.svg)
+
+## Salin dulu
+
+Cara paling sederhana ialah menyalin berkas yang akan diubah, dengan akhiran yang jelas. Opsi `-p` pada `cp` mempertahankan izin dan waktu modifikasi.
+
+```bash
+printf 'port=8080\ndebug=false\n' > app.conf
+cp -p app.conf app.conf.bak
+echo 'port=9090' > app.conf
+cat app.conf
+cat app.conf.bak
+```
+
+```text
+port=9090
+port=8080
+debug=false
+```
+
+Kita sengaja menimpa `app.conf`, dan isi lamanya masih aman di `app.conf.bak`. Untuk folder, tambahkan `-r`, dan opsi `-a` mempertahankan semuanya sekaligus.
+
+## Verifikasi salinan
+
+Cadangan yang belum diperiksa hanyalah harapan. Bandingkan salinan dengan aslinya sebelum melanjutkan. Perintah `diff` membandingkan isi, dan `cmp -s` hanya mengembalikan status sukses kalau isinya sama.
+
+```bash
+printf 'port=8080\ndebug=false\n' > asli.conf
+cp -p asli.conf salinan.conf
+cmp -s asli.conf salinan.conf && echo "salinan identik"
+```
+
+```text
+salinan identik
+```
+
+Untuk banyak berkas, `diff -r folder-asli folder-salinan` membandingkan seluruh folder, dan keluaran kosong berarti identik.
+
+## Arsip bertanggal
+
+Untuk folder besar, buat arsip dengan tanggal di namanya supaya beberapa versi bisa berdampingan. Perintah `tar` mengemas folder ke satu berkas.
+
+```bash
+mkdir -p data && echo "baris satu" > data/a.txt && echo "baris dua" > data/b.txt
+tar -czf data-2026-01-15.tar.gz data
+tar -tzf data-2026-01-15.tar.gz
+```
+
+```text
+data/
+data/a.txt
+data/b.txt
+```
+
+Opsi `-c` membuat arsip, `-z` mengompres, dan `-f` menamai berkasnya. Opsi `-t` menampilkan isinya tanpa mengekstrak, cara cepat untuk memastikan arsipnya terisi.
+
+## Memulihkan
+
+Memulihkan dari cadangan sama pentingnya dengan membuatnya. Latih sekali saat nggak ada tekanan, supaya saat butuh kamu tahu caranya.
+
+```bash
+rm -rf data
+tar -xzf data-2026-01-15.tar.gz
+cat data/a.txt
+```
+
+```text
+baris satu
+```
+
+Folder `data` kembali utuh dari arsip. Cadangan yang nggak pernah dicoba dipulihkan sering ternyata rusak atau kosong tepat saat dibutuhkan.
+
+## Git bukan satu-satunya cadangan
+
+Repositori Git melindungi kode yang sudah di-commit, tapi bukan berkas yang diabaikan, data aplikasi, atau perubahan yang belum di-commit. Sebelum pekerjaan berisiko, commit dulu atau buat cadangan terpisah.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Sebelum agent mengubah banyak berkas, minta ia membuat commit atau cabang terpisah, lalu periksa `git status`. Untuk data di luar repositori, buat arsip bertanggal sendiri dan jangan mengandalkan agent mengingatnya.
+</Aside>
+
+## Ringkasan
+
+- Salin berkas dengan `cp -p` sebelum menimpanya, dan arsipkan folder dengan `tar -czf`.
+- Verifikasi salinan dengan `cmp -s` atau `diff -r` sebelum melanjutkan.
+- Cadangan baru berguna kalau kamu pernah mencoba memulihkannya.
+- Git hanya melindungi yang sudah di-commit, bukan data di luarnya.

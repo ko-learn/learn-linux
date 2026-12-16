@@ -1,0 +1,114 @@
+---
+title: Mengubah Teks dengan sed dan awk
+description: Mengganti, menghapus, dan mengambil kolom dari teks langsung di terminal dengan sed dan awk, lengkap dengan cara mencoba perubahan dulu sebelum menimpa berkas.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Kadang kamu cuma perlu mengganti satu kata di seratus baris, atau mengambil kolom ketiga dari sebuah laporan. Membuka editor untuk itu terasa berlebihan. `sed` dan `awk` mengerjakannya dalam satu baris perintah.
+
+![Ilustrasi untuk bab Mengubah Teks dengan sed dan awk](../../../assets/chapter-art/text-sed-awk-basics.svg)
+
+## Siapkan data contoh
+
+Kita pakai berkas kecil berisi pesanan, supaya semua perintah di bab ini bisa dicoba ulang dengan hasil yang sama.
+
+```bash
+printf 'id,nama,total,status\n1,Sari,50000,lunas\n2,Budi,75000,pending\n3,Citra,120000,lunas\n' > pesanan.csv
+cat pesanan.csv
+```
+
+```text
+id,nama,total,status
+1,Sari,50000,lunas
+2,Budi,75000,pending
+3,Citra,120000,lunas
+```
+
+## sed: ganti dan hapus
+
+`sed` membaca teks baris demi baris dan menerapkan perintah ke tiap baris. Perintah yang paling sering dipakai ialah `s` (substitute): `s/lama/baru/` mengganti kemunculan pertama di setiap baris, dan akhiran `g` mengganti semuanya.
+
+```bash
+sed 's/lunas/selesai/' pesanan.csv
+```
+
+```text
+id,nama,total,status
+1,Sari,50000,selesai
+2,Budi,75000,pending
+3,Citra,120000,selesai
+```
+
+Perhatikan bahwa berkas aslinya nggak berubah. `sed` hanya mencetak hasilnya ke layar. Itu kebiasaan yang aman: lihat hasilnya dulu, baru putuskan menyimpan. Untuk menghapus baris, pakai `d` dengan nomor baris atau pola.
+
+```bash
+sed '1d' pesanan.csv
+sed '/pending/d' pesanan.csv
+```
+
+```text
+1,Sari,50000,lunas
+2,Budi,75000,pending
+3,Citra,120000,lunas
+id,nama,total,status
+1,Sari,50000,lunas
+3,Citra,120000,lunas
+```
+
+Perintah pertama membuang baris judul, dan yang kedua membuang baris yang memuat kata pending.
+
+## Menimpa berkas dengan aman
+
+Opsi `-i` mengubah berkas langsung di tempat. Karena itu nggak bisa dibatalkan, biasakan menambahkan akhiran cadangan, sehingga salinan lama tetap ada.
+
+```bash
+sed -i.bak 's/pending/menunggu/' pesanan.csv
+cat pesanan.csv
+ls pesanan.csv*
+```
+
+```text
+id,nama,total,status
+1,Sari,50000,lunas
+2,Budi,75000,menunggu
+3,Citra,120000,lunas
+pesanan.csv  pesanan.csv.bak
+```
+
+Berkas `pesanan.csv.bak` menyimpan isi sebelum diubah. Kalau hasilnya salah, kamu tinggal menyalin kembali.
+
+## awk: ambil kolom dan hitung
+
+`awk` memperlakukan tiap baris sebagai deretan kolom. Dengan `-F,` pemisahnya koma, dan `$3` berarti kolom ketiga. `NR` ialah nomor baris, dan blok `END` jalan sekali di akhir.
+
+```bash
+awk -F, 'NR > 1 { print $2, $3 }' pesanan.csv
+awk -F, 'NR > 1 { jumlah += $3 } END { print "total:", jumlah }' pesanan.csv
+```
+
+```text
+Sari 50000
+Budi 75000
+Citra 120000
+total: 245000
+```
+
+Perintah pertama mencetak nama dan total tanpa baris judul. Perintah kedua menjumlahkan kolom total dan mencetaknya di akhir. Pola seperti ini cukup untuk banyak laporan cepat tanpa menulis skrip penuh.
+
+## Kapan berhenti
+
+Kalau perintahmu mulai berisi banyak tanda kurung dan titik koma, itu tanda untuk pindah ke skrip atau bahasa yang lebih nyaman. `sed` dan `awk` bagus untuk satu atau dua langkah, bukan untuk logika panjang.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Agent sering menyarankan `sed -i` pada banyak berkas sekaligus. Jalankan dulu tanpa `-i` untuk melihat hasilnya, lalu periksa `git diff` setelah perubahan. Di macOS, `sed -i` butuh argumen akhiran yang berbeda dari Linux, jadi cek sistemmu.
+</Aside>
+
+## Ringkasan
+
+- `sed 's/lama/baru/'` mengganti teks per baris dan hanya mencetak hasil, tanpa mengubah berkas.
+- `-i.bak` menimpa berkas sambil menyimpan cadangan.
+- `awk -F, '{ print $2 }'` mengambil kolom, dan blok `END` cocok untuk menjumlahkan.
+- Untuk logika yang panjang, pindah ke skrip.

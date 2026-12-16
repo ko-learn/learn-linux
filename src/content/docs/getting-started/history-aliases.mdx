@@ -1,0 +1,79 @@
+---
+title: Riwayat Perintah dan Alias
+description: Menghemat ketikan dengan riwayat perintah, pencarian mundur, tanda seru, dan alias, serta cara menyimpan alias yang berguna tanpa membuatnya berbahaya.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Pengguna terminal yang cepat bukan yang mengetik paling gesit, tapi yang jarang mengetik hal yang sama dua kali. Riwayat dan alias menyimpan pekerjaan berulang supaya kamu nggak perlu melakukannya lagi.
+
+![Ilustrasi untuk bab Riwayat Perintah dan Alias](../../../assets/chapter-art/getting-started-history-aliases.svg)
+
+## Riwayat
+
+Shell mengingat perintah yang pernah kamu jalankan. Perintah `history` menampilkannya dengan nomor. Panah atas memunculkan perintah sebelumnya, dan yang paling sering terlupa: `Ctrl+R` membuka pencarian mundur. Ketik potongan kata dan shell menampilkan perintah terakhir yang mengandungnya.
+
+Ada juga singkatan dengan tanda seru. `!!` berarti perintah terakhir, dan `!$` berarti argumen terakhir dari perintah sebelumnya. Kebiasaan yang berguna: saat lupa `sudo`, ketik `sudo !!`.
+
+```text title="sesi interaktif"
+$ echo satu dua tiga
+satu dua tiga
+$ echo !$
+echo tiga
+tiga
+```
+
+Pada sesi interaktif, `!$` diganti dengan `tiga`, argumen terakhir dari perintah sebelumnya. Ekspansi riwayat dimatikan di dalam skrip, jadi contoh ini hanya berlaku di terminal biasa dan nggak dijalankan oleh pemeriksa contoh.
+
+## Alias
+
+Alias ialah nama pendek untuk perintah yang panjang. Format dasarnya `alias nama='perintah'`.
+
+```bash
+shopt -s expand_aliases
+alias ll='ls -l'
+alias gs='echo status git'
+gs
+```
+
+```text
+status git
+```
+
+Alias `gs` menggantikan teks yang lebih panjang. Baris `shopt` hanya diperlukan agar alias bekerja di skrip non-interaktif seperti contoh ini. Di terminalmu, alias langsung aktif.
+
+## Menyimpan alias secara permanen
+
+Alias yang kamu ketik hanya hidup selama sesi. Untuk menyimpannya, tulis ke berkas konfigurasi shell, biasanya `~/.bashrc`, lalu muat ulang.
+
+```text title="~/.bashrc"
+alias ll='ls -lah'
+alias ..='cd ..'
+alias gs='git status'
+alias gl='git log --oneline -n 10'
+```
+
+Setelah menyimpan, jalankan `source ~/.bashrc` agar berlaku di sesi yang sedang terbuka. Karena berkasnya milik mesinmu, contoh ini nggak dijalankan di sini.
+
+## Alias yang berbahaya
+
+Hati-hati menimpa perintah yang sudah ada dengan perilaku berbeda. Alias `rm` yang menjadi `rm -rf` ialah resep kecelakaan. Sebaliknya, alias yang menambah keamanan, seperti `rm -i` yang bertanya dulu, masih wajar, tapi bisa membuatmu terbiasa menekan `y` tanpa membaca.
+
+Prinsipnya: beri nama baru untuk perilaku baru, dan jangan mengubah arti perintah yang sudah dikenal. Dengan begitu, di mesin lain yang nggak punya aliasmu, kebiasaanmu nggak berbahaya.
+
+## Fungsi untuk yang lebih rumit
+
+Alias nggak menerima argumen di tengah perintah. Kalau butuh itu, buat fungsi di `~/.bashrc`, seperti fungsi dari bab skrip.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Agent kadang menyarankan menambah alias atau mengedit `~/.bashrc` sebagai bagian dari solusi. Baca baris yang akan ditambahkan, dan tolak yang menimpa perintah standar atau memuat skrip dari internet.
+</Aside>
+
+## Ringkasan
+
+- `Ctrl+R` mencari riwayat mundur, `!!` mengulang perintah terakhir, dan `!$` mengambil argumen terakhir.
+- Alias menyingkat perintah panjang dan disimpan permanen di `~/.bashrc`.
+- Jangan menimpa perintah standar dengan perilaku berbeda.
+- Untuk logika dengan argumen, pakai fungsi, bukan alias.

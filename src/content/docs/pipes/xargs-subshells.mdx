@@ -1,0 +1,91 @@
+---
+title: xargs dan Substitusi Perintah
+description: Mengubah keluaran satu perintah menjadi argumen perintah lain dengan xargs dan $(...), menangani nama berkas dengan spasi, dan melihat batas rangkaian pipa biasa.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Pipa meneruskan keluaran sebagai masukan. Tapi banyak perintah, seperti `rm` atau `cp`, nggak membaca masukan, mereka membaca argumen. Di situlah `xargs` dan substitusi perintah berguna.
+
+![Ilustrasi untuk bab xargs dan Substitusi Perintah](../../../assets/chapter-art/pipes-xargs-subshells.svg)
+
+## Pipa bukan argumen
+
+Perintah `echo` nggak membaca dari pipa. Kalau kamu menulis `echo halo | cat`, `cat` menerima teks dari masukan. Tapi untuk memberi tahu `rm` berkas mana yang dihapus, nama berkas harus menjadi argumennya. `xargs` mengubah masukan menjadi argumen.
+
+```bash
+mkdir -p tmp && cd tmp
+touch a.log b.log c.txt
+ls *.log | xargs echo hapus:
+```
+
+```text
+hapus: a.log b.log
+```
+
+`xargs` mengambil nama-nama berkas dari pipa lalu menempelkannya setelah `echo hapus:`. Mengganti `echo` dengan perintah sungguhan menjalankan aksi itu pada semua berkas. Menjalankan dengan `echo` di depan ialah kebiasaan aman: kamu melihat dulu perintah apa yang akan dijalankan.
+
+## Satu argumen per perintah
+
+Opsi `-n 1` memanggil perintah sekali untuk tiap item, bukan sekali untuk semuanya.
+
+```bash
+ls *.log | xargs -n 1 echo proses:
+```
+
+```text
+proses: a.log
+proses: b.log
+```
+
+Itu berguna saat perintahnya hanya menerima satu berkas, seperti banyak alat konversi.
+
+## Nama berkas dengan spasi
+
+Spasi di nama berkas ialah jebakan klasik. `xargs` memecah masukan pada spasi, jadi `laporan akhir.txt` dianggap dua berkas. Solusinya memakai pemisah null: `find` dengan `-print0` dan `xargs` dengan `-0`.
+
+```bash
+touch "laporan akhir.txt"
+find . -name "*.txt" -print0 | xargs -0 -n 1 echo berkas:
+```
+
+```text
+berkas: ./c.txt
+berkas: ./laporan akhir.txt
+```
+
+Dengan pemisah null, nama berkas utuh walau memuat spasi. Setiap kali `xargs` dipasang setelah `find`, biasakan pasangan `-print0` dan `-0`.
+
+## Substitusi perintah
+
+Cara lain mengubah keluaran menjadi argumen ialah `$(...)`. Shell menjalankan perintah di dalamnya dan menempelkan hasilnya ke tempatnya.
+
+```bash
+echo "jumlah baris: $(printf 'a\nb\n' | wc -l)"
+nama="cadangan-$(echo 2026-01-15)"
+echo $nama
+```
+
+```text
+jumlah baris: 2
+cadangan-2026-01-15
+```
+
+Pola ini umum untuk membuat nama berkas bertanggal atau menyimpan hasil perintah ke variabel. Pakai `$(...)`, bukan tanda petik balik yang lebih tua, karena `$(...)` bisa bersarang dan lebih mudah dibaca.
+
+## Batas yang perlu diingat
+
+Kalau daftar argumennya sangat panjang, shell bisa menolak dengan pesan argumen terlalu panjang. `xargs` menanganinya dengan memecah menjadi beberapa panggilan. Itu alasan lain memakainya untuk ribuan berkas.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Perintah seperti `find ... | xargs rm` yang dibuat agent harus diperiksa dua kali. Ganti `rm` dengan `echo` dulu untuk melihat daftarnya, dan pastikan ada `-print0` dengan `-0` kalau nama berkas mungkin memuat spasi.
+</Aside>
+
+## Ringkasan
+
+- `xargs` mengubah masukan dari pipa menjadi argumen perintah lain.
+- Uji dengan `echo` di depan sebelum menjalankan aksi yang menghapus atau mengubah.
+- Pakai `-print0` dengan `-0` supaya nama berkas berspasi nggak terpecah.
+- `$(...)` menempelkan hasil sebuah perintah ke perintah lain atau ke variabel.

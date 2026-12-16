@@ -19,24 +19,24 @@ hero:
 import { Icon } from '@astrojs/starlight/components';
 
 <div class="home-stats">
-	<div><strong>12</strong><span>bab pendek</span></div>
+	<div><strong>20</strong><span>bab pendek</span></div>
 	<div><strong>6</strong><span>bagian materi</span></div>
-	<div><strong>29</strong><span>blok kode untuk dicoba</span></div>
+	<div><strong>59</strong><span>blok kode untuk dicoba</span></div>
 </div>
 
 ## Isi materi
 
 <div class="home-chapters">
 
-<section class="chap" data-section="getting-started" data-total="2">
+<section class="chap" data-section="getting-started" data-total="3">
 <img class="chap__art" src="sections/getting-started.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Mulai
 
 <p class="chap__desc">Shell, direktori kerja, dan cara mengelola file dan folder.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Mulai">
 <form method="dialog" class="chap__dialog-head"><strong>Mulai</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -44,21 +44,22 @@ import { Icon } from '@astrojs/starlight/components';
 <ol class="chap__list">
 <li><a href="getting-started/shell-basics/" title="Apa itu shell, anatomi sebuah perintah, dan cara berpindah antar direktori dengan pwd, ls, cd, dan mkdir, dasar dari semua yang dijalankan AI agent di terminalmu.">Shell dan Direktori Kerja</a><small>4 mnt</small></li>
 <li><a href="getting-started/files-folders/" title="Membuat, menyalin, memindahkan, dan menghapus file dengan touch, cp, mv, dan rm, memakai wildcard, serta kenapa rm perlu dibaca dua kali.">Mengelola File dan Folder</a><small>3 mnt</small></li>
+<li><a href="getting-started/history-aliases/" title="Menghemat ketikan dengan riwayat perintah, pencarian mundur, tanda seru, dan alias, serta cara menyimpan alias yang berguna tanpa membuatnya berbahaya.">Riwayat Perintah dan Alias</a><small>3 mnt</small></li>
 </ol>
 
 </dialog>
 
 </section>
 
-<section class="chap" data-section="text" data-total="2">
+<section class="chap" data-section="text" data-total="4">
 <img class="chap__art" src="sections/text.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Teks
 
 <p class="chap__desc">Membaca file dan mencari isi lewat grep dan find.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__meta">4 bab · sekitar 10 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 4 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Teks">
 <form method="dialog" class="chap__dialog-head"><strong>Teks</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -66,21 +67,23 @@ import { Icon } from '@astrojs/starlight/components';
 <ol class="chap__list">
 <li><a href="text/reading-files/" title="Membaca file dengan cat, head, tail, dan wc, serta mengurutkan dan menghitung baris yang sama dengan sort dan uniq untuk memeriksa log dan data.">Membaca Isi File</a><small>3 mnt</small></li>
 <li><a href="text/grep-find/" title="Mencari isi file dengan grep dan mencari file berdasarkan nama atau jenis dengan find, cara yang dipakai agent untuk memahami proyek yang belum dikenalnya.">Mencari dengan grep dan find</a><small>3 mnt</small></li>
+<li><a href="text/sed-awk-basics/" title="Mengganti, menghapus, dan mengambil kolom dari teks langsung di terminal dengan sed dan awk, lengkap dengan cara mencoba perubahan dulu sebelum menimpa berkas.">Mengubah Teks dengan sed dan awk</a><small>3 mnt</small></li>
+<li><a href="text/sort-uniq-cut/" title="Mengurutkan baris, membuang duplikat, menghitung kemunculan, dan memotong kolom dengan sort, uniq, dan cut, lalu merangkainya jadi laporan cepat dari log.">Mengurutkan dan Menghitung dengan sort, uniq, dan cut</a><small>3 mnt</small></li>
 </ol>
 
 </dialog>
 
 </section>
 
-<section class="chap" data-section="pipes" data-total="2">
+<section class="chap" data-section="pipes" data-total="3">
 <img class="chap__art" src="sections/pipes.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Pipe dan Variabel
 
 <p class="chap__desc">Menyambung perintah, redirect, dan environment variable.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Pipe dan Variabel">
 <form method="dialog" class="chap__dialog-head"><strong>Pipe dan Variabel</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -88,21 +91,22 @@ import { Icon } from '@astrojs/starlight/components';
 <ol class="chap__list">
 <li><a href="pipes/pipes-redirect/" title="Menyambung perintah dengan pipe, menyimpan keluaran ke file dengan redirect, memisahkan error dari hasil normal, dan membuang keluaran yang nggak dibutuhkan.">Pipe dan Redirect</a><small>3 mnt</small></li>
 <li><a href="pipes/variables-env/" title="Variabel shell, tanda kutip yang mencegah bug spasi, environment variable yang diwariskan ke program lain, dan cara menyimpan rahasia tanpa menuliskannya di perintah.">Variabel dan Environment</a><small>4 mnt</small></li>
+<li><a href="pipes/xargs-subshells/" title="Mengubah keluaran satu perintah menjadi argumen perintah lain dengan xargs dan $(...), menangani nama berkas dengan spasi, dan melihat batas rangkaian pipa biasa.">xargs dan Substitusi Perintah</a><small>3 mnt</small></li>
 </ol>
 
 </dialog>
 
 </section>
 
-<section class="chap" data-section="system" data-total="2">
+<section class="chap" data-section="system" data-total="4">
 <img class="chap__art" src="sections/system.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Sistem
 
 <p class="chap__desc">Izin file, proses, sinyal, dan exit code.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__meta">4 bab · sekitar 15 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 4 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Sistem">
 <form method="dialog" class="chap__dialog-head"><strong>Sistem</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -110,21 +114,23 @@ import { Icon } from '@astrojs/starlight/components';
 <ol class="chap__list">
 <li><a href="system/permissions/" title="Cara membaca izin rwx pada ls -l, arti angka seperti 755 dan 644, kapan memakai chmod, dan kenapa chmod 777 dan sudo patut dicurigai.">Izin File</a><small>4 mnt</small></li>
 <li><a href="system/processes-exit-codes/" title="Cara membaca exit code, menyambung perintah dengan &amp;&amp; dan ||, menjalankan proses di latar belakang, dan menghentikannya dengan kill.">Proses dan Exit Code</a><small>3 mnt</small></li>
+<li><a href="system/disk-space-du/" title="Mencari tahu disk yang penuh dan folder yang paling besar dengan df, du, dan sort, serta cara mengukur ukuran folder tanpa menghapus apa pun.">Memeriksa Ruang Disk dengan df dan du</a><small>3 mnt</small></li>
+<li><a href="system/cron-scheduling/" title="Membaca dan menulis jadwal cron dengan lima kolom waktu, menghindari jebakan lingkungan yang berbeda, dan memastikan tugas terjadwal mencatat hasilnya.">Menjadwalkan Tugas dengan cron</a><small>4 mnt</small></li>
 </ol>
 
 </dialog>
 
 </section>
 
-<section class="chap" data-section="scripting" data-total="2">
+<section class="chap" data-section="scripting" data-total="3">
 <img class="chap__art" src="sections/scripting.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Skrip
 
 <p class="chap__desc">Menulis skrip Bash dasar yang tangguh.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Skrip">
 <form method="dialog" class="chap__dialog-head"><strong>Skrip</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -132,28 +138,30 @@ import { Icon } from '@astrojs/starlight/components';
 <ol class="chap__list">
 <li><a href="scripting/script-basics/" title="Menulis file skrip Bash dengan shebang, argumen $1, kondisi if, dan perulangan for, lalu menjalankannya dengan chmod +x dan memeriksa exit code.">Skrip Shell Pertama</a><small>3 mnt</small></li>
 <li><a href="scripting/robust-scripts/" title="Menjaga skrip tetap aman dengan set -euo pipefail, trap untuk membersihkan file sementara, dan pemeriksaan variabel kosong sebelum perintah yang merusak.">Skrip yang Tahan Banting</a><small>3 mnt</small></li>
+<li><a href="scripting/functions-arrays-bash/" title="Membungkus langkah berulang dalam fungsi, mengembalikan hasil dan status keluar, dan memakai array untuk menyimpan beberapa nilai tanpa memecah nama berspasi.">Fungsi dan Array di Bash</a><small>3 mnt</small></li>
 </ol>
 
 </dialog>
 
 </section>
 
-<section class="chap" data-section="safety" data-total="2">
+<section class="chap" data-section="safety" data-total="3">
 <img class="chap__art" src="sections/safety.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Aman
 
 <p class="chap__desc">Membaca perintah berbahaya dan bekerja aman bersama agent.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Aman">
 <form method="dialog" class="chap__dialog-head"><strong>Aman</strong><button type="submit" aria-label="Tutup">&times;</button></form>
 
 <ol class="chap__list">
 <li><a href="safety/dangerous-commands/" title="Daftar pola perintah yang perlu dicurigai sebelum disetujui, dari rm -rf dan curl dibagi ke bash sampai force push, dengan pemindai sederhana yang bisa kamu jalankan.">Membaca Perintah Berbahaya</a><small>3 mnt</small></li>
-<li><a href="safety/agent-safe-work/" title="Kebiasaan praktis saat agent menjalankan perintah di mesinmu, mulai dari git sebagai jaring pengaman, folder kerja terpisah, sampai membaca log perintah yang sudah dijalankan.">Bekerja Aman dengan Agent di Terminal</a><small>3 mnt</small></li>
+<li><a href="safety/agent-safe-work/" title="Kebiasaan praktis saat agent menjalankan perintah di mesinmu, mulai dari git sebagai jaring pengaman, folder kerja terpisah, sampai membaca log perintah yang sudah dijalankan.">Bekerja Aman dengan Agent di Terminal</a><small>4 mnt</small></li>
+<li><a href="safety/backups-before-change/" title="Membuat salinan berkas dan folder sebelum perubahan berisiko, memverifikasi bahwa salinan itu utuh, dan memulihkannya, termasuk saat pekerjaan dilakukan oleh AI agent.">Cadangan Sebelum Mengubah</a><small>3 mnt</small></li>
 </ol>
 
 </dialog>
@@ -189,12 +197,12 @@ Tiap bab berisi contoh yang bisa dijalankan, lengkap dengan output.
 ## Jalur belajar
 
 <ol class="path">
-<li><strong>Mulai</strong><span><a href="getting-started/shell-basics/">Shell dan Direktori Kerja</a><a href="getting-started/files-folders/">Mengelola File dan Folder</a></span></li>
-<li><strong>Teks</strong><span><a href="text/reading-files/">Membaca Isi File</a><a href="text/grep-find/">Mencari dengan grep dan find</a></span></li>
-<li><strong>Pipe dan Variabel</strong><span><a href="pipes/pipes-redirect/">Pipe dan Redirect</a><a href="pipes/variables-env/">Variabel dan Environment</a></span></li>
-<li><strong>Sistem</strong><span><a href="system/permissions/">Izin File</a><a href="system/processes-exit-codes/">Proses dan Exit Code</a></span></li>
-<li><strong>Skrip</strong><span><a href="scripting/script-basics/">Skrip Shell Pertama</a><a href="scripting/robust-scripts/">Skrip yang Tahan Banting</a></span></li>
-<li><strong>Aman</strong><span><a href="safety/dangerous-commands/">Membaca Perintah Berbahaya</a><a href="safety/agent-safe-work/">Bekerja Aman dengan Agent di Terminal</a></span></li>
+<li><strong>Mulai</strong><span><a href="getting-started/shell-basics/">Shell dan Direktori Kerja</a><a href="getting-started/files-folders/">Mengelola File dan Folder</a><a href="getting-started/history-aliases/">Riwayat Perintah dan Alias</a></span></li>
+<li><strong>Teks</strong><span><a href="text/reading-files/">Membaca Isi File</a><a href="text/grep-find/">Mencari dengan grep dan find</a><a href="text/sed-awk-basics/">Mengubah Teks dengan sed dan awk</a></span></li>
+<li><strong>Pipe dan Variabel</strong><span><a href="pipes/pipes-redirect/">Pipe dan Redirect</a><a href="pipes/variables-env/">Variabel dan Environment</a><a href="pipes/xargs-subshells/">xargs dan Substitusi Perintah</a></span></li>
+<li><strong>Sistem</strong><span><a href="system/permissions/">Izin File</a><a href="system/processes-exit-codes/">Proses dan Exit Code</a><a href="system/disk-space-du/">Memeriksa Ruang Disk dengan df dan du</a></span></li>
+<li><strong>Skrip</strong><span><a href="scripting/script-basics/">Skrip Shell Pertama</a><a href="scripting/robust-scripts/">Skrip yang Tahan Banting</a><a href="scripting/functions-arrays-bash/">Fungsi dan Array di Bash</a></span></li>
+<li><strong>Aman</strong><span><a href="safety/dangerous-commands/">Membaca Perintah Berbahaya</a><a href="safety/agent-safe-work/">Bekerja Aman dengan Agent di Terminal</a><a href="safety/backups-before-change/">Cadangan Sebelum Mengubah</a></span></li>
 </ol>
 
 ## Cara belajar di sini

@@ -1,0 +1,78 @@
+---
+title: Menjadwalkan Tugas dengan cron
+description: Membaca dan menulis jadwal cron dengan lima kolom waktu, menghindari jebakan lingkungan yang berbeda, dan memastikan tugas terjadwal mencatat hasilnya.
+sidebar:
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Cadangan malam hari, pembersihan log tiap minggu, laporan pagi: semuanya pekerjaan yang harus jalan sendiri. Di Linux, `cron` ialah penjadwal klasik untuk itu.
+
+![Ilustrasi untuk bab Menjadwalkan Tugas dengan cron](../../../assets/chapter-art/system-cron-scheduling.svg)
+
+## Lima kolom waktu
+
+Satu baris crontab terdiri dari lima kolom waktu lalu perintahnya. Kolom itu berurutan: menit, jam, tanggal, bulan, dan hari dalam minggu. Tanda bintang berarti "setiap".
+
+```text title="format crontab"
+menit jam tanggal bulan hari  perintah
+0     2   *       *     *     /home/kamu/cadangan.sh
+```
+
+Baris di atas menjalankan skrip cadangan tiap hari pukul 02.00. Beberapa contoh lain untuk membiasakan mata:
+
+```text title="contoh jadwal"
+*/15 * * * *   tiap 15 menit
+0 9 * * 1-5    pukul 09.00 hari Senin sampai Jumat
+30 23 1 * *    pukul 23.30 tanggal 1 tiap bulan
+```
+
+Cara mengedit jadwalmu ialah `crontab -e`, dan `crontab -l` menampilkan isinya. Karena bergantung pada layanan cron di mesinmu, perintah itu nggak dijalankan di sini.
+
+## Jebakan lingkungan
+
+Tugas cron berjalan dengan lingkungan yang jauh lebih sederhana daripada terminalmu. `PATH` pendek, variabel dari `.bashrc` nggak dimuat, dan direktori kerjanya biasanya folder rumah. Akibatnya, perintah yang berjalan lancar di terminal bisa gagal diam-diam di cron.
+
+Tiga kebiasaan menghindarinya. Pakai path lengkap untuk perintah dan berkas, misalnya `/usr/bin/python3`. Masuk ke direktori yang benar di awal skrip. Dan jangan mengandalkan variabel yang cuma ada di sesi interaktifmu.
+
+## Selalu catat hasilnya
+
+Cron mengirim keluaran lewat surel lokal, yang hampir nggak pernah dibaca orang. Arahkan keluaran dan error ke berkas log supaya kamu bisa memeriksanya.
+
+```text title="crontab dengan log"
+0 2 * * * /home/kamu/cadangan.sh >> /home/kamu/cadangan.log 2>&1
+```
+
+Tanda `>>` menambahkan ke akhir berkas, dan `2>&1` mengirim pesan error ke tempat yang sama dengan keluaran biasa. Tanpa itu, tugas yang gagal nggak meninggalkan jejak.
+
+## Menguji skrip sebelum menjadwalkan
+
+Jangan menulis jadwal lalu menunggu semalam untuk tahu apakah jalan. Jalankan skripnya langsung dengan lingkungan sesedikit mungkin, lalu baru jadwalkan. Untuk meniru lingkungan cron, jalankan dengan `env -i`, yang membuang semua variabel.
+
+```bash
+printf '#!/bin/bash\necho "cadangan selesai"\n' > cadangan.sh
+chmod +x cadangan.sh
+env -i /bin/bash ./cadangan.sh
+```
+
+```text
+cadangan selesai
+```
+
+Skrip itu jalan walau tanpa variabel lingkungan. Kalau skripmu gagal di `env -i`, hampir pasti ia akan gagal di cron juga, dan kamu bisa memperbaikinya sebelum menjadwalkan.
+
+## Cegah tumpang tindih
+
+Tugas yang berjalan lebih lama dari jeda jadwalnya bisa menumpuk. Tugas tiap menit yang kadang butuh dua menit akan berjalan dobel. Pakai `flock` atau berkas penanda supaya satu tugas hanya jalan satu kali pada satu waktu.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Kalau agent membuatkan entri cron, periksa tiga hal: jalur lengkap pada semua perintah, pengalihan keluaran ke berkas log, dan bahwa skripnya sudah diuji dengan `env -i`. Jangan biarkan ia mengedit crontab produksi tanpa kamu membaca barisnya.
+</Aside>
+
+## Ringkasan
+
+- Satu baris cron berisi menit, jam, tanggal, bulan, hari, lalu perintah.
+- Lingkungan cron sederhana, jadi pakai path lengkap dan jangan mengandalkan variabel sesi.
+- Arahkan keluaran dan error ke berkas log dengan `>> log 2>&1`.
+- Uji skrip dengan `env -i` dan cegah tugas yang tumpang tindih.

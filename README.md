@@ -23,12 +23,12 @@ The lessons are located in `src/content/docs/`, with one folder per section:
 
 | Folder | Topics |
 |---|---|
-| `getting-started/` | Shell dan Direktori Kerja, Mengelola File dan Folder |
-| `text/` | Membaca Isi File, Mencari dengan grep dan find |
-| `pipes/` | Pipe dan Redirect, Variabel dan Environment |
-| `system/` | Izin File, Proses dan Exit Code |
-| `scripting/` | Skrip Shell Pertama, Skrip yang Tahan Banting |
-| `safety/` | Membaca Perintah Berbahaya, Bekerja Aman dengan Agent di Terminal |
+| `getting-started/` | Shell dan Direktori Kerja, Mengelola File dan Folder, Riwayat Perintah dan Alias |
+| `text/` | Membaca Isi File, Mencari dengan grep dan find, Mengubah Teks dengan sed dan awk, Mengurutkan dan Menghitung dengan sort, uniq, dan cut |
+| `pipes/` | Pipe dan Redirect, Variabel dan Environment, xargs dan Substitusi Perintah |
+| `system/` | Izin File, Proses dan Exit Code, Memeriksa Ruang Disk dengan df dan du, Menjadwalkan Tugas dengan cron |
+| `scripting/` | Skrip Shell Pertama, Skrip yang Tahan Banting, Fungsi dan Array di Bash |
+| `safety/` | Membaca Perintah Berbahaya, Bekerja Aman dengan Agent di Terminal, Cadangan Sebelum Mengubah |
 
 The order of chapters in the sidebar is controlled by `sidebar.order` in each file's frontmatter.
 

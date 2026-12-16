@@ -1,0 +1,117 @@
+---
+title: Mengurutkan dan Menghitung dengan sort, uniq, dan cut
+description: Mengurutkan baris, membuang duplikat, menghitung kemunculan, dan memotong kolom dengan sort, uniq, dan cut, lalu merangkainya jadi laporan cepat dari log.
+sidebar:
+  order: 4
+---
+
+Tiga perintah kecil ini jarang dibahas sendiri, padahal dipakai di hampir semua rangkaian pipa. Mereka mengubah daftar mentah menjadi ringkasan yang bisa dibaca.
+
+![Ilustrasi untuk bab Mengurutkan dan Menghitung dengan sort, uniq, dan cut](../../../assets/chapter-art/text-sort-uniq-cut.svg)
+
+## Data contoh
+
+Anggap kita punya log akses sederhana: waktu, alamat IP, dan status. Kita buat berkasnya supaya hasilnya bisa dicocokkan.
+
+```bash
+printf '10:01 10.0.0.5 200\n10:02 10.0.0.7 404\n10:03 10.0.0.5 200\n10:04 10.0.0.9 500\n10:05 10.0.0.5 404\n10:06 10.0.0.7 200\n' > akses.log
+cat akses.log
+```
+
+```text
+10:01 10.0.0.5 200
+10:02 10.0.0.7 404
+10:03 10.0.0.5 200
+10:04 10.0.0.9 500
+10:05 10.0.0.5 404
+10:06 10.0.0.7 200
+```
+
+## cut: potong kolom
+
+`cut` mengambil bagian tertentu dari tiap baris. Dengan `-d' '` pemisahnya spasi, dan `-f2` mengambil kolom kedua.
+
+```bash
+cut -d' ' -f2 akses.log
+```
+
+```text
+10.0.0.5
+10.0.0.7
+10.0.0.5
+10.0.0.9
+10.0.0.5
+10.0.0.7
+```
+
+Kolom kedua berisi alamat IP. Kamu juga bisa mengambil beberapa kolom sekaligus, misalnya `-f2,3`.
+
+## sort dan uniq
+
+`sort` mengurutkan baris. `uniq` membuang baris yang sama, tapi hanya yang bersebelahan, jadi hampir selalu dipasang setelah `sort`. Ini kesalahan umum: `uniq` tanpa `sort` terlihat jalan tapi hasilnya nggak lengkap.
+
+```bash
+cut -d' ' -f2 akses.log | sort | uniq
+```
+
+```text
+10.0.0.5
+10.0.0.7
+10.0.0.9
+```
+
+Alamat yang muncul berkali-kali kini tampil sekali. Tambahkan `-c` untuk menghitung berapa kali tiap baris muncul.
+
+```bash
+cut -d' ' -f2 akses.log | sort | uniq -c
+```
+
+```text
+      3 10.0.0.5
+      2 10.0.0.7
+      1 10.0.0.9
+```
+
+## Peringkat dari yang terbanyak
+
+Untuk melihat siapa yang paling sering muncul, urutkan hasil hitungan secara numerik dan terbalik. Opsi `-n` mengurutkan sebagai angka, dan `-r` membalik urutan.
+
+```bash
+cut -d' ' -f2 akses.log | sort | uniq -c | sort -rn | head -n 2
+```
+
+```text
+      3 10.0.0.5
+      2 10.0.0.7
+```
+
+Pola `sort | uniq -c | sort -rn` ialah salah satu rangkaian paling berguna yang bisa kamu hafal. Ia menjawab pertanyaan "apa yang paling sering terjadi" untuk data apa pun yang berbentuk daftar.
+
+## Menghitung status
+
+Dengan pola yang sama, kita bisa menghitung berapa permintaan per status.
+
+```bash
+cut -d' ' -f3 akses.log | sort | uniq -c
+```
+
+```text
+      3 200
+      2 404
+      1 500
+```
+
+Hasilnya menunjukkan tiga status: 200, 404, dan 500, beserta jumlahnya. Dari sini, mencari tahu apakah ada lonjakan error tinggal soal membandingkan hitungan antar-hari.
+
+## Kesalahan yang sering terjadi
+
+Ada tiga kesalahan yang berulang. Pertama, lupa sort sebelum uniq, sehingga duplikat yang nggak bersebelahan tetap muncul. Kedua, memakai pemisah yang salah pada cut: kalau berkasmu dipisahkan koma, pakai -d',', bukan spasi. Ketiga, mengurutkan angka sebagai teks. Tanpa -n, angka 10 dianggap lebih kecil dari 9 karena karakter pertamanya 1 lebih kecil dari 9.
+
+Kalau hasilmu terlihat aneh, jalankan rangkaian itu satu langkah per kali dan lihat keluaran tiap tahap. Menghapus pipa terakhir dan memeriksa apa yang masuk ke sana hampir selalu menunjukkan di mana rangkaianmu menyimpang.
+
+## Ringkasan
+
+- `cut -d' ' -f2` mengambil kolom tertentu dari tiap baris.
+- `uniq` hanya membuang duplikat yang bersebelahan, jadi pasang setelah `sort`.
+- `uniq -c` menghitung kemunculan, dan `sort -rn` mengurutkannya dari yang terbanyak.
+- Rangkaian `sort | uniq -c | sort -rn` menjawab "apa yang paling sering" untuk data berupa daftar.

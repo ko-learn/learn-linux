@@ -1,0 +1,118 @@
+---
+title: Fungsi dan Array di Bash
+description: Membungkus langkah berulang dalam fungsi, mengembalikan hasil dan status keluar, dan memakai array untuk menyimpan beberapa nilai tanpa memecah nama berspasi.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Skrip yang tumbuh cepat jadi sulit dibaca kalau semuanya ditulis berurutan dari atas ke bawah. Fungsi dan array memberi struktur yang sama seperti di bahasa lain, dengan beberapa kebiasaan khas Bash.
+
+![Ilustrasi untuk bab Fungsi dan Array di Bash](../../../assets/chapter-art/scripting-functions-arrays-bash.svg)
+
+## Fungsi
+
+Fungsi didefinisikan dengan nama dan kurung kurawal. Argumennya dibaca lewat `$1`, `$2`, dan seterusnya, mirip skrip kecil di dalam skrip.
+
+```bash
+sapa() {
+  echo "halo, $1"
+}
+sapa Sari
+sapa Budi
+```
+
+```text
+halo, Sari
+halo, Budi
+```
+
+Fungsi harus didefinisikan sebelum dipanggil. Karena itu, kebiasaan yang rapi ialah menaruh semua fungsi di bagian atas dan alur utama di bawahnya.
+
+## Variabel lokal
+
+Secara bawaan, variabel di dalam fungsi bisa bocor ke luar. Gunakan `local` supaya variabel hanya hidup di dalam fungsi.
+
+```bash
+hitung() {
+  local hasil=$(( $1 * 2 ))
+  echo $hasil
+}
+hasil=100
+dua=$(hitung 21)
+echo "$dua dan $hasil"
+```
+
+```text
+42 dan 100
+```
+
+Variabel `hasil` di luar tetap 100, karena versi di dalam fungsi bersifat lokal. Tanpa `local`, fungsi itu akan menimpa nilainya.
+
+## Hasil dan status keluar
+
+Fungsi Bash punya dua jenis keluaran. Teks yang dicetak bisa ditangkap dengan `$(...)`. Status keluar, angka 0 untuk sukses dan lainnya untuk gagal, diatur dengan `return` dan dibaca lewat `$?`.
+
+```bash
+ada_berkas() {
+  [ -f "$1" ]
+}
+touch contoh.txt
+ada_berkas contoh.txt && echo "ada"
+ada_berkas hilang.txt || echo "tidak ada"
+```
+
+```text
+ada
+tidak ada
+```
+
+Fungsi `ada_berkas` hanya mengembalikan status dari tes `[ -f ... ]`, sehingga cocok dipakai langsung dengan `&&` dan `||`. Itu cara idiomatis menulis pemeriksaan.
+
+## Array
+
+Array menyimpan beberapa nilai. Tulis dengan kurung, baca satu elemen dengan `${nama[0]}`, dan semua elemen dengan `${nama[@]}`. Kunci untuk nama berspasi ialah menaruh `"${nama[@]}"` di dalam tanda petik ganda, supaya tiap elemen tetap utuh.
+
+```bash
+nama=("Sari Dewi" "Budi" "Citra")
+echo "jumlah: ${#nama[@]}"
+for n in "${nama[@]}"; do
+  echo "- $n"
+done
+```
+
+```text
+jumlah: 3
+- Sari Dewi
+- Budi
+- Citra
+```
+
+Elemen "Sari Dewi" tetap satu item walau memuat spasi. Tanpa tanda petik ganda, ia pecah jadi dua. Itu salah satu bug Bash paling umum, dan alasan utama untuk selalu mengutip variabel.
+
+## Menambah elemen
+
+Tambahkan elemen ke akhir array dengan `+=`.
+
+```bash
+daftar=()
+daftar+=("satu")
+daftar+=("dua")
+echo "${daftar[@]}"
+```
+
+```text
+satu dua
+```
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Cari `$var` tanpa tanda petik di skrip buatan agent, terutama di dalam perulangan dan perintah yang menghapus. Jalankan `shellcheck skrip.sh` kalau tersedia, karena alat itu menangkap kebanyakan kesalahan semacam ini.
+</Aside>
+
+## Ringkasan
+
+- Fungsi dibaca lewat `$1`, `$2`, dan harus didefinisikan sebelum dipanggil.
+- Pakai `local` supaya variabel fungsi nggak menimpa variabel di luar.
+- Teks keluaran ditangkap dengan `$(...)`, tapi status keluar dibaca lewat `$?` atau `&&` dan `||`.
+- Array dengan `"${nama[@]}"` menjaga elemen berspasi tetap utuh.

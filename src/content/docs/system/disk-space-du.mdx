@@ -1,0 +1,92 @@
+---
+title: Memeriksa Ruang Disk dengan df dan du
+description: Mencari tahu disk yang penuh dan folder yang paling besar dengan df, du, dan sort, serta cara mengukur ukuran folder tanpa menghapus apa pun.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Disk penuh ialah salah satu penyebab masalah paling membingungkan: aplikasi gagal menulis, log berhenti, dan error-nya sering nggak menyebut disk sama sekali. Dua perintah menjawabnya: `df` untuk melihat seberapa penuh, `du` untuk mencari siapa yang makan tempat.
+
+![Ilustrasi untuk bab Memeriksa Ruang Disk dengan df dan du](../../../assets/chapter-art/system-disk-space-du.svg)
+
+## df: seberapa penuh
+
+`df` menampilkan ruang di tiap sistem berkas. Opsi `-h` membuat ukurannya mudah dibaca (K, M, G). Angka yang perlu dilihat ialah kolom Use% dan Avail. Karena isi tabelnya berbeda di tiap mesin, kita nggak menjalankannya di sini, tapi bentuknya seperti ini.
+
+```text title="df -h"
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        50G   46G  1.5G  97% /
+tmpfs           3.9G     0  3.9G   0% /dev/shm
+```
+
+Baris pertama menunjukkan disk utama hampir penuh, 97 persen. Itu lampu merah: sisa 1,5 giga bisa habis dalam hitungan jam kalau ada log yang tumbuh cepat.
+
+## du: siapa yang besar
+
+`du` menghitung ukuran folder. Dengan `-s` ia memberi satu angka ringkasan per folder, dan `-h` membuatnya terbaca. Kita buat beberapa folder dengan isi berukuran berbeda untuk dicoba.
+
+```bash
+mkdir -p proyek/log proyek/cache proyek/src
+head -c 300000 /dev/zero > proyek/log/app.log
+head -c 90000 /dev/zero > proyek/cache/data.bin
+echo 'print' > proyek/src/main.py
+du -s proyek/*
+```
+
+```text
+88      proyek/cache
+296     proyek/log
+1       proyek/src
+```
+
+Angka di kolom pertama ialah ukuran dalam blok. Untuk melihat folder terbesar, urutkan hasilnya secara numerik dan terbalik.
+
+```bash
+du -s proyek/* | sort -rn
+```
+
+```text
+296     proyek/log
+88      proyek/cache
+1       proyek/src
+```
+
+Folder `log` paling besar. Dalam kasus nyata, begitulah biasanya jawabannya: log yang nggak pernah diputar atau cache yang nggak pernah dibersihkan.
+
+## Menelusuri ke bawah
+
+Mulai dari akar disk, cari folder terbesar, lalu masuk ke dalamnya dan ulangi. Dua atau tiga putaran biasanya cukup untuk menemukan pelakunya.
+
+```bash
+du -s proyek/log/* | sort -rn | head -n 3
+```
+
+```text
+296     proyek/log/app.log
+```
+
+Hasilnya menunjuk berkas `app.log` sebagai penyebab. Sebelum menghapus, periksa apakah berkas itu masih dipakai sebuah proses, dan lebih aman mengosongkannya daripada menghapus.
+
+```bash
+: > proyek/log/app.log
+du -s proyek/log
+```
+
+```text
+0       proyek/log
+```
+
+Perintah `: >` mengosongkan isi berkas tanpa menghapusnya, jadi proses yang masih membukanya tetap bisa menulis.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Jangan biarkan agent menjalankan `rm -rf` pada folder yang baru ditemukan lewat `du`. Minta ia menampilkan daftar berkas dan ukuran dulu, lalu setujui penghapusannya satu per satu.
+</Aside>
+
+## Ringkasan
+
+- `df -h` menunjukkan seberapa penuh tiap disk, dan Use% di atas 90 persen perlu tindakan.
+- `du -s folder/* | sort -rn` menunjukkan folder terbesar di suatu lokasi.
+- Telusuri ke bawah beberapa putaran sampai menemukan berkas penyebabnya.
+- Kosongkan log dengan `: > berkas` alih-alih menghapus kalau prosesnya masih berjalan.
