@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Secara bawaan, Bash lanjut ke baris berikutnya walau satu baris gagal. Untuk skrip pendek itu nyaman, tapi untuk skrip yang menghapus atau memindahkan file, itu berbahaya. Bab ini menunjukkan cara membuat skrip berhenti saat ada yang salah.
 
+![Ilustrasi untuk bab Skrip yang Tahan Banting](../../../assets/chapter-art/scripting-robust-scripts.svg)
+
 ## Berhenti saat gagal
 
 Tiga opsi membuat skrip jauh lebih ketat. `set -e` menghentikan skrip begitu sebuah perintah gagal. `set -u` menghentikan skrip kalau memakai variabel yang belum diisi. `set -o pipefail` membuat pipe dianggap gagal kalau salah satu bagiannya gagal, bukan hanya bagian terakhir. Biasanya ketiganya ditulis sekaligus sebagai `set -euo pipefail` di awal skrip.

@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Variabel menyimpan nilai supaya bisa dipakai ulang. Di shell, variabel juga jadi jalur utama untuk menyampaikan pengaturan, termasuk kunci rahasia, dari satu program ke program lain.
 
+![Ilustrasi untuk bab Variabel dan Environment](../../../assets/chapter-art/pipes-variables-env.svg)
+
 ## Variabel dasar dan tanda kutip
 
 Variabel dibuat dengan `nama=nilai`, tanpa spasi di sekitar tanda sama dengan, dan dibaca dengan `$nama`. Aturan paling penting: selalu beri tanda kutip ganda pada `"$nama"`. Tanpa kutip, shell memecah nilai berdasarkan spasi, dan satu nama file berspasi berubah jadi dua argumen. Itu sumber bug dan kecelakaan yang sangat umum.

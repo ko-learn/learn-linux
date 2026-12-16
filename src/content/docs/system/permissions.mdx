@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Setiap file di Linux punya aturan siapa yang boleh membaca, menulis, dan menjalankannya. Aturan itu menahan program yang salah jalan dari merusak sistem, dan menjelaskan banyak pesan "Permission denied" yang kamu temui.
 
+![Ilustrasi untuk bab Izin File](../../../assets/chapter-art/system-permissions.svg)
+
 ## Membaca rwx
 
 Perintah `ls -l` menampilkan izin sebagai sepuluh karakter, misalnya `-rwxr-xr--`. Karakter pertama menandai jenis: strip untuk file biasa, `d` untuk folder. Sembilan karakter sisanya terbagi tiga kelompok. Kelompok pertama untuk pemilik (user), kedua untuk grup, ketiga untuk semua orang lain (other). Di setiap kelompok, `r` berarti boleh membaca, `w` boleh menulis, `x` boleh menjalankan, dan strip berarti nggak boleh.

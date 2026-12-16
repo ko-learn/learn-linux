@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Setiap perintah yang selesai meninggalkan sebuah angka, yaitu exit code. Angka itulah yang dibaca skrip, CI, dan agent untuk tahu apakah sebuah langkah berhasil. Memahaminya membuatmu bisa membaca log kegagalan dengan benar.
 
+![Ilustrasi untuk bab Proses dan Exit Code](../../../assets/chapter-art/system-processes-exit-codes.svg)
+
 ## Exit code
 
 Konvensinya sederhana: 0 berarti berhasil, dan angka lain berarti ada masalah. Nilai terakhir tersimpan di variabel `$?`. Setiap program memilih sendiri arti angka bukan nol, tapi 1 biasanya kegagalan umum. Untuk `grep`, 1 berarti "nggak ada yang cocok" dan 2 berarti error sungguhan, dua hal yang berbeda makna.

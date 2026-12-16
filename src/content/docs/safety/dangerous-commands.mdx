@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Kebanyakan perintah aman. Sebagian kecil bisa menghapus pekerjaan berbulan-bulan atau membocorkan kunci dalam sedetik. Keahlian paling berguna saat memakai agent ialah mengenali yang kecil itu dengan cepat.
 
+![Ilustrasi untuk bab Membaca Perintah Berbahaya](../../../assets/chapter-art/safety-dangerous-commands.svg)
+
 ## Pola yang perlu dicurigai
 
 Perintah berbahaya biasanya jatuh ke beberapa kelompok. Penghapusan luas: `rm -rf` dengan path di luar proyek, atau dengan variabel yang bisa kosong. Menjalankan kode dari internet: `curl ... | bash`, yang menjalankan skrip tanpa sempat kamu baca. Memperlebar izin: `chmod 777` atau `sudo`. Merusak riwayat git: `git push --force`, `git reset --hard`, `git clean -fd`. Menimpa file penting: `>` ke konfigurasi, atau `dd` ke perangkat disk. Dan membocorkan rahasia: mencetak `.env`, atau mengirimnya lewat `curl`.

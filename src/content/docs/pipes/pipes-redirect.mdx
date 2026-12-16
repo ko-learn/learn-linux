@@ -9,6 +9,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Kekuatan terminal ada pada menyambung perintah kecil menjadi alur kerja. Tiap perintah melakukan satu hal, dan pipe serta redirect menghubungkannya. Agent memakai teknik ini terus-menerus, jadi kamu perlu bisa membacanya.
 
+![Ilustrasi untuk bab Pipe dan Redirect](../../../assets/chapter-art/pipes-pipes-redirect.svg)
+
 ## Pipe: keluaran jadi masukan
 
 Setiap program punya tiga saluran standar: masukan (stdin), keluaran (stdout), dan keluaran error (stderr). Tanda pipe `|` menyambungkan stdout program kiri ke stdin program kanan. Jadi `ls | wc -l` menghitung jumlah file: `ls` mencetak daftar, dan `wc -l` menghitung barisnya.
